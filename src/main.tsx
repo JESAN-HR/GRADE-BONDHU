@@ -1,0 +1,587 @@
+import { createRoot } from "react-dom/client";
+import { VisitWindow } from "./VisitWindow";
+import {
+  useState,
+  useRef,
+  useEffect,
+  lazy,
+  Suspense,
+  type ComponentType,
+} from "react";
+import {
+  BrowserRouter,
+  NavLink,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
+import {
+  LayoutDashboard,
+  Calculator,
+  GraduationCap,
+  Percent,
+  BookOpen,
+  Library,
+  ChartNoAxesCombined,
+  Target,
+  GitBranch,
+  Repeat2,
+  ClipboardList,
+  Scale,
+  CircleHelp,
+  Palette,
+  Languages,
+  DatabaseBackup,
+  ShieldCheck,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Menu,
+  X,
+  Eye,
+  EyeOff,
+  CloudOff,
+  CheckCheck,
+  LockKeyhole,
+  UserRound,
+} from "lucide-react";
+import { App } from "@capacitor/app";
+import { fresh, type State } from "./model";
+import {
+  native,
+  repository,
+  Writer,
+  type Repository,
+  type SaveStatus,
+  type Snapshot,
+} from "./storage";
+import { Device, offline, download } from "./platform";
+import { brand, Context, type T } from "./ui";
+import { Semester } from "./Courses";
+import "./style.css";
+const pages: Record<string, ComponentType> = {
+  "/": Semester,
+  "/semesters": lazy(() => import("./Records")),
+  "/appearance": lazy(() => import("./Appearance")),
+};
+pages["/dashboard"] = lazy(() =>
+  import("./Records").then((m) => ({ default: m.Dashboard })),
+);
+pages["/courses"] = lazy(() =>
+  import("./Records").then((m) => ({ default: m.Courses })),
+);
+pages["/overall"] = lazy(() =>
+  import("./Calculators").then((m) => ({ default: m.Overall })),
+);
+pages["/marks"] = lazy(() =>
+  import("./Calculators").then((m) => ({ default: m.Marks })),
+);
+pages["/target"] = lazy(() =>
+  import("./Calculators").then((m) => ({ default: m.Target })),
+);
+pages["/final"] = lazy(() =>
+  import("./Calculators").then((m) => ({ default: m.Final })),
+);
+pages["/retake"] = lazy(() =>
+  import("./Scenarios").then((m) => ({ default: m.Retake })),
+);
+pages["/what-if"] = lazy(() =>
+  import("./Scenarios").then((m) => ({ default: m.WhatIf })),
+);
+pages["/backup"] = lazy(() =>
+  import("./Recovery").then((m) => ({ default: m.Backup })),
+);
+pages["/preferences"] = lazy(() =>
+  import("./Recovery").then((m) => ({ default: m.Preferences })),
+);
+pages["/privacy"] = lazy(() =>
+  import("./Recovery").then((m) => ({ default: m.Privacy })),
+);
+pages["/help"] = lazy(() =>
+  import("./Recovery").then((m) => ({ default: m.Help })),
+);
+pages["/progress"] = lazy(() =>
+  import("./Insights").then((m) => ({ default: m.Progress })),
+);
+pages["/report"] = lazy(() =>
+  import("./Insights").then((m) => ({ default: m.Report })),
+);
+pages["/scales"] = lazy(() =>
+  import("./Scales").then((m) => ({ default: m.Scales })),
+);
+pages["/owner"] = lazy(() =>
+  import("./OwnerProfile").then((m) => ({ default: m.OwnerProfile })),
+);
+pages["/owner/calculation"] = lazy(() =>
+  import("./Owner").then((m) => ({ default: m.Owner })),
+);
+const groups = [
+  [
+    "Overview",
+    "সারাংশ",
+    [
+      ["/dashboard", "Dashboard", "ড্যাশবোর্ড", LayoutDashboard],
+      ["/owner", "Jesan's Maya", "Jesan's Maya", UserRound],
+    ],
+  ],
+  [
+    "Calculate",
+    "হিসাব",
+    [
+      ["/", "Semester GPA", "সেমিস্টার জিপিএ", Calculator],
+      ["/overall", "Overall CGPA", "সামগ্রিক সিজিপিএ", GraduationCap],
+      ["/marks", "Marks converter", "নম্বর রূপান্তর", Percent],
+    ],
+  ],
+  [
+    "My academics",
+    "পড়াশোনা",
+    [
+      ["/semesters", "My semesters", "আমার সেমিস্টার", BookOpen],
+      ["/courses", "Course history", "কোর্সের ইতিহাস", Library],
+      ["/progress", "Semester graph", "সেমিস্টার গ্রাফ", ChartNoAxesCombined],
+    ],
+  ],
+  [
+    "Plan",
+    "পরিকল্পনা",
+    [
+      ["/target", "Target CGPA", "লক্ষ্য সিজিপিএ", Target],
+      ["/what-if", "What-if", "সম্ভাব্য ফল", GitBranch],
+      ["/retake", "Retake & improve", "মানোন্নয়ন", Repeat2],
+      ["/final", "Final exam marks", "ফাইনাল পরীক্ষা", ClipboardList],
+    ],
+  ],
+  [
+    "Resources",
+    "সহায়িকা",
+    [
+      ["/scales", "Grading scales", "গ্রেডিং স্কেল", Scale],
+      ["/help", "Help & FAQ", "সাধারণ প্রশ্ন", CircleHelp],
+    ],
+  ],
+  [
+    "Settings",
+    "সেটিংস",
+    [
+      ["/appearance", "Appearance", "সাজসজ্জা", Palette],
+      ["/preferences", "Language & preferences", "ভাষা ও পছন্দ", Languages],
+      ["/backup", "Backup & restore", "ব্যাকআপ ও পুনরুদ্ধার", DatabaseBackup],
+      ["/privacy", "Privacy & data", "গোপনীয়তা ও তথ্য", ShieldCheck],
+    ],
+  ],
+] as const;
+const labels: Record<SaveStatus, [string, string]> = {
+  new: ["On this device", "এই ডিভাইসে"],
+  saving: ["Saving…", "সংরক্ষণ হচ্ছে…"],
+  saved: ["Saved on this device", "ডিভাইসে সংরক্ষিত"],
+  error: ["Not saved", "সংরক্ষিত হয়নি"],
+  stale: ["Newer data exists", "নতুন তথ্য আছে"],
+};
+function Portal({
+  db,
+  snapshot,
+  initialLock,
+}: {
+  db?: Repository;
+  snapshot: Snapshot;
+  initialLock: boolean;
+}) {
+  const [s, set] = useState(snapshot.data),
+    [status, notify] = useState<SaveStatus>(
+      db ? (snapshot.rev ? "saved" : "new") : "error",
+    ),
+    [ready, done] = useState(false),
+    [online, net] = useState(navigator.onLine),
+    [lock, locked] = useState(initialLock),
+    [guard, protect] = useState(initialLock),
+    [busy, wait] = useState(false);
+  const [writer] = useState(() =>
+      db ? new Writer(db, snapshot.rev, notify) : null,
+    ),
+    latest = useRef(s);
+  const drawer = useRef<HTMLDialogElement>(null),
+    main = useRef<HTMLElement>(null),
+    { pathname } = useLocation(),
+    go = useNavigate(),
+    p = s.prefs;
+  const t: T = (a, b) => (p.lang === "en" ? a : b);
+  useEffect(() => {
+    if (pathname === "/quick") go("/overall", { replace: true });
+  }, [pathname, go]);
+  const change = (d: Partial<State>) => {
+    if (busy) return;
+    const v = { ...latest.current, ...d };
+    latest.current = v;
+    set(v);
+    writer?.save(v);
+  };
+  const prefs = (d: Partial<State["prefs"]>) =>
+    change({ prefs: { ...latest.current.prefs, ...d } });
+  const atomic = async (v: State) => {
+    if (!writer || busy) return false;
+    wait(true);
+    try {
+      await writer.replace(v);
+      set(v);
+      latest.current = v;
+      return true;
+    } catch {
+      return false;
+    } finally {
+      wait(false);
+    }
+  };
+  const secure = async () => {
+    try {
+      await Device.auth();
+      await Device.setLock({ enabled: !lock });
+      locked(!lock);
+    } catch {
+      alert(
+        t(
+          "Set up a device screen lock and authenticate first.",
+          "ডিভাইসে লক সেট করে পরিচয় নিশ্চিত করুন।",
+        ),
+      );
+    }
+  };
+  const [update, setUpdate] = useState<ServiceWorker>();
+  useEffect(() => {
+    offline(() => done(true), setUpdate).catch(() => done(false));
+    const network = () => net(navigator.onLine);
+    const unload = (e: BeforeUnloadEvent) => {
+      if (writer && ["saving", "error", "stale"].includes(writer.status)) {
+        e.preventDefault();
+        e.returnValue = true;
+      }
+    };
+    const flush = () => writer?.flush();
+    window.addEventListener("online", network);
+    window.addEventListener("offline", network);
+    window.addEventListener("beforeunload", unload);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      window.removeEventListener("online", network);
+      window.removeEventListener("offline", network);
+      window.removeEventListener("beforeunload", unload);
+      window.removeEventListener("pagehide", flush);
+    };
+  }, [writer]);
+  useEffect(() => {
+    document.documentElement.lang = p.lang;
+    document.documentElement.style.fontSize = p.size + "%";
+    document.documentElement.dataset.mode = p.mode;
+    document.documentElement.dataset.accent = p.accent;
+    document.documentElement.dataset.font = p.font;
+  }, [p]);
+  useEffect(() => {
+    drawer.current?.close();
+    main.current?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  useEffect(() => {
+    if (!native) return;
+    const handles = [
+      App.addListener("appStateChange", ({ isActive }) => {
+        if (!isActive) {
+          void writer?.flush();
+          if (lock) protect(true);
+        }
+      }),
+      App.addListener("backButton", ({ canGoBack }) => {
+        const d = document.querySelector<HTMLDialogElement>("dialog[open]");
+        if (d) d.close();
+        else if (
+          writer &&
+          ["saving", "stale", "error"].includes(writer.status) &&
+          !confirm(t("Leave with unsaved changes?", "সংরক্ষণ না করেই যাবেন?"))
+        )
+          return;
+        else if (canGoBack) go(-1);
+        else App.minimizeApp();
+      }),
+    ];
+    return () => handles.forEach((h) => void h.then((v) => v.remove()));
+  });
+  const all = groups.flatMap((g) => [...g[2]]),
+    entry =
+      all.find(
+        (e) =>
+          e[0] === (pathname === "/owner/calculation" ? "/owner" : pathname),
+      ) ?? all[1],
+    Page = pages[pathname] ?? Semester;
+  const nav = (mobile = false) => (
+    <>
+      <div className="brand">
+        <img src="/logo.svg" width="40" height="40" alt="" />
+        <span>{brand}</span>
+        {mobile && (
+          <button
+            title={t("Close menu", "বন্ধ করুন")}
+            onClick={() => drawer.current?.close()}
+          >
+            <X />
+          </button>
+        )}
+      </div>
+      <nav>
+        {groups.map(([en, bn, links]) => (
+          <div key={en}>
+            <div className="group">{t(en, bn)}</div>
+            {links.map(([url, a, b, Icon]) => (
+              <NavLink
+                onClick={() => drawer.current?.close()}
+                end={url !== "/owner"}
+                key={url}
+                to={url}
+                aria-label={t(a, b)}
+                title={t(a, b)}
+              >
+                <Icon />
+                <span>{t(a, b)}</span>
+              </NavLink>
+            ))}
+          </div>
+        ))}
+      </nav>
+      {!mobile && (
+        <button
+          className="collapse"
+          title={t("Toggle sidebar", "মেনুর আকার")}
+          onClick={() => prefs({ rail: !p.rail })}
+        >
+          {p.rail ? <PanelLeftOpen /> : <PanelLeftClose />}
+          <span>{t("Collapse", "ছোট করুন")}</span>
+        </button>
+      )}
+    </>
+  );
+  if (guard)
+    return (
+      <div className="center">
+        <LockKeyhole />
+        <h1>{brand}</h1>
+        <button
+          className="primary"
+          onClick={() =>
+            Device.auth()
+              .then(() => protect(false))
+              .catch(() => {})
+          }
+        >
+          {t("Unlock", "আনলক")}
+        </button>
+      </div>
+    );
+  return (
+    <Context.Provider
+      value={{ s, change, prefs, t, go, online, ready, lock, secure, atomic }}
+    >
+      {!native && <VisitWindow />}
+      <div className={"shell " + (p.rail ? "rail" : "")} inert={busy}>
+        <aside>{nav()}</aside>
+        <dialog
+          ref={drawer}
+          aria-label={t("Menu", "মেনু")}
+          onClick={(e) => {
+            if (e.clientX > e.currentTarget.getBoundingClientRect().right)
+              drawer.current?.close();
+          }}
+        >
+          {nav(true)}
+        </dialog>
+        <div className="workspace">
+          <header>
+            <button
+              className="menu"
+              aria-label={t("Menu", "মেনু")}
+              onClick={() => drawer.current?.showModal()}
+            >
+              <Menu />
+            </button>
+            <b>
+              {pathname === "/report"
+                ? t("Report", "প্রতিবেদন")
+                : t(entry[1], entry[2])}
+            </b>
+            <div className="utilities">
+              <small role="status">
+                {status === "saved" && <CheckCheck />}
+                {t(...labels[status])}
+              </small>
+              {!online && <CloudOff aria-label={t("Offline", "অফলাইন")} />}
+              <button
+                onClick={() => prefs({ lang: p.lang === "en" ? "bn" : "en" })}
+              >
+                {t("বাংলা", "EN")}
+              </button>
+              <button
+                title={
+                  p.mask
+                    ? t("Show results", "ফল দেখান")
+                    : t("Hide results", "ফল লুকান")
+                }
+                onClick={() => prefs({ mask: !p.mask })}
+              >
+                {p.mask ? <EyeOff /> : <Eye />}
+              </button>
+              <button
+                title={t("Appearance", "সাজসজ্জা")}
+                onClick={() => go("/appearance")}
+              >
+                <Palette />
+              </button>
+            </div>
+          </header>
+          <main tabIndex={-1} ref={main}>
+            {update && (
+              <div className="line noprint" role="status">
+                {t(
+                  "An offline update is ready. Finish unsaved edits first.",
+                  "আপডেট প্রস্তুত। আগে সম্পাদনা শেষ করুন।",
+                )}
+                <button
+                  className="outline"
+                  onClick={() => {
+                    if (!["new", "saved"].includes(status))
+                      return alert(
+                        t(
+                          "Save or rescue your changes first.",
+                          "আগে পরিবর্তন সংরক্ষণ করুন।",
+                        ),
+                      );
+                    if (
+                      confirm(
+                        t(
+                          "Reload with the update? Unsaved inputs will close.",
+                          "আপডেট লোড করবেন? অসংরক্ষিত তথ্য বন্ধ হবে।",
+                        ),
+                      )
+                    ) {
+                      navigator.serviceWorker.addEventListener(
+                        "controllerchange",
+                        () => location.reload(),
+                        { once: true },
+                      );
+                      update.postMessage({ type: "SKIP_WAITING" });
+                    }
+                  }}
+                >
+                  {t("Update & reload", "আপডেট করুন")}
+                </button>
+              </div>
+            )}
+            {(status === "error" || status === "stale") && (
+              <div role="alert" className="error">
+                {t(
+                  "Unsaved changes. Export a private rescue file before reloading.",
+                  "সংরক্ষণ হয়নি। রিলোডের আগে ব্যক্তিগত ফাইল নিন।",
+                )}{" "}
+                {t(...labels[status])}
+                <button
+                  onClick={() =>
+                    writer && status === "error"
+                      ? writer.flush()
+                      : location.reload()
+                  }
+                >
+                  {writer && status === "error"
+                    ? t("Retry", "আবার চেষ্টা")
+                    : t("Reload", "রিলোড")}
+                </button>
+                <button
+                  onClick={async () => {
+                    if (
+                      confirm(
+                        t(
+                          "Export unmasked private data?",
+                          "গোপন তথ্য দৃশ্যমান অবস্থায় নেবেন?",
+                        ),
+                      )
+                    )
+                      await download(
+                        "rescue.json",
+                        "application/json",
+                        await (await import("./backup")).encode(s, ""),
+                      );
+                  }}
+                >
+                  {t("Rescue export", "উদ্ধার ফাইল")}
+                </button>
+              </div>
+            )}
+            {p.mask &&
+            ![
+              "/privacy",
+              "/preferences",
+              "/appearance",
+              "/help",
+              "/owner",
+            ].includes(pathname) ? (
+              <div className="center">
+                <EyeOff />
+                <h2>{t("Results hidden", "ফল লুকানো আছে")}</h2>
+                <button
+                  className="outline"
+                  onClick={() => prefs({ mask: false })}
+                >
+                  {t("Show results", "ফল দেখান")}
+                </button>
+              </div>
+            ) : (
+              <Suspense fallback={<p>…</p>}>
+                <Page key={pathname} />
+              </Suspense>
+            )}
+            <footer>
+              {t("Unofficial calculator", "অনানুষ্ঠানিক হিসাব")} ·{" "}
+              {ready
+                ? t("Ready offline", "অফলাইনে প্রস্তুত")
+                : t(
+                    "Offline setup not confirmed",
+                    "অফলাইন প্রস্তুতি নিশ্চিত হয়নি",
+                  )}{" "}
+              {p.remind && (
+                <button onClick={() => go("/backup")}>
+                  {t("Keep a recent backup", "সাম্প্রতিক ব্যাকআপ রাখুন")}
+                </button>
+              )}
+            </footer>
+          </main>
+        </div>
+      </div>
+    </Context.Provider>
+  );
+}
+async function boot() {
+  const root = createRoot(document.getElementById("root")!);
+  let initialLock = false;
+  if (native) {
+    try {
+      initialLock = (await Device.getLock()).enabled;
+    } catch {
+      root.render(
+        <button onClick={() => location.reload()}>Retry / আবার চেষ্টা</button>,
+      );
+      return;
+    }
+  }
+  try {
+    const db = await repository(),
+      snapshot = await db.read();
+    root.render(
+      <BrowserRouter>
+        <Portal {...{ db, snapshot, initialLock }} />
+      </BrowserRouter>,
+    );
+  } catch {
+    root.render(
+      <BrowserRouter>
+        <Portal
+          snapshot={{ data: fresh(), rev: 0 }}
+          initialLock={initialLock}
+        />
+      </BrowserRouter>,
+    );
+  }
+}
+void boot();

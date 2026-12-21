@@ -1,0 +1,133 @@
+.term-graph {
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.term-toolbar,
+.term-key,
+.term-key span,
+.term-toolbar h2,
+.term-toolbar [role="group"] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.term-toolbar,
+.term-key {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.term-toolbar [role="group"] {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.term-toolbar button {
+  font-size: 0.8rem;
+  min-height: 40px;
+  padding: 5px 13px;
+  border-radius: 9px;
+}
+.term-toolbar button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--surface);
+}
+.term-key {
+  font-size: 0.8rem;
+  color: var(--muted);
+  justify-content: flex-start;
+  margin: 15px 0 8px;
+  column-gap: 20px;
+  row-gap: 5px;
+}
+.term-key span:last-child {
+  margin-inline-start: auto;
+}
+.term-graph i {
+  display: block;
+  height: 11px;
+  border-radius: 3px;
+}
+.term-key i {
+  width: 21px;
+}
+.term-graph .sgpa {
+  background: var(--accent);
+}
+.term-graph .cgpa {
+  background:
+    repeating-linear-gradient(120deg, var(--muted) 0 3px, transparent 3px 5px),
+    var(--tint);
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.term-graph ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.term-graph li {
+  display: grid;
+  grid-template-columns: minmax(115px, 22%) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  font-size: 0.88rem;
+}
+.term-graph li:first-child {
+  margin-top: 15px;
+}
+.term-graph li:last-child {
+  padding-bottom: 0;
+}
+.term-graph li strong {
+  overflow-wrap: anywhere;
+}
+.term-value {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 10px;
+  font-weight: 680;
+  line-height: 1.65;
+}
+.term-track {
+  background:
+    repeating-linear-gradient(
+      to right,
+      transparent 0 calc(25% - 1px),
+      var(--line) calc(25% - 1px) 25%
+    ),
+    var(--bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.term-reading {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 7em;
+}
+.term-reading span {
+  font-size: 0.78em;
+  color: var(--muted);
+  align-self: center;
+}
+@container (max-width:520px) {
+  .term-graph li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .term-key span:last-child {
+    margin-inline-start: 0;
+  }
+  .term-toolbar [role="group"] {
+    width: 100%;
+  }
+  .term-toolbar button {
+    flex: 1;
+    padding: 5px;
+  }
+}

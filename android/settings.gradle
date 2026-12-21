@@ -1,0 +1,4 @@
+rootProject.name = 'Grade Bondhu'
+include ':app'
+
+apply from: 'capacitor.settings.gradle'

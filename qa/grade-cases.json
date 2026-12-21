@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "instructions": "Use these fixed examples as test inputs and assertions for the shared engine. Decimal strings preserve exact inputs. Use ASCII minus for grade comparison. Null displayGpa means no eligible credits. Null minimumDisplayedGpa means unreachable. I and W are excluded here. The maximum grade point is 4.00. All profiles are synthetic except the UGC marks scale.",
+  "caseCount": 50,
+  "cases": [
+    {
+      "id": "GB-001",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "0"
+      },
+      "expected": {
+        "grade": "F",
+        "points": "0.00"
+      }
+    },
+    {
+      "id": "GB-002",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "39.99"
+      },
+      "expected": {
+        "grade": "F",
+        "points": "0.00"
+      }
+    },
+    {
+      "id": "GB-003",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "40"
+      },
+      "expected": {
+        "grade": "D",
+        "points": "2.00"
+      }
+    },
+    {
+      "id": "GB-004",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "44.99"
+      },
+      "expected": {
+        "grade": "D",
+        "points": "2.00"
+      }
+    },
+    {
+      "id": "GB-005",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "45"
+      },
+      "expected": {
+        "grade": "C",
+        "points": "2.25"
+      }
+    },
+    {
+      "id": "GB-006",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "49.99"
+      },
+      "expected": {
+        "grade": "C",
+        "points": "2.25"
+      }
+    },
+    {
+      "id": "GB-007",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "50"
+      },
+      "expected": {
+        "grade": "C+",
+        "points": "2.50"
+      }
+    },
+    {
+      "id": "GB-008",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "54.99"
+      },
+      "expected": {
+        "grade": "C+",
+        "points": "2.50"
+      }
+    },
+    {
+      "id": "GB-009",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "55"
+      },
+      "expected": {
+        "grade": "B-",
+        "points": "2.75"
+      }
+    },
+    {
+      "id": "GB-010",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "59.99"
+      },
+      "expected": {
+        "grade": "B-",
+        "points": "2.75"
+      }
+    },
+    {
+      "id": "GB-011",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "60"
+      },
+      "expected": {
+        "grade": "B",
+        "points": "3.00"
+      }
+    },
+    {
+      "id": "GB-012",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "64.99"
+      },
+      "expected": {
+        "grade": "B",
+        "points": "3.00"
+      }
+    },
+    {
+      "id": "GB-013",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "65"
+      },
+      "expected": {
+        "grade": "B+",
+        "points": "3.25"
+      }
+    },
+    {
+      "id": "GB-014",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "69.99"
+      },
+      "expected": {
+        "grade": "B+",
+        "points": "3.25"
+      }
+    },
+    {
+      "id": "GB-015",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "70"
+      },
+      "expected": {
+        "grade": "A-",
+        "points": "3.50"
+      }
+    },
+    {
+      "id": "GB-016",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "74.99"
+      },
+      "expected": {
+        "grade": "A-",
+        "points": "3.50"
+      }
+    },
+    {
+      "id": "GB-017",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "75"
+      },
+      "expected": {
+        "grade": "A",
+        "points": "3.75"
+      }
+    },
+    {
+      "id": "GB-018",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "79.99"
+      },
+      "expected": {
+        "grade": "A",
+        "points": "3.75"
+      }
+    },
+    {
+      "id": "GB-019",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "80"
+      },
+      "expected": {
+        "grade": "A+",
+        "points": "4.00"
+      }
+    },
+    {
+      "id": "GB-020",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "100"
+      },
+      "expected": {
+        "grade": "A+",
+        "points": "4.00"
+      }
+    },
+    {
+      "id": "GB-021",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "৭৯.৯৯"
+      },
+      "expected": {
+        "grade": "A",
+        "points": "3.75"
+      }
+    },
+    {
+      "id": "GB-022",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "৮০"
+      },
+      "expected": {
+        "grade": "A+",
+        "points": "4.00"
+      }
+    },
+    {
+      "id": "GB-023",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "-1"
+      },
+      "expected": {
+        "state": "invalid"
+      }
+    },
+    {
+      "id": "GB-024",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "100.01"
+      },
+      "expected": {
+        "state": "invalid"
+      }
+    },
+    {
+      "id": "GB-025",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": "abc"
+      },
+      "expected": {
+        "state": "invalid"
+      }
+    },
+    {
+      "id": "GB-026",
+      "kind": "ugcMarks",
+      "inputs": {
+        "percent": ""
+      },
+      "expected": {
+        "state": "pending"
+      }
+    },
+    {
+      "id": "GB-027",
+      "kind": "rawMarks",
+      "inputs": {
+        "earned": "0",
+        "possible": "0"
+      },
+      "expected": {
+        "state": "invalid"
+      }
+    },
+    {
+      "id": "GB-028",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": [
+          {
+            "credits": "3",
+            "grade": "A"
+          },
+          {
+            "credits": "3",
+            "grade": "A-"
+          },
+          {
+            "credits": "1.5",
+            "grade": "A+"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": "3.70",
+        "qualityPoints": "27.75",
+        "gpaCredits": "7.5",
+        "earnedCredits": "7.5"
+      }
+    },
+    {
+      "id": "GB-029",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": [
+          {
+            "credits": "0.75",
+            "grade": "A+"
+          },
+          {
+            "credits": "1.5",
+            "grade": "B"
+          },
+          {
+            "credits": "2.5",
+            "grade": "A-"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": "3.42",
+        "qualityPoints": "16.25",
+        "gpaCredits": "4.75",
+        "earnedCredits": "4.75"
+      }
+    },
+    {
+      "id": "GB-030",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": [
+          {
+            "credits": "3",
+            "grade": "A+"
+          },
+          {
+            "credits": "3",
+            "grade": "F"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": "2.00",
+        "qualityPoints": "12",
+        "gpaCredits": "6",
+        "earnedCredits": "3"
+      }
+    },
+    {
+      "id": "GB-031",
+      "kind": "semester",
+      "inputs": {
+        "countF": false,
+        "courses": [
+          {
+            "credits": "3",
+            "grade": "A+"
+          },
+          {
+            "credits": "3",
+            "grade": "F"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": "4.00",
+        "qualityPoints": "12",
+        "gpaCredits": "3",
+        "earnedCredits": "3"
+      }
+    },
+    {
+      "id": "GB-032",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": [
+          {
+            "credits": "3",
+            "grade": "A+"
+          },
+          {
+            "credits": "3",
+            "grade": "W"
+          },
+          {
+            "credits": "3",
+            "grade": "I"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": "4.00",
+        "qualityPoints": "12",
+        "gpaCredits": "3",
+        "earnedCredits": "3"
+      }
+    },
+    {
+      "id": "GB-033",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": [
+          {
+            "credits": "3",
+            "grade": "W"
+          },
+          {
+            "credits": "3",
+            "grade": "I"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": null,
+        "qualityPoints": "0",
+        "gpaCredits": "0",
+        "earnedCredits": "0"
+      }
+    },
+    {
+      "id": "GB-034",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": [
+          {
+            "credits": "3",
+            "grade": "F"
+          }
+        ]
+      },
+      "expected": {
+        "displayGpa": "0.00",
+        "qualityPoints": "0",
+        "gpaCredits": "3",
+        "earnedCredits": "0"
+      }
+    },
+    {
+      "id": "GB-035",
+      "kind": "semester",
+      "inputs": {
+        "countF": true,
+        "courses": []
+      },
+      "expected": {
+        "displayGpa": null,
+        "qualityPoints": "0",
+        "gpaCredits": "0",
+        "earnedCredits": "0"
+      }
+    },
+    {
+      "id": "GB-036",
+      "kind": "repeat",
+      "inputs": {
+        "sameCourse": true,
+        "creditsEach": "3",
+        "chronologicalGrades": [
+          "A",
+          "B"
+        ],
+        "rule": "best"
+      },
+      "expected": {
+        "displayGpa": "3.75",
+        "gpaCredits": "3",
+        "earnedCredits": "3"
+      }
+    },
+    {
+      "id": "GB-037",
+      "kind": "repeat",
+      "inputs": {
+        "sameCourse": true,
+        "creditsEach": "3",
+        "chronologicalGrades": [
+          "A",
+          "B"
+        ],
+        "rule": "latest"
+      },
+      "expected": {
+        "displayGpa": "3.00",
+        "gpaCredits": "3",
+        "earnedCredits": "3"
+      }
+    },
+    {
+      "id": "GB-038",
+      "kind": "repeat",
+      "inputs": {
+        "sameCourse": true,
+        "creditsEach": "3",
+        "chronologicalGrades": [
+          "A",
+          "B"
+        ],
+        "rule": "all"
+      },
+      "expected": {
+        "displayGpa": "3.38",
+        "gpaCredits": "6",
+        "earnedCredits": "3"
+      }
+    },
+    {
+      "id": "GB-039",
+      "kind": "weightedCgpa",
+      "inputs": {
+        "terms": [
+          {
+            "gpa": "3.00",
+            "gpaCredits": "12"
+          },
+          {
+            "gpa": "4.00",
+            "gpaCredits": "18"
+          }
+        ]
+      },
+      "expected": {
+        "displayCgpa": "3.60",
+        "qualityPoints": "108"
+      }
+    },
+    {
+      "id": "GB-040",
+      "kind": "weightedCgpa",
+      "inputs": {
+        "terms": [
+          {
+            "gpa": "3.40",
+            "gpaCredits": "60"
+          },
+          {
+            "gpa": "3.90",
+            "gpaCredits": "15"
+          }
+        ]
+      },
+      "expected": {
+        "displayCgpa": "3.50",
+        "qualityPoints": "262.5"
+      }
+    },
+    {
+      "id": "GB-041",
+      "kind": "weightedCgpa",
+      "inputs": {
+        "terms": [
+          {
+            "gpa": "3.60",
+            "gpaCredits": "15"
+          },
+          {
+            "gpa": "3.65",
+            "gpaCredits": "15"
+          },
+          {
+            "gpa": "3.75",
+            "gpaCredits": "15"
+          },
+          {
+            "gpa": "3.88",
+            "gpaCredits": "15"
+          }
+        ]
+      },
+      "expected": {
+        "displayCgpa": "3.72",
+        "qualityPoints": "223.2"
+      }
+    },
+    {
+      "id": "GB-042",
+      "kind": "target",
+      "inputs": {
+        "currentCgpa": "3.4",
+        "gpaCredits": "60",
+        "futureCredits": "15",
+        "target": "3.50"
+      },
+      "expected": {
+        "reachable": true,
+        "minimumDisplayedGpa": "3.90",
+        "maximumDisplayedCgpa": "3.52"
+      }
+    },
+    {
+      "id": "GB-043",
+      "kind": "target",
+      "inputs": {
+        "currentCgpa": "3.40",
+        "gpaCredits": "60",
+        "futureCredits": "15",
+        "target": "3.90"
+      },
+      "expected": {
+        "reachable": false,
+        "minimumDisplayedGpa": null,
+        "maximumDisplayedCgpa": "3.52"
+      }
+    },
+    {
+      "id": "GB-044",
+      "kind": "target",
+      "inputs": {
+        "currentCgpa": "3.72",
+        "gpaCredits": "60",
+        "futureCredits": "15",
+        "target": "3.75"
+      },
+      "expected": {
+        "reachable": true,
+        "minimumDisplayedGpa": "3.87",
+        "maximumDisplayedCgpa": "3.78"
+      }
+    },
+    {
+      "id": "GB-045",
+      "kind": "target",
+      "inputs": {
+        "currentCgpa": "3.42",
+        "gpaCredits": "31",
+        "futureCredits": "13",
+        "target": "3.50"
+      },
+      "expected": {
+        "reachable": true,
+        "minimumDisplayedGpa": "3.70",
+        "maximumDisplayedCgpa": "3.59"
+      }
+    },
+    {
+      "id": "GB-046",
+      "kind": "target",
+      "inputs": {
+        "currentCgpa": "4",
+        "gpaCredits": "30",
+        "futureCredits": "12",
+        "target": "4"
+      },
+      "expected": {
+        "reachable": true,
+        "minimumDisplayedGpa": "4.00",
+        "maximumDisplayedCgpa": "4.00"
+      }
+    },
+    {
+      "id": "GB-047",
+      "kind": "target",
+      "inputs": {
+        "currentCgpa": "4",
+        "gpaCredits": "60",
+        "futureCredits": "12",
+        "target": "3.00"
+      },
+      "expected": {
+        "reachable": true,
+        "minimumDisplayedGpa": "0.00",
+        "maximumDisplayedCgpa": "4.00"
+      }
+    },
+    {
+      "id": "GB-048",
+      "kind": "finalExam",
+      "inputs": {
+        "earnedWeightedPoints": "42",
+        "finalWeightPercent": "50",
+        "finalOutOf": "50",
+        "targetPercent": "80",
+        "markIncrement": "1"
+      },
+      "expected": {
+        "requiredRawMarks": "38",
+        "requiredPercentBeforeIncrement": "76.00"
+      }
+    },
+    {
+      "id": "GB-049",
+      "kind": "finalExam",
+      "inputs": {
+        "earnedWeightedPoints": "47",
+        "finalWeightPercent": "40",
+        "finalOutOf": "80",
+        "targetPercent": "80",
+        "markIncrement": "1"
+      },
+      "expected": {
+        "requiredRawMarks": "66",
+        "requiredPercentBeforeIncrement": "82.50"
+      }
+    },
+    {
+      "id": "GB-050",
+      "kind": "finalExam",
+      "inputs": {
+        "earnedWeightedPoints": "49",
+        "finalWeightPercent": "40",
+        "finalOutOf": "50",
+        "targetPercent": "80",
+        "markIncrement": "1"
+      },
+      "expected": {
+        "requiredRawMarks": "39",
+        "requiredPercentBeforeIncrement": "77.50"
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+# Local workspace, private source material and owner snapshots
+.tools/
+.codex/
+references/
+GradeBondhu-Codex-Master-Prompt*.md
+START-HERE.md
+academic-record*
+academic_record*
+academic record*
+# Only this encrypted record is intended for Git and server recovery.
+*.vault*
+/server/owner.*
+!/server/owner.vault
+owner-password*
+password*.txt
+owner-local.*
+owner-online.*
+private/
+secrets/
+
+# User exports, recovery files and local databases
+Grade Bondhu*.json
+GradeBondhu*.json
+Grade Bondhu*.csv
+Grade Bondhu*.pdf
+rescue*.json
+backups/
+exports/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+
+# Environment files and signing material. Keep the blank project template.
+.vercel/
+.env*
+!/.env.example
+*.local
+.npmrc
+*.pem
+*.key
+*.jks
+*.keystore
+*.p12
+*.pfx
+key.properties
+keystore.properties
+signing.properties
+local.properties
+service-account*.json
+google-services.json
+
+# Dependencies, compiler output and generated test/packaging files
+node_modules/
+dist/
+.vite/
+.cache/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+artifacts/
+*.zip
+*.tar.gz
+*.7z
+*.log
+*.tmp
+*.bak
+.gradle/
+**/build/
+*.apk
+*.aab
+/android/app/src/androidTest/assets/
+
+# Local editor and OS state
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~
