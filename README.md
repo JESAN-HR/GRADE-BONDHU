@@ -2,7 +2,85 @@
 
 A bilingual, offline university GPA calculator for Bangladesh. The same React and TypeScript application runs in the browser and a Capacitor Android shell. Students calculate and store grades locally without signing in. A separate, optional server handles the owner's private web record.
 
-## Run on Windows, macOS or Linux
+**[Architecture](#architecture) · [Run locally](#run-locally) · [Workflows](#workflows) · [Testing](#check-changes) · [Android setup](#android)**
+
+## Architecture
+
+**Web starts at the repository root (`./`). Android Studio opens [`android/`](android/).** Both platforms run the React interface and grading engine in [`src/`](src/). A change to the GPA formula belongs in one place, [`src/engine.ts`](src/engine.ts).
+
+| Target             | Start here                                                  | Build from the repository root              | Output                                                     |
+| ------------------ | ----------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------- |
+| Web · PWA          | [`index.html`](index.html) → [`src/main.tsx`](src/main.tsx) | `npm run build`                             | `dist/`                                                    |
+| Android · debug    | [`android/app/`](android/app/)                              | `npm run sync` then `npm run apk`           | `android/app/build/outputs/apk/debug/app-debug.apk`        |
+| Android · release  | [`android/app/`](android/app/)                              | `npm run sync` then `npm run bundle`        | `android/app/build/outputs/bundle/release/app-release.aab` |
+| Private web portal | [`api/owner.js`](api/owner.js) → [`server/`](server/)       | `npm run owner:preview` after the web build | Node function at `POST /api/owner`                         |
+
+### One interface, two build paths
+
+```mermaid
+flowchart TD
+    UI["src/ · React + TypeScript"] --> Build["Vite production build"]
+    Assets["public/ · Icons and images"] --> Build
+    Build --> Dist["dist/ · Generated web app"]
+    Dist --> Web["Web · Browser or installed PWA"]
+    Dist --> Sync["Capacitor sync"]
+    Sync --> Native["android/app/ · WebView + native bridge"]
+    Native --> Gradle["Gradle · APK or AAB"]
+    Web -. "Private portal only" .-> API["api/owner.js · Vercel Function"]
+    API --> Vault["server/owner.vault · Encrypted snapshot"]
+
+    classDef shared fill:#f2f4f7,stroke:#667085,color:#101828
+    classDef target fill:#181818,stroke:#555,color:#fff
+    classDef privateNode fill:#fff4d6,stroke:#aa7618,color:#513300
+    class UI,Assets,Build,Dist,Sync shared
+    class Web,Native,Gradle target
+    class API,Vault privateNode
+```
+
+**Web deployment.** Set Vercel’s Root Directory to `./` when this README is at the repository root. [`vercel.json`](vercel.json) configures Vite, the build output, client routes and the private function. [`vite.config.ts`](vite.config.ts) configures the service worker. After the first successful load, students can reopen the calculator offline.
+
+**Android packaging.** [`capacitor.config.ts`](capacitor.config.ts) points Capacitor at `dist/`. The sync command rebuilds the web app and copies it into `android/app/src/main/assets/public/`. Edit the original files under `src/` and `public/`, then sync again. Gradle bundles those assets into the app so the calculator can launch offline.
+
+### Where to make a change
+
+| Area                    | Source                                                                                                                                                                                                     | Responsibility                                                               |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Navigation and language | [main.tsx](src/main.tsx) · [ui.tsx](src/ui.tsx)                                                                                                                                                            | Routes, application state, English and Bangla labels, shared controls        |
+| Grade rules             | [model.ts](src/model.ts) · [engine.ts](src/engine.ts) · [Scales.tsx](src/Scales.tsx)                                                                                                                       | Data schemas, grading scales, decimal arithmetic and repeat policies         |
+| Calculators             | [Courses.tsx](src/Courses.tsx) · [Calculators.tsx](src/Calculators.tsx) · [Scenarios.tsx](src/Scenarios.tsx)                                                                                               | Course entry, weighted CGPA, targets, exams and what-if plans                |
+| Academic history        | [Records.tsx](src/Records.tsx) · [SemesterGraph.tsx](src/SemesterGraph.tsx) · [Insights.tsx](src/Insights.tsx)                                                                                             | Saved semesters, progress charts, reports and CSV                            |
+| Storage and transfers   | [storage.ts](src/storage.ts) · [CalculationFile.tsx](src/CalculationFile.tsx) · [backup.ts](src/backup.ts)                                                                                                 | Revision checks, individual JSON files and full backups                      |
+| Native features         | [platform.ts](src/platform.ts) · [MainActivity.java](android/app/src/main/java/dev/gradebondhu/app/MainActivity.java) · [DeviceTools.java](android/app/src/main/java/dev/gradebondhu/app/DeviceTools.java) | Android bridge registration, file export, printing and device authentication |
+| Jesan’s Maya            | [OwnerProfile.tsx](src/OwnerProfile.tsx) · [Owner.tsx](src/Owner.tsx) · [OwnerRecord.tsx](src/OwnerRecord.tsx)                                                                                             | Public profile, private unlock and next-semester projections                 |
+| Verification            | [qa/grade-cases.json](qa/grade-cases.json) · [tests/](tests/) · [scripts/](scripts/)                                                                                                                       | 50 reference cases, unit tests, browser workflows and build helpers          |
+
+### How a grade becomes a result
+
+```mermaid
+flowchart LR
+    A["Course rows"] --> B["Evaluate each grade"]
+    B --> C["Semester totals"]
+    C --> D["SGPA"]
+    B --> E["History + repeat rules"]
+    F["Opening balance"] --> E
+    E --> G["Overall CGPA"]
+```
+
+The engine keeps full precision until display. For example, a 3-credit A (3.75) and a 1.5-credit B (3.00) earn 15.75 quality points. Dividing by 4.5 counted credits gives **3.50**. The cumulative calculation uses eligible course attempts and the opening balance, so a larger semester carries more weight.
+
+### Where data lives
+
+| Data                                      | Web                                                           | Android                        |
+| ----------------------------------------- | ------------------------------------------------------------- | ------------------------------ |
+| Calculator files                          | Service worker cache after setup                              | Bundled WebView assets         |
+| Student drafts, preferences and semesters | IndexedDB through Dexie                                       | Local SQLite through Capacitor |
+| Owner’s university record                 | Password-protected web request, held in memory while unlocked | Excluded from the app          |
+
+The [storage layer](src/storage.ts) selects a repository at runtime. Its writer checks revisions to prevent an older tab from overwriting a newer save. To move student data between browsers or devices, use [Backup & restore](docs/DATA_AND_RECOVERY.md).
+
+The public profile works offline. Unlocking the separate owner record calls the [request handler](server/owner-handler.mjs), which uses [scrypt and AES-256-GCM](server/vault.mjs). Only the encrypted snapshot is versioned. Anyone with repository access can try password guesses offline. See [portal recovery](docs/PRIVATE_PORTAL.md) for the security and recovery details.
+
+## Run locally
 
 Use Node 24.22.0 with npm 11.19.1. In PowerShell or a Unix shell, open the directory containing this README. For Windows script execution restrictions use npm.cmd and npx.cmd in place of npm and npx.
 
