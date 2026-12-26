@@ -39,7 +39,11 @@ export function InfoArticle({
           <a
             className="gb-action"
             href={
-              about ? "/" : policy ? infoUrl("/delete-data", bn) : "/privacy"
+              about
+                ? "/semester-gpa"
+                : policy
+                  ? infoUrl("/delete-data", bn)
+                  : "/privacy"
             }
           >
             {about

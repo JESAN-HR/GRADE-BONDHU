@@ -14,7 +14,7 @@ async function calculate(page: Page) {
 test("fresh, offline reopening, edit and delete", async ({ page, context }) => {
   const requests = new Set<string>();
   context.on("request", (r) => requests.add(new URL(r.url()).origin));
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("footer")).toContainText("Ready offline", {
     timeout: 25000,
   });
@@ -54,10 +54,10 @@ test("fresh, offline reopening, edit and delete", async ({ page, context }) => {
   ).toEqual([]);
 });
 test("stale writer cannot replace newer data", async ({ page, context }) => {
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator(".course")).toHaveCount(3);
   const tab = await context.newPage();
-  await tab.goto("/");
+  await tab.goto("/semester-gpa");
   await expect(tab.locator(".course")).toHaveCount(3);
   await calculate(page);
   await tab.locator(".course input").first().fill("other");
@@ -66,7 +66,7 @@ test("stale writer cannot replace newer data", async ({ page, context }) => {
   await expect(page.locator(".score")).toHaveText("3.70");
 });
 test("drawer keyboard and small layouts", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await calculate(page);
   for (const language of ["en", "bn"]) {
     if (language === "bn")

@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { infoPages } from "./info";
 import { InfoLinks } from "./InfoLinks";
+import { Welcome } from "./Welcome";
 import { VisitWindow } from "./VisitWindow";
 import {
   useState,
@@ -12,6 +13,7 @@ import {
 } from "react";
 import {
   BrowserRouter,
+  Link,
   NavLink,
   useLocation,
   useNavigate,
@@ -61,7 +63,7 @@ import { brand, Context, type T } from "./ui";
 import { Semester } from "./Courses";
 import "./style.css";
 const pages: Record<string, ComponentType> = {
-  "/": Semester,
+  "/semester-gpa": Semester,
   "/semesters": lazy(() => import("./Records")),
   "/appearance": lazy(() => import("./Appearance")),
 };
@@ -123,14 +125,14 @@ const groups = [
     "সারাংশ",
     [
       ["/dashboard", "Dashboard", "ড্যাশবোর্ড", LayoutDashboard],
-      ["/owner", "Jesan's Maya", "Jesan's Maya", UserRound],
+      ["/owner", "Owners Info", "Owners Info", UserRound],
     ],
   ],
   [
     "Calculate",
     "হিসাব",
     [
-      ["/", "Semester GPA", "সেমিস্টার জিপিএ", Calculator],
+      ["/semester-gpa", "Semester GPA", "সেমিস্টার জিপিএ", Calculator],
       ["/overall", "Overall CGPA", "সামগ্রিক সিজিপিএ", GraduationCap],
       ["/marks", "Marks converter", "নম্বর রূপান্তর", Percent],
     ],
@@ -209,6 +211,7 @@ function Portal({
     p = s.prefs;
   const t: T = (a, b) => (p.lang === "en" ? a : b);
   useEffect(() => {
+    if (native && pathname === "/") go("/semester-gpa", { replace: true });
     if (pathname === "/quick") go("/overall", { replace: true });
   }, [pathname, go]);
   const change = (d: Partial<State>) => {
@@ -332,14 +335,22 @@ function Portal({
       all.find(
         (e) =>
           e[0] === (pathname === "/owner/calculation" ? "/owner" : pathname),
-      ) ?? all[1],
+      ) ?? all[2],
     guide = infoPages.find(([path]) => path === pathname),
     Page = guide ? NativeInfo : (pages[pathname] ?? Semester);
   const nav = (mobile = false) => (
     <>
       <div className="brand">
-        <img src="/logo.svg" width="40" height="40" alt="" />
-        <span>{brand}</span>
+        <Link
+          className="brand-link"
+          to="/dashboard"
+          aria-label={brand}
+          title={t("Open dashboard", "ড্যাশবোর্ড খুলুন")}
+          onClick={() => drawer.current?.close()}
+        >
+          <img src="/logo.svg" width="40" height="40" alt="" />
+          <span>{brand}</span>
+        </Link>
         {mobile && (
           <button
             title={t("Close menu", "বন্ধ করুন")}
@@ -381,6 +392,24 @@ function Portal({
       )}
     </>
   );
+  const context = {
+    s,
+    change,
+    prefs,
+    t,
+    go,
+    online,
+    ready,
+    lock,
+    secure,
+    atomic,
+  };
+  if (!native && pathname === "/")
+    return (
+      <Context.Provider value={context}>
+        <Welcome />
+      </Context.Provider>
+    );
   if (guard)
     return (
       <div className="center">
@@ -399,9 +428,7 @@ function Portal({
       </div>
     );
   return (
-    <Context.Provider
-      value={{ s, change, prefs, t, go, online, ready, lock, secure, atomic }}
-    >
+    <Context.Provider value={context}>
       {!native && pathname !== "/privacy" && <VisitWindow />}
       <div className={"shell " + (p.rail ? "rail" : "")} inert={busy}>
         <aside>{nav()}</aside>

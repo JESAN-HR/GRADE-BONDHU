@@ -5,7 +5,7 @@ test("IT facts rotate, pause and dismiss, with no outgoing store link until rele
   context,
 }) => {
   await page.clock.install();
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   const dialog = page.getByRole("dialog", { name: "Do you know?" });
   await expect(dialog).toBeVisible();
   await expect(page.locator("footer")).toContainText("Ready offline");

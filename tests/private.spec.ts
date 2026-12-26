@@ -88,7 +88,7 @@ test("private results stay separate from saved records, close on exit and clear 
   await expect(page.getByLabel("Owner password")).toBeVisible();
   await expect(page.locator(".owner-record")).toHaveCount(0);
   await unlock();
-  await page.locator('aside a[href="/dashboard"]').click();
+  await page.locator('aside nav a[href="/dashboard"]').click();
   await expect(page.locator("main")).toContainText("Save your first semester");
   await page.goBack();
   await expect(page.getByLabel("Owner password")).toBeVisible();

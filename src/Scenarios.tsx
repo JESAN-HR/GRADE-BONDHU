@@ -120,7 +120,7 @@ export function Retake() {
                       updated: now(),
                     },
                   });
-                  go("/");
+                  go("/semester-gpa");
                 }
               }}
             >

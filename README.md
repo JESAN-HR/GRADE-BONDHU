@@ -51,7 +51,7 @@ flowchart TD
 | Academic history        | [Records.tsx](src/Records.tsx) · [SemesterGraph.tsx](src/SemesterGraph.tsx) · [Insights.tsx](src/Insights.tsx)                                                                                             | Saved semesters, progress charts, reports and CSV                            |
 | Storage and transfers   | [storage.ts](src/storage.ts) · [CalculationFile.tsx](src/CalculationFile.tsx) · [backup.ts](src/backup.ts)                                                                                                 | Revision checks, individual JSON files and full backups                      |
 | Native features         | [platform.ts](src/platform.ts) · [MainActivity.java](android/app/src/main/java/dev/gradebondhu/app/MainActivity.java) · [DeviceTools.java](android/app/src/main/java/dev/gradebondhu/app/DeviceTools.java) | Android bridge registration, file export, printing and device authentication |
-| Jesan’s Maya            | [OwnerProfile.tsx](src/OwnerProfile.tsx) · [Owner.tsx](src/Owner.tsx) · [OwnerRecord.tsx](src/OwnerRecord.tsx)                                                                                             | Public profile, private unlock and next-semester projections                 |
+| Owners Info             | [OwnerProfile.tsx](src/OwnerProfile.tsx) · [Owner.tsx](src/Owner.tsx) · [OwnerRecord.tsx](src/OwnerRecord.tsx)                                                                                             | Public profile, private unlock and next-semester projections                 |
 | Verification            | [qa/grade-cases.json](qa/grade-cases.json) · [tests/](tests/) · [scripts/](scripts/)                                                                                                                       | 50 reference cases, unit tests, browser workflows and build helpers          |
 
 ### How a grade becomes a result
@@ -103,9 +103,10 @@ Open [the preview](http://127.0.0.1:4174/), wait for Ready offline and use the b
 - Select grades or choose marks, points or status in each row. Use Save semester to promote a draft. My semesters edits saved terms. Overall CGPA separates recorded data from manual summaries.
 - Download JSON in Semester GPA, My semesters or manual Overall CGPA. Use Upload JSON in the matching calculator. Older Quick CGPA files also open in manual Overall CGPA. An imported semester replaces only the draft after confirmation. Use Backup & restore for a complete transfer including linked retakes and preferences.
 - Use Dashboard → Preview unofficial report to print, save a PDF with the local print service or download CSV. The report selector also offers saved projections.
-- The web visit window shows a rotating IT fact once per tab session. Pause, advance, dismiss or press Escape. The Google Play button explains the pending release while playUrl is blank in src/VisitWindow.tsx.
+- The website opens at the welcome page (`/`). Choose **Let’s go** to open Semester GPA at `/semester-gpa`. Bookmark this URL to skip the welcome page. Android opens the calculator directly. Select the cap or Grade Bondhu name in the sidebar to reach Dashboard.
+- Open **Do you know?** on the welcome page for rotating IT facts. Direct calculator visits can also show the facts once per tab. Pause, advance, dismiss or press Escape. The Google Play button explains the pending release while playUrl is blank in src/VisitWindow.tsx.
 - Dashboard, Overall CGPA and Semester graph compare semester and cumulative GPAs. Toggle one or both series. Save semesters in chronological order.
-- Jesan's Maya opens a public profile with education and links. On the web, scroll to Private portal to unlock the separate encrypted web record. See [private portal instructions](docs/PRIVATE_PORTAL.md). The static site and Android app contain no private records.
+- Owners Info opens a public profile with education and links. On the web, scroll to Private portal to unlock the separate encrypted web record. See [private portal instructions](docs/PRIVATE_PORTAL.md). The static site and Android app contain no private records.
 - English and Bangla work offline. The owner-selected default is Semi Dark, Charcoal and Modern. Appearance allows additional accents, fonts and text scaling.
 
 ## Check changes

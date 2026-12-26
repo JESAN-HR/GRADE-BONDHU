@@ -4,11 +4,11 @@ test("semester graph follows saved grades, masking and display filters offline",
   context,
 }) => {
   page.on("dialog", (d) => d.accept());
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("footer")).toContainText("Ready offline");
   await context.setOffline(true);
   for (const grade of ["A+", "B", "A-"]) {
-    await page.goto("/");
+    await page.goto("/semester-gpa");
     await page
       .locator(".course")
       .first()

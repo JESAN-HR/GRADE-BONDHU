@@ -6,7 +6,7 @@ test("a course calculation round-trips without changing history or creating dupl
   context,
 }) => {
   page.on("dialog", (d) => d.accept());
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("footer")).toContainText("Ready offline");
   await context.setOffline(true);
   await page.locator(".course input").first().fill("Physics পদার্থ");
@@ -28,7 +28,7 @@ test("a course calculation round-trips without changing history or creating dupl
   );
   await page.getByText("Save semester", { exact: true }).click();
   await expect(page.locator("main")).toContainText("CGPA 3.75");
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await page.locator("input[type=file]").setInputFiles(f);
   await expect(page.locator("main")).toContainText("already saved");
   await page.goto("/overall");
@@ -83,7 +83,7 @@ test("only the private owner calculation is locked, even by direct offline navig
   await expect(page.getByLabel("Owner password")).toHaveCount(0);
 });
 test("real old database, failed write, retry, undo", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await page.locator(".course input").first().fill("Migration demo");
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.goto("/logo.svg");
@@ -117,7 +117,7 @@ test("real old database, failed write, retry, undo", async ({ page }) => {
       req.onerror = bad;
     });
   });
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator(".course input").first()).toHaveValue(
     "Migration demo",
   );

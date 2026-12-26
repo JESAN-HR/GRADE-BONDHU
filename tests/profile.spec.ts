@@ -1,12 +1,12 @@
 import { test, expect } from "./web";
-test("Jesan's Maya is public offline, with a separate private portal below the profile", async ({
+test("Owners Info is public offline, with a separate private portal below the profile", async ({
   page,
   context,
 }) => {
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("footer")).toContainText("Ready offline");
   await context.setOffline(true);
-  await page.getByRole("link", { name: "Jesan's Maya" }).click();
+  await page.getByRole("link", { name: "Owners Info" }).click();
   await expect(page).toHaveURL(/\/owner$/);
   await page.reload();
   await expect(

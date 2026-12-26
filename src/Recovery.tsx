@@ -267,8 +267,8 @@ export function Privacy() {
       </p>
       <p>
         {t(
-          "Jesan’s Maya has a public profile and a separate private web portal. Unlock sends the password to the site’s server to decrypt the owner’s record. The app keeps that record in memory until locked and excludes it from local backups.",
-          "Jesan’s Maya-তে সবার জন্য পরিচিতি ও আলাদা ব্যক্তিগত ওয়েব পোর্টাল আছে। আনলক করলে মালিকের এনক্রিপ্ট করা ফল খুলতে পাসওয়ার্ড সার্ভারে পাঠানো হয়। ফল লক করা পর্যন্ত মেমোরিতে থাকে এবং স্থানীয় ব্যাকআপে যায় না।",
+          "Owners Info has a public profile and a separate private web portal. Unlock sends the password to the site’s server to decrypt the owner’s record. The app keeps that record in memory until locked and excludes it from local backups.",
+          "Owners Info-তে সবার জন্য পরিচিতি ও আলাদা ব্যক্তিগত ওয়েব পোর্টাল আছে। আনলক করলে মালিকের এনক্রিপ্ট করা ফল খুলতে পাসওয়ার্ড সার্ভারে পাঠানো হয়। ফল লক করা পর্যন্ত মেমোরিতে থাকে এবং স্থানীয় ব্যাকআপে যায় না।",
         )}
       </p>
       <p>
@@ -312,7 +312,7 @@ export function Privacy() {
             )
           ) {
             if (await atomic({ ...fresh(), balance: zero }))
-              location.replace("/");
+              location.replace("/semester-gpa");
             else
               say(
                 t(

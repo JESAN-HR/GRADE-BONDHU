@@ -8,12 +8,12 @@ test("all routes cached offline with no horizontal page overflow", async ({
   test.setTimeout(180000);
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("footer")).toContainText("Ready offline", {
     timeout: 25000,
   });
   const paths = await page
-    .locator("aside a")
+    .locator("aside nav a")
     .evaluateAll((items) => items.map((a) => a.getAttribute("href")!));
   expect(paths).toHaveLength(18);
   expect(paths).not.toContain("/quick");
@@ -22,7 +22,7 @@ test("all routes cached offline with no horizontal page overflow", async ({
   for (const url of [...paths, "/report", "/owner/calculation"]) {
     await page.goto(url);
     await expect(page.locator("main .panel").first()).toBeVisible();
-    if (url !== "/") await expect(page.locator(".live")).toHaveCount(0);
+    if (url !== "/semester-gpa") await expect(page.locator(".live")).toHaveCount(0);
     for (const language of ["en", "bn"]) {
       if ((await page.locator("html").getAttribute("lang")) !== language)
         await page.locator(".utilities button").first().click();
@@ -77,7 +77,7 @@ test("offline masked report, CSV, PDF, encrypted export, erase and restore", asy
   context,
 }) => {
   page.on("dialog", async (d) => d.accept());
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("footer")).toContainText("Ready offline");
   await context.setOffline(true);
   await page.locator(".course input").first().fill("=1+1");
@@ -110,7 +110,7 @@ test("offline masked report, CSV, PDF, encrypted export, erase and restore", asy
   const f = await (await dl).path();
   await page.goto("/privacy");
   await page.getByText("Erase all local data").click();
-  await expect(page).toHaveURL(/4173\/$/);
+  await expect(page).toHaveURL(/\/semester-gpa$/);
   await page.goto("/backup");
   const file = page.locator("input[type=file]");
   await pass.fill("wrong");
@@ -135,7 +135,7 @@ test("system, swatches, fonts, 200% and accessibility", async ({ page }) => {
   for (const btn of await page.locator(".typegrid button").all())
     await btn.click();
   await page.getByText("Restore appearance defaults").click();
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator(".course")).toHaveCount(3);
   const checks = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
@@ -159,7 +159,7 @@ test("storage blocked and quota error keep unsaved work visible", async ({
       throw new DOMException("blocked", "SecurityError");
     };
   });
-  await page.goto("/");
+  await page.goto("/semester-gpa");
   await expect(page.locator("main")).toContainText("Unsaved changes");
   await page
     .locator(".course")

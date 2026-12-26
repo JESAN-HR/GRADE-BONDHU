@@ -17,7 +17,7 @@ import { Rows, usable } from "./Courses";
 export function Start() {
   const { go, t } = useApp();
   return (
-    <button className="primary" onClick={() => go("/")}>
+    <button className="primary" onClick={() => go("/semester-gpa")}>
       <Plus />
       {t("Calculate GPA", "জিপিএ হিসাব")}
     </button>

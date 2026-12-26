@@ -72,8 +72,8 @@ export function Owner() {
         {native ? (
           <Note>
             {t(
-              "Open Jesan’s Maya on the Grade Bondhu website to access private results. The offline Android app keeps your calculations on this device.",
-              "ব্যক্তিগত ফলের জন্য Grade Bondhu ওয়েবসাইটে Jesan’s Maya খুলুন। অ্যান্ড্রয়েড অ্যাপে আপনার হিসাব এই ডিভাইসেই থাকে।",
+              "Open Owners Info on the Grade Bondhu website to access private results. The offline Android app keeps your calculations on this device.",
+              "ব্যক্তিগত ফলের জন্য Grade Bondhu ওয়েবসাইটে Owners Info খুলুন। অ্যান্ড্রয়েড অ্যাপে আপনার হিসাব এই ডিভাইসেই থাকে।",
             )}
           </Note>
         ) : (

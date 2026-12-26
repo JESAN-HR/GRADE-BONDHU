@@ -233,7 +233,7 @@ try {
   );
   await page.getByLabel("Owner password").waitFor();
   assert.equal(await page.locator(".owner-term").count(), 0);
-  await page.locator('aside a[href="/"]').click();
+  await page.locator('aside nav a[href="/semester-gpa"]').click();
   await page.waitForSelector(".course");
   await page.locator('aside a[href="/owner"]').click();
   await page.getByRole("button", { name: "Private portal" }).click();

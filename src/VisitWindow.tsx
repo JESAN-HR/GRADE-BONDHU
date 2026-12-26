@@ -32,10 +32,22 @@ const facts = [
     "Grade Bondhu সার্ভিস ওয়ার্কার দিয়ে ব্রাউজারে ক্যালকুলেটরের ফাইল রাখে। প্রস্তুতি শেষ হলে ইন্টারনেট ছাড়াও ফল হিসাব করতে পারবেন।",
   ],
 ] as const;
-export function VisitWindow() {
+function markVisit() {
+  try {
+    sessionStorage.setItem(sessionKey, "1");
+  } catch {
+    /* Storage may be disabled. */
+  }
+}
+export function VisitWindow({ manual = false }: { manual?: boolean }) {
   const { t } = useApp();
   const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (manual) markVisit();
+  }, [manual]);
   const [visible, show] = useState(() => {
+    if (manual) return false;
     try {
       return !sessionStorage.getItem(sessionKey);
     } catch {
@@ -60,14 +72,30 @@ export function VisitWindow() {
     );
     return () => window.clearTimeout(timer);
   }, [index, visible, paused]);
-  if (!visible) return null;
+  const openFacts = manual && (
+    <button
+      ref={trigger}
+      type="button"
+      aria-haspopup="dialog"
+      aria-label={t("Do you know?", "আপনি কি জানেন?")}
+      onClick={() => {
+        pause(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        notify(false);
+        show(true);
+      }}
+    >
+      <Lightbulb />
+      <span>{t("Do you know?", "আপনি কি জানেন?")}</span>
+    </button>
+  );
+  if (!visible) return openFacts;
   const close = () => {
-    try {
-      sessionStorage.setItem(sessionKey, "1");
-    } catch {
-      /* The page still works when storage is disabled. */
-    }
+    markVisit();
     show(false);
+    if (manual) {
+      trigger.current?.focus();
+      return;
+    }
     document.querySelector("main")?.focus({ preventScroll: true });
   };
   const play = (
@@ -93,83 +121,86 @@ export function VisitWindow() {
     </>
   );
   return (
-    <dialog
-      className="visit-window"
-      ref={dialog}
-      onClose={close}
-      aria-labelledby="visit-title"
-    >
-      <div className="visit-top">
-        <span>
-          <Lightbulb aria-hidden="true" />
-        </span>
-        <h2 id="visit-title">{t("Do you know?", "আপনি কি জানেন?")}</h2>
+    <>
+      {openFacts}
+      <dialog
+        className="visit-window"
+        ref={dialog}
+        onClose={close}
+        aria-labelledby="visit-title"
+      >
+        <div className="visit-top">
+          <span>
+            <Lightbulb aria-hidden="true" />
+          </span>
+          <h2 id="visit-title">{t("Do you know?", "আপনি কি জানেন?")}</h2>
+          <button
+            type="button"
+            aria-label={t("Close", "বন্ধ করুন")}
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <p className="visit-fact" aria-live={paused ? "polite" : "off"}>
+          {t(facts[index][0], facts[index][1])}
+        </p>
+        <div className="visit-controls">
+          <div aria-hidden="true">
+            {facts.map((_, i) => (
+              <i key={i} className={i === index ? "current" : ""} />
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label={
+              paused
+                ? t("Resume facts", "আবার চালু করুন")
+                : t("Pause facts", "বদলানো থামান")
+            }
+            onClick={() => pause(!paused)}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+          <button type="button" onClick={() => set((index + 1) % facts.length)}>
+            {t("Next fact", "পরের তথ্য")} <ChevronRight />
+          </button>
+        </div>
+        {playUrl ? (
+          <a
+            className="play-link"
+            href={playUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {play}
+          </a>
+        ) : (
+          <button
+            type="button"
+            className="play-link"
+            aria-expanded={notice}
+            onClick={() => notify(!notice)}
+          >
+            {play}
+          </button>
+        )}
+        {notice && (
+          <p className="store-note" role="status">
+            {t(
+              "The install link will appear here after release. You can use Grade Bondhu on the web today.",
+              "প্রকাশের পর এখানে ইনস্টল করার লিংক পাবেন। এখনই ওয়েবে Grade Bondhu ব্যবহার করতে পারবেন।",
+            )}
+          </p>
+        )}
         <button
           type="button"
-          aria-label={t("Close", "বন্ধ করুন")}
+          className="outline visit-ok"
           onClick={() => dialog.current?.close()}
         >
-          <X />
+          {t("OK, thanks for the info", "ঠিক আছে, তথ্যের জন্য ধন্যবাদ")}
         </button>
-      </div>
-      <p className="visit-fact" aria-live={paused ? "polite" : "off"}>
-        {t(facts[index][0], facts[index][1])}
-      </p>
-      <div className="visit-controls">
-        <div aria-hidden="true">
-          {facts.map((_, i) => (
-            <i key={i} className={i === index ? "current" : ""} />
-          ))}
-        </div>
-        <button
-          type="button"
-          aria-label={
-            paused
-              ? t("Resume facts", "আবার চালু করুন")
-              : t("Pause facts", "বদলানো থামান")
-          }
-          onClick={() => pause(!paused)}
-        >
-          {paused ? <Play /> : <Pause />}
-        </button>
-        <button type="button" onClick={() => set((index + 1) % facts.length)}>
-          {t("Next fact", "পরের তথ্য")} <ChevronRight />
-        </button>
-      </div>
-      {playUrl ? (
-        <a
-          className="play-link"
-          href={playUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {play}
-        </a>
-      ) : (
-        <button
-          type="button"
-          className="play-link"
-          aria-expanded={notice}
-          onClick={() => notify(!notice)}
-        >
-          {play}
-        </button>
-      )}
-      {notice && (
-        <p className="store-note" role="status">
-          {t(
-            "The install link will appear here after release. You can use Grade Bondhu on the web today.",
-            "প্রকাশের পর এখানে ইনস্টল করার লিংক পাবেন। এখনই ওয়েবে Grade Bondhu ব্যবহার করতে পারবেন।",
-          )}
-        </p>
-      )}
-      <button
-        type="button"
-        className="outline visit-ok"
-        onClick={() => dialog.current?.close()}
-      >
-        {t("OK, thanks for the info", "ঠিক আছে, তথ্যের জন্য ধন্যবাদ")}
-      </button>
-    </dialog>
+      </dialog>
+    </>
   );
 }

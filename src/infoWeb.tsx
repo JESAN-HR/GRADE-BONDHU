@@ -27,7 +27,7 @@ function documentPage(path: InfoPath, bn: boolean) {
         <body className="gb-public">
           <header>
             <div className="gb-wrap">
-              <a href="/" className="gb-name">
+              <a href="/dashboard" className="gb-name">
                 <img width="38" height="38" src="/logo.svg" alt="" />
                 Grade Bondhu
               </a>
@@ -57,7 +57,9 @@ function documentPage(path: InfoPath, bn: boolean) {
           </main>
           <footer className="gb-wrap">
             <strong>Grade Bondhu</strong>
-            <a href="/">{bn ? "ক্যালকুলেটর খুলুন" : "Open calculator"} →</a>
+            <a href="/semester-gpa">
+              {bn ? "ক্যালকুলেটর খুলুন" : "Open calculator"} →
+            </a>
           </footer>
         </body>
       </html>,

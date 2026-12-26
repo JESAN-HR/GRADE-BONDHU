@@ -136,8 +136,8 @@ export function article(path: InfoPath, bn: boolean): Article {
       [
         t("Website and owner portal", "ওয়েবসাইট ও মালিকের পোর্টাল"),
         t(
-          "Our web host, Vercel, may process request details such as IP address, browser and requested URL to serve and secure the site. The separate Jesan’s Maya web portal sends the owner’s password over HTTPS to unlock an encrypted owner record. The server uses IP addresses for short-term request limits. The browser clears the unlocked view on lock or exit. This portal is separate from the Android app and student calculations.",
-          "সাইট চালানো ও নিরাপত্তার জন্য ওয়েব হোস্ট Vercel আইপি ঠিকানা, ব্রাউজার ও অনুরোধ করা URL প্রক্রিয়া করতে পারে। Jesan’s Maya ওয়েব পোর্টালে মালিকের এনক্রিপ্ট করা ফল খুলতে HTTPS দিয়ে তাঁর পাসওয়ার্ড সার্ভারে যায়। অনুরোধের হার সীমিত করতে সার্ভার স্বল্প সময়ের জন্য আইপি ঠিকানা ব্যবহার করে। লক করলে বা বের হলে খোলা ফল সরে যায়। এই পোর্টাল অ্যান্ড্রয়েড অ্যাপ ও শিক্ষার্থীর হিসাব থেকে আলাদা।",
+          "Our web host, Vercel, may process request details such as IP address, browser and requested URL to serve and secure the site. The separate Owners Info web portal sends the owner’s password over HTTPS to unlock an encrypted owner record. The server uses IP addresses for short-term request limits. The browser clears the unlocked view on lock or exit. This portal is separate from the Android app and student calculations.",
+          "সাইট চালানো ও নিরাপত্তার জন্য ওয়েব হোস্ট Vercel আইপি ঠিকানা, ব্রাউজার ও অনুরোধ করা URL প্রক্রিয়া করতে পারে। Owners Info ওয়েব পোর্টালে মালিকের এনক্রিপ্ট করা ফল খুলতে HTTPS দিয়ে তাঁর পাসওয়ার্ড সার্ভারে যায়। অনুরোধের হার সীমিত করতে সার্ভার স্বল্প সময়ের জন্য আইপি ঠিকানা ব্যবহার করে। লক করলে বা বের হলে খোলা ফল সরে যায়। এই পোর্টাল অ্যান্ড্রয়েড অ্যাপ ও শিক্ষার্থীর হিসাব থেকে আলাদা।",
         ),
       ],
       [
