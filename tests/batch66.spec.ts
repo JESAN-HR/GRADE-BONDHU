@@ -1,5 +1,6 @@
 import { test, expect } from "./web";
-import { semesters, planned } from "../src/batch66.json" with { type: "json" };
+import catalog from "../src/batch66.json" with { type: "json" };
+const { semesters, planned } = catalog;
 
 test("batch catalog contains only public course details and all terms start blank", async ({
   page,
