@@ -1218,3 +1218,65 @@ th {
 html {
   scroll-padding-top: 100px;
 }
+
+.batch-picker .body {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 2fr;
+  align-items: center;
+  gap: 1.5rem;
+}
+.batch-picker p {
+  margin-top: 4px;
+}
+.batch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6rem, 22%);
+  align-items: center;
+  gap: 1rem;
+}
+.batch-row + .batch-row {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.batch-row small {
+  color: var(--muted);
+  font-weight: 600;
+}
+.batch-row strong {
+  display: block;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.batch-totals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  font-size: 0.81rem;
+  font-weight: 600;
+}
+.batch-totals strong {
+  display: block;
+  margin-top: 6px;
+  font: 700 1.6rem var(--head);
+}
+.batch-totals div + div {
+  border-left: 1px solid currentColor;
+}
+.batch-result button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+@container (max-width:34rem) {
+  .batch-picker .body {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .batch-row {
+    font-size: 0.91rem;
+    gap: 0.6rem;
+  }
+}

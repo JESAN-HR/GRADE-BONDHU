@@ -19,6 +19,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import {
+  School,
   LayoutDashboard,
   Calculator,
   GraduationCap,
@@ -64,6 +65,7 @@ import { Semester } from "./Courses";
 import "./style.css";
 const pages: Record<string, ComponentType> = {
   "/semester-gpa": Semester,
+  "/batch-66-cse": lazy(() => import("./Batch66")),
   "/semesters": lazy(() => import("./Records")),
   "/appearance": lazy(() => import("./Appearance")),
 };
@@ -138,6 +140,7 @@ const groups = [
     "My academics",
     "পড়াশোনা",
     [
+      ["/batch-66-cse", "Batch 66 Cse", "ব্যাচ ৬৬ সিএসই", School],
       ["/semesters", "My semesters", "আমার সেমিস্টার", BookOpen],
       ["/courses", "Course history", "কোর্সের ইতিহাস", Library],
       ["/progress", "Semester graph", "সেমিস্টার গ্রাফ", ChartNoAxesCombined],

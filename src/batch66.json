@@ -1,0 +1,275 @@
+{
+  "semesters": [
+    {
+      "name": "Spring 2024",
+      "courses": [
+        {
+          "code": "MAT101",
+          "name": "Mathematics-I",
+          "credits": 3
+        },
+        {
+          "code": "CSE112",
+          "name": "Computer Fundamentals",
+          "credits": 3
+        },
+        {
+          "code": "CSE114",
+          "name": "Programming and Problem Solving Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "CSE115",
+          "name": "Introduction to Biology and Chemistry for Computation",
+          "credits": 3
+        },
+        {
+          "code": "ENG101",
+          "name": "Basic Functional English and English Spoken",
+          "credits": 3
+        },
+        {
+          "code": "CSE113",
+          "name": "Programming and Problem Solving",
+          "credits": 3
+        },
+        {
+          "code": "PHY101",
+          "name": "Physics-I",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "name": "Fall 2024",
+      "courses": [
+        {
+          "code": "CSE124",
+          "name": "Data Structure Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "ENG102",
+          "name": "Writing and Comprehension",
+          "credits": 3
+        },
+        {
+          "code": "CSE121",
+          "name": "Electrical Circuits",
+          "credits": 3
+        },
+        {
+          "code": "CSE123",
+          "name": "Data Structure",
+          "credits": 3
+        },
+        {
+          "code": "PHY103",
+          "name": "Physics – II Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "MAT102",
+          "name": "Mathematics-II: Calculus, Complex Variables and Linear Algebra",
+          "credits": 3
+        },
+        {
+          "code": "CSE122",
+          "name": "Electrical Circuits Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "PHY102",
+          "name": "Physics – II",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "name": "Spring 2025",
+      "courses": [
+        {
+          "code": "MAT211",
+          "name": "Engineering Mathematics",
+          "credits": 3
+        },
+        {
+          "code": "CSE213",
+          "name": "Algorithms",
+          "credits": 3
+        },
+        {
+          "code": "CSE212",
+          "name": "Discrete Mathematics",
+          "credits": 3
+        },
+        {
+          "code": "CSE214",
+          "name": "Algorithms Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "BNS101",
+          "name": "Bangladesh Studies (History of Independence and Contemporary Issues)",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "name": "Summer 2025",
+      "courses": [
+        {
+          "code": "CSE215",
+          "name": "Electronic Devices and Circuits",
+          "credits": 3
+        },
+        {
+          "code": "CSE216",
+          "name": "Electronic Devices and Circuits Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "AOL101",
+          "name": "Art of Living",
+          "credits": 3
+        },
+        {
+          "code": "CSE221",
+          "name": "Object Oriented Programming",
+          "credits": 3
+        },
+        {
+          "code": "CSE222",
+          "name": "Object Oriented Programming Lab",
+          "credits": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Fall 2025",
+      "courses": [
+        {
+          "code": "CSE225",
+          "name": "Data Communication",
+          "credits": 3
+        },
+        {
+          "code": "CSE223",
+          "name": "Digital Logic Design",
+          "credits": 3
+        },
+        {
+          "code": "CSE227",
+          "name": "Systems Analysis and Design",
+          "credits": 3
+        },
+        {
+          "code": "CSE224",
+          "name": "Digital Logic Design lab",
+          "credits": 1.5
+        },
+        {
+          "code": "CSE228",
+          "name": "Theory of Computation",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "name": "Spring 2026",
+      "courses": [
+        {
+          "code": "CSE311",
+          "name": "Database Management System",
+          "credits": 3
+        },
+        {
+          "code": "CSE226",
+          "name": "Numerical Methods",
+          "credits": 3
+        },
+        {
+          "code": "CSE312",
+          "name": "Database Management System Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "CSE313",
+          "name": "Compiler Design",
+          "credits": 3
+        },
+        {
+          "code": "CSE314",
+          "name": "Compiler Design Lab",
+          "credits": 1.5
+        }
+      ]
+    },
+    {
+      "name": "Summer 2026",
+      "courses": [
+        {
+          "code": "CSE321",
+          "name": "Computer Networks",
+          "credits": 3
+        },
+        {
+          "code": "CSE322",
+          "name": "Computer Networks Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "CSE317",
+          "name": "Microprocessor and Microcontrollers",
+          "credits": 3
+        },
+        {
+          "code": "CSE315",
+          "name": "Software Engineering",
+          "credits": 3
+        },
+        {
+          "code": "ACT327",
+          "name": "Financial and Managerial Accounting",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "name": "Fall 2026",
+      "courses": [
+        {
+          "code": "CSE316",
+          "name": "Artificial Intelligence",
+          "credits": 3
+        },
+        {
+          "code": "CSE323",
+          "name": "Operating Systems",
+          "credits": 3
+        },
+        {
+          "code": "CSE324",
+          "name": "Operating Systems Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "CSE326",
+          "name": "Social and Professional Issues in Computing",
+          "credits": 3
+        },
+        {
+          "code": "CSE328",
+          "name": "Introduction to Data Science",
+          "credits": 3
+        },
+        {
+          "code": "CSE499",
+          "name": "FYDP (Title Defense)",
+          "credits": 1
+        }
+      ]
+    }
+  ],
+  "planned": ["Spring 2027", "Summer 2027", "Fall 2027"]
+}

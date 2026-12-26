@@ -99,7 +99,9 @@ test("welcome language control works on a fresh visit without blocking the start
   page,
 }) => {
   await page.goto("/");
+  await expect(page.locator(".visit-window[open]")).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(page.locator(".visit-window")).toHaveCount(0);
   await page.getByRole("button", { name: "বাংলা" }).click();
   await expect(page.locator("main h1")).toContainText("স্বাগতম!");
   await page.setViewportSize({ width: 390, height: 844 });

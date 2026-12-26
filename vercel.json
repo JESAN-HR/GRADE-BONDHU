@@ -14,7 +14,7 @@
       "destination": "/bn/:guide.html"
     },
     {
-      "source": "/:page(dashboard|semester-gpa|semesters|courses|quick|overall|marks|target|final|retake|what-if|backup|preferences|privacy|help|progress|report|scales|appearance|owner)",
+      "source": "/:page(dashboard|semester-gpa|batch-66-cse|semesters|courses|quick|overall|marks|target|final|retake|what-if|backup|preferences|privacy|help|progress|report|scales|appearance|owner)",
       "destination": "/index.html"
     },
     { "source": "/owner/calculation", "destination": "/index.html" }

@@ -37,7 +37,7 @@ try {
     if (["/marks", "/overall", "/target", "/final"].includes(path))
       await page.screenshot({ path: "artifacts" + path + ".png" });
   }
-  assert.equal(pages.size, 18);
+  assert.equal(pages.size, 19);
 } finally {
   await b.close();
 }

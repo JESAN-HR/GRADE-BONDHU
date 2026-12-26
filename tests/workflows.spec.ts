@@ -15,7 +15,7 @@ test("all routes cached offline with no horizontal page overflow", async ({
   const paths = await page
     .locator("aside nav a")
     .evaluateAll((items) => items.map((a) => a.getAttribute("href")!));
-  expect(paths).toHaveLength(18);
+  expect(paths).toHaveLength(19);
   expect(paths).not.toContain("/quick");
   await context.setOffline(true);
   const over: string[] = [];
