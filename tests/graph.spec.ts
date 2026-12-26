@@ -31,6 +31,11 @@ test("semester graph follows saved grades, masking and display filters offline",
     await page.getByTitle("Hide results").click();
     await expect(graph).toHaveCount(0);
     await page.getByTitle("Show results").click();
+    // A full navigation can interrupt the IndexedDB write for the mask preference.
+    await expect(graph.locator("li")).toHaveCount(3);
+    await expect(page.getByRole("status").first()).toContainText(
+      "Saved on this device",
+    );
   }
   await page.goto("/dashboard");
   for (const width of [1440, 390, 320]) {

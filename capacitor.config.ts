@@ -4,7 +4,18 @@ export default {
   appName: "Grade Bondhu",
   webDir: "dist",
   loggingBehavior: "none",
-  server: { androidScheme: "https", cleartext: false },
-  android: { allowMixedContent: false, webContentsDebuggingEnabled: false },
-  plugins: { CapacitorSQLite: { androidIsEncryption: false } },
+  server: {
+    androidScheme: "https",
+    cleartext: false,
+    errorPath: "webview-help.html",
+  },
+  android: {
+    minWebViewVersion: 105,
+    allowMixedContent: false,
+    webContentsDebuggingEnabled: false,
+  },
+  plugins: {
+    SystemBars: { initialViewportFitValueHint: "cover" },
+    CapacitorSQLite: { androidIsEncryption: false },
+  },
 } satisfies CapacitorConfig;

@@ -105,7 +105,7 @@ Open [the preview](http://127.0.0.1:4174/), wait for Ready offline and use the b
 - Use Dashboard → Preview unofficial report to print, save a PDF with the local print service or download CSV. The report selector also offers saved projections.
 - The web visit window shows a rotating IT fact once per tab session. Pause, advance, dismiss or press Escape. The Google Play button explains the pending release while playUrl is blank in src/VisitWindow.tsx.
 - Dashboard, Overall CGPA and Semester graph compare semester and cumulative GPAs. Toggle one or both series. Save semesters in chronological order.
-- Jesan's Maya opens a public profile with education and links. Scroll to Private portal to unlock the separate encrypted web record. See [private portal instructions](docs/PRIVATE_PORTAL.md). The static site and Android app contain no private records.
+- Jesan's Maya opens a public profile with education and links. On the web, scroll to Private portal to unlock the separate encrypted web record. See [private portal instructions](docs/PRIVATE_PORTAL.md). The static site and Android app contain no private records.
 - English and Bangla work offline. The owner-selected default is Semi Dark, Charcoal and Modern. Appearance allows additional accents, fonts and text scaling.
 
 ## Check changes
@@ -131,8 +131,11 @@ Use JDK 21, Android SDK platform 37.0, build tools 36.0.0 and 37.0.0, platform-t
 ```sh
 npm run sync
 npm run apk
+npm run bundle
 npx cap open android
 ```
+
+The bundle command builds the unsigned release AAB and runs bundletool validation. Gradle also checks 16 KB alignment for the bundled 64-bit native libraries and rejects private vault and test files. The debug APK is for local installation. See [release steps](docs/RELEASE.md) for upload signing and Play testing.
 
 In Device Manager create a hardware-accelerated API 35 or newer virtual device with a current system WebView. Select it in Android Studio or connect a dedicated USB-debug test phone. Turn off networking before first launch. With exactly one disposable test target connected, run the following.
 

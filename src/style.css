@@ -295,6 +295,7 @@ footer,
   clip-path: inset(50%);
 }
 .shell {
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   --side: 244px;
 }
 .rail {
@@ -303,11 +304,11 @@ footer,
 aside,
 .shell > dialog[open] {
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 0 auto 0 env(safe-area-inset-left, 0px);
   width: var(--side);
   display: flex;
   flex-direction: column;
-  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
   background: var(--nav);
   color: var(--navtext);
   border: 0;
@@ -420,7 +421,7 @@ header,
   gap: 12px;
 }
 header {
-  padding: calc(9px + env(safe-area-inset-top)) clamp(16px, 3vw, 48px) 9px;
+  padding: calc(9px + env(safe-area-inset-top, 0px)) clamp(16px, 3vw, 48px) 9px;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
   font-size: 0.92rem;
@@ -451,7 +452,7 @@ header {
 main {
   max-width: 1360px;
   padding: clamp(22px, 3vw, 48px) clamp(18px, 3vw, 48px)
-    calc(24px + env(safe-area-inset-bottom));
+    calc(24px + env(safe-area-inset-bottom, 0px));
   margin: auto;
   outline: none !important;
 }
@@ -873,7 +874,19 @@ th {
     margin-top: 12px;
   }
 }
+.mobile-save {
+  display: none;
+}
 @media (max-width: 1100px) {
+  .mobile-save {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
   .split {
     gap: 16px;
     grid-template-columns: minmax(0, 1fr) 264px;
@@ -1046,7 +1059,7 @@ th {
     align-items: center;
     justify-content: space-between;
     position: sticky;
-    top: env(safe-area-inset-top);
+    top: env(safe-area-inset-top, 0px);
     z-index: 2;
     padding: 8px 12px;
     border-radius: 12px;

@@ -16,7 +16,6 @@ import java.nio.charset.StandardCharsets;
 
 @CapacitorPlugin(name="DeviceTools")
 public class DeviceTools extends Plugin {
-    private boolean confirmed;
     private boolean enabled() {
         return getContext().getSharedPreferences("guard", Context.MODE_PRIVATE).getBoolean("lock",false);
     }
@@ -32,23 +31,54 @@ public class DeviceTools extends Plugin {
         JSObject out=new JSObject();out.put("enabled",enabled());call.resolve(out);
     }
     @PluginMethod public void setLock(PluginCall call) {
-        if(!confirmed){call.reject("Authentication required");return;}
-        confirmed=false;
-        if(!getContext().getSharedPreferences("guard", Context.MODE_PRIVATE).edit().putBoolean("lock",call.getBoolean("enabled",false)).commit()){call.reject("Write failed");return;}
-        secureWindow();call.resolve();
+        if (call.getBoolean("enabled") == null) {
+            call.reject("Missing lock setting");
+            return;
+        }
+        requestCredential(call, "changeLock");
     }
+
     @PluginMethod public void auth(PluginCall call) {
-        KeyguardManager manager=(KeyguardManager)getContext().getSystemService(Context.KEYGUARD_SERVICE);
-        if(!manager.isDeviceSecure()){call.reject("No device credential");return;}
-        Intent auth=manager.createConfirmDeviceCredentialIntent("Grade Bondhu",null);
-        if(auth==null){call.reject("No authentication");return;}
-        startActivityForResult(call,auth,"authenticated");
+        requestCredential(call, "authenticated");
     }
-    @ActivityCallback private void authenticated(PluginCall call,ActivityResult result) {
-        if(call==null)return;
-        confirmed=result.getResultCode()==Activity.RESULT_OK;
-        if(confirmed)call.resolve();else call.reject("Cancelled");
+
+    private void requestCredential(PluginCall call, String callback) {
+        KeyguardManager manager = getContext().getSystemService(KeyguardManager.class);
+        if (manager == null || !manager.isDeviceSecure()) {
+            call.reject("No device credential");
+            return;
+        }
+        Intent intent = manager.createConfirmDeviceCredentialIntent("Grade Bondhu", null);
+        if (intent == null) {
+            call.reject("No authentication");
+            return;
+        }
+        startActivityForResult(call, intent, callback);
     }
+
+    @ActivityCallback private void authenticated(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() == Activity.RESULT_OK) call.resolve();
+        else call.reject("Cancelled");
+    }
+
+    // Apply only the setting attached to this particular credential prompt.
+    @ActivityCallback private void changeLock(PluginCall call, ActivityResult result) {
+        if (call == null) return;
+        if (result.getResultCode() != Activity.RESULT_OK) {
+            call.reject("Cancelled");
+            return;
+        }
+        boolean saved = getContext().getSharedPreferences("guard", Context.MODE_PRIVATE)
+            .edit().putBoolean("lock", call.getBoolean("enabled", false)).commit();
+        if (!saved) {
+            call.reject("Write failed");
+            return;
+        }
+        secureWindow();
+        call.resolve();
+    }
+
     @PluginMethod public void save(PluginCall call) {
         Intent create=new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
             .setType(call.getString("mime","application/json")).putExtra(Intent.EXTRA_TITLE,call.getString("name"));

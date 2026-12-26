@@ -17,7 +17,7 @@
     "e2e": "playwright test",
     "sync": "npm run build && cap sync android",
     "apk": "node scripts/gradle.mjs assembleDebug",
-    "bundle": "node scripts/gradle.mjs bundleRelease",
+    "bundle": "node scripts/gradle.mjs validateReleaseBundle",
     "test:device": "node scripts/device-cases.mjs && node scripts/gradle.mjs connectedDebugAndroidTest",
     "links": "node scripts/check-links.mjs"
   },

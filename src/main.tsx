@@ -44,6 +44,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { App } from "@capacitor/app";
+import { SystemBars, SystemBarsStyle } from "@capacitor/core";
 import { fresh, type State } from "./model";
 import {
   native,
@@ -232,9 +233,9 @@ function Portal({
   };
   const secure = async () => {
     try {
-      await Device.auth();
       await Device.setLock({ enabled: !lock });
       locked(!lock);
+      protect(false);
     } catch {
       alert(
         t(
@@ -274,6 +275,16 @@ function Portal({
     document.documentElement.dataset.font = p.font;
   }, [p]);
   useEffect(() => {
+    if (!native) return;
+    const style =
+      p.mode === "System"
+        ? SystemBarsStyle.Default
+        : p.mode === "Dark"
+          ? SystemBarsStyle.Dark
+          : SystemBarsStyle.Light;
+    void SystemBars.setStyle({ style }).catch(() => {});
+  }, [p.mode]);
+  useEffect(() => {
     drawer.current?.close();
     main.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -290,6 +301,17 @@ function Portal({
       App.addListener("backButton", ({ canGoBack }) => {
         const d = document.querySelector<HTMLDialogElement>("dialog[open]");
         if (d) d.close();
+        else if (guard) void App.minimizeApp();
+        else if (
+          document.querySelector(".semester-edit") &&
+          !confirm(
+            t(
+              "Discard unsaved semester edits?",
+              "সেমিস্টারের অসংরক্ষিত পরিবর্তন বাদ দেবেন?",
+            ),
+          )
+        )
+          return;
         else if (
           writer &&
           ["saving", "stale", "error"].includes(writer.status) &&
@@ -301,7 +323,7 @@ function Portal({
       }),
     ];
     return () => handles.forEach((h) => void h.then((v) => v.remove()));
-  });
+  }, [writer, lock, guard, go, p.lang]);
   const all = groups.flatMap((g) => [...g[2]]),
     entry =
       all.find(
@@ -433,6 +455,12 @@ function Portal({
             </div>
           </header>
           <main tabIndex={-1} ref={main}>
+            {native && (
+              <small className="mobile-save noprint" role="status">
+                {status === "saved" && <CheckCheck />}
+                {t(...labels[status])}
+              </small>
+            )}
             {update && (
               <div className="line noprint" role="status">
                 {t(

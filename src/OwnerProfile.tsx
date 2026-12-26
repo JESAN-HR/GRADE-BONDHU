@@ -384,12 +384,14 @@ export function OwnerProfile() {
           ))}
         </div>
       </div>
-      <div className="profile-portal">
-        <button className="outline" onClick={() => go("/owner/calculation")}>
-          <LockKeyhole aria-hidden="true" />
-          {t("Private portal", "ব্যক্তিগত পোর্টাল")}
-        </button>
-      </div>
+      {!native && (
+        <div className="profile-portal">
+          <button className="outline" onClick={() => go("/owner/calculation")}>
+            <LockKeyhole aria-hidden="true" />
+            {t("Private portal", "ব্যক্তিগত পোর্টাল")}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

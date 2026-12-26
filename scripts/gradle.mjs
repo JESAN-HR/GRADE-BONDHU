@@ -7,6 +7,7 @@ if (
   ![
     "assembleDebug",
     "bundleRelease",
+    "validateReleaseBundle",
     "lintDebug",
     "testDebugUnitTest",
     "assembleDebugAndroidTest",

@@ -208,7 +208,11 @@ export default function Records() {
       )}
       {terms.map((x, i) =>
         editing?.id === x.id ? (
-          <Panel key={x.id} title={t("Edit semester", "সম্পাদনা")}>
+          <Panel
+            key={x.id}
+            className="semester-edit"
+            title={t("Edit semester", "সম্পাদনা")}
+          >
             <div className="grid2">
               <Field
                 label={t("Name", "নাম")}

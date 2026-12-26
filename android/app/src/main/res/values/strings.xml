@@ -2,6 +2,4 @@
 <resources>
     <string name="app_name">Grade Bondhu</string>
     <string name="title_activity_main">Grade Bondhu</string>
-    <string name="package_name">dev.gradebondhu.app</string>
-    <string name="custom_url_scheme">dev.gradebondhu.app</string>
 </resources>

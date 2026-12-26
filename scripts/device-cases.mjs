@@ -1,6 +1,7 @@
 import { build } from "vite";
 await build({
   configFile: false,
+  publicDir: false,
   build: {
     outDir: "android/app/src/androidTest/assets",
     emptyOutDir: false,

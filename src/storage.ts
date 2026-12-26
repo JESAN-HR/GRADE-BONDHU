@@ -131,6 +131,8 @@ export async function repository(): Promise<Repository> {
   const { SQLiteConnection, CapacitorSQLite } =
     await import("@capacitor-community/sqlite");
   const conn = new SQLiteConnection(CapacitorSQLite);
+  // A WebView reload resets the JS connection list while the native plugin can stay alive.
+  await conn.checkConnectionsConsistency();
   const db = (await conn.isConnection("gradebondhu", false)).result
     ? await conn.retrieveConnection("gradebondhu", false)
     : await conn.createConnection(

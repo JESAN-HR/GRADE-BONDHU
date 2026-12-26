@@ -24,6 +24,54 @@ allprojects {
     }
 }
 
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register("clean", Delete) {
+    delete layout.buildDirectory
+}
+
+// Use the bundletool version already resolved by the Android Gradle plugin.
+tasks.register("validateReleaseBundle") {
+    dependsOn(":app:bundleRelease")
+    def bundle = project(":app").layout.buildDirectory.file("outputs/bundle/release/app-release.aab")
+    doLast {
+        com.android.tools.build.bundletool.commands.ValidateBundleCommand.builder()
+            .setBundlePath(bundle.get().asFile.toPath())
+            .setPrintOutput(false)
+            .build().execute()
+        new java.util.zip.ZipFile(bundle.get().asFile).withCloseable { zip ->
+            def config = com.android.bundle.Config.BundleConfig.parseFrom(
+                zip.getInputStream(zip.getEntry('BundleConfig.pb')))
+            def pageSize = config.optimizations.uncompressNativeLibraries.alignment
+            if (pageSize.name() != 'PAGE_ALIGNMENT_16K') {
+                throw new GradleException("Unexpected native library page alignment: ${pageSize}")
+            }
+            def count = 0
+            zip.entries().each { entry ->
+                if (entry.name ==~ /(?i).*(\.vault|\.jks|\.keystore|\/\.env.*|\/cases\.js|\/academic-record\.md)$/) {
+                    throw new GradleException("Unexpected private or test file: ${entry.name}")
+                }
+                if (!(entry.name ==~ /.*\/lib\/(arm64-v8a|x86_64)\/.*\.so/)) return
+                // Android's 64-bit ABIs use little-endian ELF64. Check every PT_LOAD.
+                def elf = java.nio.ByteBuffer.wrap(zip.getInputStream(entry).bytes)
+                    .order(java.nio.ByteOrder.LITTLE_ENDIAN)
+                if (elf.getInt(0) != 0x464c457f || elf.get(4) != 2 || elf.get(5) != 1) {
+                    throw new GradleException("Expected ELF64: ${entry.name}")
+                }
+                int loads = 0
+                int ph = Math.toIntExact(elf.getLong(32))
+                for (int i = 0; i < elf.getShort(56); i++, ph += elf.getShort(54)) {
+                    if (elf.getInt(ph) != 1) continue
+                    if (elf.getLong(ph + 48) < 16384 ||
+                        elf.getLong(ph + 8) % 16384 != elf.getLong(ph + 16) % 16384) {
+                        throw new GradleException("Incompatible 16 KB segment: ${entry.name}")
+                    }
+                    loads++
+                }
+                if (!loads) throw new GradleException("Missing load segments: ${entry.name}")
+                logger.lifecycle("16 KB alignment verified for ${entry.name}")
+                count++
+            }
+            if (!count) throw new GradleException("Missing 64-bit native libraries")
+        }
+        logger.lifecycle("Release AAB passed bundletool validation")
+    }
 }

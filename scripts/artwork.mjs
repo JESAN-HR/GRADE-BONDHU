@@ -1,6 +1,5 @@
 import sharp from "sharp";
 import fs from "node:fs";
-const base = "android/app/src/main/res";
 const svg = fs.readFileSync("public/logo.svg", "utf8");
 const icon = (size, padding = 0) =>
   sharp(
@@ -11,38 +10,7 @@ const icon = (size, padding = 0) =>
       ),
     ),
   ).resize(size);
-for (const [density, scale] of Object.entries({
-  mdpi: 1,
-  hdpi: 1.5,
-  xhdpi: 2,
-  xxhdpi: 3,
-  xxxhdpi: 4,
-})) {
-  for (const name of [
-    "ic_launcher",
-    "ic_launcher_round",
-    "ic_launcher_foreground",
-  ]) {
-    const adaptive = name.endsWith("foreground");
-    await icon((adaptive ? 108 : 48) * scale, adaptive ? 20 : 0)
-      .png()
-      .toFile(base + "/mipmap-" + density + "/" + name + ".png");
-  }
-}
-for (const folder of fs
-  .readdirSync(base)
-  .filter((f) => f.startsWith("drawable"))) {
-  const file = base + "/" + folder + "/splash.png";
-  if (!fs.existsSync(file)) continue;
-  const { width, height } = await sharp(file).metadata();
-  const input = await icon(Math.floor(Math.min(width, height) * 0.26))
-    .png()
-    .toBuffer();
-  await sharp({ create: { width, height, channels: 3, background: "#ffffff" } })
-    .composite([{ input }])
-    .png()
-    .toFile(file);
-}
+// Android uses the vector cap in res/drawable/grade_cap.xml.
 fs.mkdirSync("artifacts/store", { recursive: true });
 await icon(512, 7)
   .flatten({ background: "#ffffff" })
