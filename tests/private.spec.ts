@@ -87,7 +87,17 @@ test("private results stay separate from saved records, close on exit and clear 
   });
   await expect(page.getByLabel("Owner password")).toBeVisible();
   await expect(page.locator(".owner-record")).toHaveCount(0);
+  fixture.plannedSemesters = ["Fall 2026"];
   await unlock();
+  await expect(calc.getByLabel("Semester name")).toHaveValue("Fall 2026");
+  const rows = calc.locator(".course select:has(option[value='A+'])");
+  await expect(rows).toHaveCount(6);
+  await expect(calc.locator(".owner-preview strong")).toHaveText(["—", "—"]);
+  for (const row of await rows.all()) await row.selectOption("A+");
+  await expect(calc.locator(".owner-preview strong")).toHaveText([
+    "4.00",
+    "3.82",
+  ]);
   await page.locator('aside nav a[href="/dashboard"]').click();
   await expect(page.locator("main")).toContainText("Save your first semester");
   await page.goBack();

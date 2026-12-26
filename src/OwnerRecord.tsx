@@ -1,3 +1,4 @@
+import { batchTerm, semesters } from "./batchCatalog";
 import { useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { z } from "zod";
@@ -75,10 +76,11 @@ export function OwnerRecord({
   const { t } = useApp(),
     [target, setTarget] = useState("");
   const { record, terms, total, graph } = data;
-  const start = () => ({
-    ...term(ugc, 1),
-    name: record.plannedSemesters[0] ?? "",
-  });
+  const start = () => {
+    const name = record.plannedSemesters[0] ?? "";
+    const template = semesters.find((x) => x.name === name);
+    return template ? batchTerm(template, ugc) : { ...term(ugc, 1), name };
+  };
   const [draft, edit] = useState(start);
   const [mode, choose] = useState("courses");
   const [gpa, setGpa] = useState(""),
