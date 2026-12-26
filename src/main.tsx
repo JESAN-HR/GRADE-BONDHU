@@ -1,4 +1,6 @@
 import { createRoot } from "react-dom/client";
+import { infoPages } from "./info";
+import { InfoLinks } from "./InfoLinks";
 import { VisitWindow } from "./VisitWindow";
 import {
   useState,
@@ -114,6 +116,7 @@ pages["/owner"] = lazy(() =>
 pages["/owner/calculation"] = lazy(() =>
   import("./Owner").then((m) => ({ default: m.Owner })),
 );
+const NativeInfo = lazy(() => import("./NativeInfo"));
 const groups = [
   [
     "Overview",
@@ -330,7 +333,8 @@ function Portal({
         (e) =>
           e[0] === (pathname === "/owner/calculation" ? "/owner" : pathname),
       ) ?? all[1],
-    Page = pages[pathname] ?? Semester;
+    guide = infoPages.find(([path]) => path === pathname),
+    Page = guide ? NativeInfo : (pages[pathname] ?? Semester);
   const nav = (mobile = false) => (
     <>
       <div className="brand">
@@ -398,7 +402,7 @@ function Portal({
     <Context.Provider
       value={{ s, change, prefs, t, go, online, ready, lock, secure, atomic }}
     >
-      {!native && <VisitWindow />}
+      {!native && pathname !== "/privacy" && <VisitWindow />}
       <div className={"shell " + (p.rail ? "rail" : "")} inert={busy}>
         <aside>{nav()}</aside>
         <dialog
@@ -423,7 +427,9 @@ function Portal({
             <b>
               {pathname === "/report"
                 ? t("Report", "প্রতিবেদন")
-                : t(entry[1], entry[2])}
+                : guide
+                  ? t(guide[1], guide[2])
+                  : t(entry[1], entry[2])}
             </b>
             <div className="utilities">
               <small role="status">
@@ -538,6 +544,7 @@ function Portal({
               </div>
             )}
             {p.mask &&
+            !guide &&
             ![
               "/privacy",
               "/preferences",
@@ -561,6 +568,7 @@ function Portal({
               </Suspense>
             )}
             <footer>
+              {pathname !== "/privacy" && <InfoLinks />}
               {t("Unofficial calculator", "অনানুষ্ঠানিক হিসাব")} ·{" "}
               {ready
                 ? t("Ready offline", "অফলাইনে প্রস্তুত")

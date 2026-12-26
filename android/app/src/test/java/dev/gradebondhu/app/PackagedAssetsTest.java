@@ -26,6 +26,18 @@ public class PackagedAssetsTest {
         assertTrue(Files.isRegularFile(WEB.resolve("webview-help.html")));
     }
 
+    @Test public void publicDocumentsAvailableOffline() throws Exception {
+        for (String prefix : new String[] {"", "bn/"}) {
+            for (String slug : new String[] {"about", "privacy-policy", "delete-data"}) {
+                String html = Files.readString(WEB.resolve(prefix + slug + ".html"));
+                assertTrue(html.contains("<h1>"));
+                assertTrue(html.contains("Grade Bondhu"));
+                assertTrue(html.contains("PORTFOLIO/#contact"));
+                assertFalse(html.contains("<script"));
+            }
+        }
+    }
+
     @Test public void nativeStorageAndOfflineOriginAreConfigured() throws Exception {
         String config = Files.readString(ASSETS.resolve("capacitor.config.json")).replaceAll("\\s", "");
         assertTrue(config.contains("\"androidScheme\":\"https\""));

@@ -182,6 +182,13 @@ test("Android bridge simulation: SQLite reload, Back, file export and device loc
     await page.evaluate(() => window.dispatchEvent(new Event("test-back")));
     await expect(page.locator(".semester-edit")).toBeVisible();
     await page.goto("/privacy");
+    await page.getByRole("link", { name: "Privacy Policy" }).click();
+    await expect(page.locator(".gb-native h1")).toHaveText("Privacy Policy");
+    await page.screenshot({ path: "artifacts/android-privacy-simulation.png" });
+    await page.locator(".gb-action").click();
+    await expect(page.locator(".gb-native h1")).toHaveText("Delete Data");
+    await page.locator(".gb-action").click();
+    await expect(page).toHaveURL(/\/privacy$/);
     await page.getByRole("button", { name: "Enable device lock" }).click();
     await expect(
       page.getByRole("button", { name: "Disable device lock" }),

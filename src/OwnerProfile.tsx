@@ -20,10 +20,11 @@ import { Note, Panel, Select, useApp } from "./ui";
 import { modes, type Prefs } from "./model";
 import { Device } from "./platform";
 import { native } from "./storage";
+import { portfolio } from "./info";
 import "./owner-profile.css";
 
 const name = "MD Habibur Rahman Jesan";
-const portfolio = "https://jesan-hr.github.io/PORTFOLIO/";
+
 // Only public destinations. Private contact fields are deliberately absent.
 const profiles = [
   ["Portfolio", portfolio, Globe2],

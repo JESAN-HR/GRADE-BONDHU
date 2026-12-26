@@ -1,6 +1,6 @@
 # Data and recovery
 
-The public bilingual privacy page is the /privacy route in the SPA. Serve that path with the same fallback as the rest of the site. It works offline once prepared.
+The public policy is /privacy-policy. The deletion instructions are at /delete-data. Add /bn before either path for Bangla. The /privacy application route opens the actual privacy controls, including the local erase confirmation. See [public pages](../README.md#public-pages-for-google-play).
 
 ## Data boundaries
 

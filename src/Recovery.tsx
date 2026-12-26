@@ -1,3 +1,4 @@
+import { InfoLinks } from "./InfoLinks";
 import { useState } from "react";
 import { fresh, zero, type State } from "./model";
 import { Check, Field, Panel, Note, useApp, Select } from "./ui";
@@ -257,6 +258,7 @@ export function Privacy() {
     [message, say] = useState("");
   return (
     <Panel title={t("Privacy & data", "গোপনীয়তা ও তথ্য")}>
+      <InfoLinks />
       <p>
         {t(
           "Grade Bondhu works without accounts, ads or analytics. Your calculations, preferences, drafts and saved grades stay on this device. A website host may receive request metadata such as IP address. External sites have their own policies.",

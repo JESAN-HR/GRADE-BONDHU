@@ -1,3 +1,4 @@
+import { publicDocuments } from "./src/infoWeb.tsx";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -20,6 +21,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    publicDocuments(),
     VitePWA({
       injectRegister: false,
       registerType: "prompt",
@@ -42,7 +44,10 @@ export default defineConfig({
         clientsClaim: true,
         globPatterns: ["**/*.{html,css,js,svg,png,jpg,woff2,txt,webmanifest}"],
         navigateFallback: "index.html",
-        navigateFallbackDenylist: [/^\/api(?:\/|$)/],
+        navigateFallbackDenylist: [
+          /^\/api(?:\/|$)/,
+          /^\/(?:bn\/)?(?:about|privacy-policy|delete-data)(?:\.html)?(?:\?|$)/,
+        ],
         cleanupOutdatedCaches: true,
       },
     }),

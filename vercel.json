@@ -6,6 +6,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/:guide(about|privacy-policy|delete-data)",
+      "destination": "/:guide.html"
+    },
+    {
+      "source": "/bn/:guide(about|privacy-policy|delete-data)",
+      "destination": "/bn/:guide.html"
+    },
+    {
       "source": "/:page(dashboard|semesters|courses|quick|overall|marks|target|final|retake|what-if|backup|preferences|privacy|help|progress|report|scales|appearance|owner)",
       "destination": "/index.html"
     },
@@ -24,7 +32,7 @@
       ]
     },
     {
-      "source": "/(sw.js|manifest.webmanifest|index.html)",
+      "source": "/(sw.js|manifest.webmanifest|index.html|guide.css)",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     }
   ]

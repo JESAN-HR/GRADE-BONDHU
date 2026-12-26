@@ -2,7 +2,7 @@
 
 A bilingual, offline university GPA calculator for Bangladesh. The same React and TypeScript application runs in the browser and a Capacitor Android shell. Students calculate and store grades locally without signing in. A separate, optional server handles the owner's private web record.
 
-**[Architecture](#architecture) · [Run locally](#run-locally) · [Workflows](#workflows) · [Testing](#check-changes) · [Android setup](#android)**
+**[Architecture](#architecture) · [Run locally](#run-locally) · [Workflows](#workflows) · [Testing](#check-changes) · [Public pages](#public-pages-for-google-play) · [Android setup](#android) · [Update web and Android](#update-web-and-android)**
 
 ## Architecture
 
@@ -123,6 +123,66 @@ npm audit
 ```
 
 Playwright uses locally installed Chrome. For a bundled Chromium install, use npx playwright install chromium, then set PW_CHANNEL to chromium. Run the link check with the production preview on port 4173 or pass the origin to node scripts/check-links.mjs. The test server uses port 4173. Use disposable test profiles. The browser test suite runs against dist. Use node scripts/assets.mjs and node scripts/artwork.mjs after changing public/logo.svg.
+
+## Public pages for Google Play
+
+Open the website footer or **Settings → Privacy & data**, follow the link and copy its full address from the deployed site. Use the production HTTPS address in Play Console. The local preview is for testing only.
+
+| Page               | English           | Bangla               |
+| ------------------ | ----------------- | -------------------- |
+| About Grade Bondhu | `/about`          | `/bn/about`          |
+| Privacy Policy     | `/privacy-policy` | `/bn/privacy-policy` |
+| Delete Data        | `/delete-data`    | `/bn/delete-data`    |
+
+The policy URL is **`/privacy-policy`**. The separate `/privacy` screen controls local storage and includes the erase confirmation. There are no student accounts. Students can remove data on each device and delete exported files separately.
+
+Edit [the bilingual text](src/infoContent.ts) and [the shared layout](src/InfoArticle.tsx) in one place. Vite generates six standalone HTML documents during the normal build. They open without JavaScript, sign-in or the welcome dialog. Android also includes the text offline. After changing the policy, update its date and [refresh both releases](#update-web-and-android).
+
+## Update web and Android
+
+**Edit shared features once, then release each platform separately.** A Vercel deployment updates the website. Installed Android apps keep their bundled copy until users receive a Google Play update. Changes confined to the web server (`api/` or `server/`) only need a web deployment.
+
+### 1. Test and deploy the website
+
+Edit [`src/`](src/) or [`public/`](public/) and run these commands from the repository root. On a fresh checkout or after a lockfile change, run `npm ci` first.
+
+```sh
+npm run lint
+npm test
+npm run build
+npm run e2e
+```
+
+Commit the changes and push or merge them into the [production branch connected to Vercel](https://vercel.com/docs/git). Check the deployment and try the changed feature on the live site. If the site is already live, start the Android steps from the same commit.
+
+### 2. Set the Android version
+
+In [`android/app/build.gradle`](android/app/build.gradle), edit the two lines inside `defaultConfig`. For example, if the highest version code uploaded to Play is `1`, a patch release could use these values.
+
+```gradle
+versionCode 2
+versionName "0.1.1"
+```
+
+Use a [higher version code](https://developer.android.com/studio/publish/versioning) for every new upload, including test releases. `versionName` is the label users see. Keep `applicationId` set to `dev.gradebondhu.app`. Commit the Gradle change so the next release starts from the right version.
+
+### 3. Sync and test Android
+
+```sh
+npm run sync
+npm run apk
+npm run bundle
+npx cap open android
+```
+
+`npm run sync` rebuilds the web app and copies it into Android. **Repeat the sync after any further shared edits** or the next bundle will contain the previous interface. The APK is for [device testing](#android). Check the updated feature, an offline restart and saved grades. The bundle command validates an **unsigned** AAB.
+
+### 4. Sign and release on Google Play
+
+1. In Android Studio, choose **Build → Generate Signed Bundle / APK → Android App Bundle** and select the `app` module.
+2. Select the existing `grade-bondhu-upload.p12` keystore and alias `grade-bondhu-upload`. Enter the saved passwords. Keep the keystore and credentials outside Git.
+3. Choose **release**, select an output folder and finish [signing the bundle](https://developer.android.com/studio/publish/app-signing).
+4. Upload the **signed `.aab`** from that folder to Google Play Console’s internal testing track. Install it over the previous Play build when available and confirm saved semesters survive the update. Follow the [release checklist](docs/RELEASE.md) before promoting the tested release to production.
 
 ## Android
 
