@@ -1,6 +1,6 @@
 # Jesan’s Maya
 
-The profile at /owner is public. The picture and eight outbound links are public too. Offline copies of the [portfolio portrait](https://jesan-hr.github.io/ACADEMIC-PORTFOLIO/) and the [school logos](https://sites.google.com/view/hr-jesan/about-me/academic-qualification) are used with the owner's direction. Only the education details chosen for the public profile are shown. The university transcript is separate.
+The profile at /owner is public. The picture and eight outbound links are public too. Offline copies of the [portfolio portrait](https://jesan-hr.github.io/PORTFOLIO/) and the [school logos](https://sites.google.com/view/hr-jesan/about-me/academic-qualification) are used with the owner's direction. Only the education details chosen for the public profile are shown. The university transcript is separate.
 
 ## Local testing
 

@@ -22,6 +22,11 @@ test("Jesan's Maya is public offline, with a separate private portal below the p
       .locator(".profile-cover img")
       .evaluate((img) => (img as HTMLImageElement).naturalWidth),
   ).toBeGreaterThan(0);
+  const portfolio = "https://jesan-hr.github.io/PORTFOLIO/";
+  await expect(page.locator(".profile-shortcuts a").first()).toHaveAttribute(
+    "href",
+    portfolio,
+  );
   const portal = page.getByRole("button", { name: "Private portal" });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
@@ -38,6 +43,10 @@ test("Jesan's Maya is public offline, with a separate private portal below the p
     );
   await page.getByRole("tab", { name: "Links" }).click();
   await expect(page.locator(".profile-grid a")).toHaveCount(8);
+  await expect(page.locator(".profile-grid a").first()).toHaveAttribute(
+    "href",
+    portfolio,
+  );
   await expect(page.locator(".profile-grid")).not.toContainText(
     /www\.|\.com|\.io\/|https?:/,
   );

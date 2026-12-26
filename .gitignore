@@ -44,6 +44,16 @@ exports/
 *.keystore
 *.p12
 *.pfx
+*.pkcs12
+*.dpapi
+upload-password*
+keystore-password*
+signing-password*
+RECOVERY.txt
+GradeBondhu-Backup/
+GradeBondhu-Releases/
+GradeBondhu/Signing/
+upload-certificate.der
 key.properties
 keystore.properties
 signing.properties
@@ -73,6 +83,8 @@ artifacts/
 **/build/
 *.apk
 *.aab
+*.apks
+*.idsig
 /android/app/src/androidTest/assets/
 
 # Local editor and OS state

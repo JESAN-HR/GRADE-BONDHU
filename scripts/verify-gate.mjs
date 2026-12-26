@@ -91,7 +91,7 @@ try {
   assert.deepEqual(
     await links.evaluateAll((items) => items.map((a) => a.href)),
     [
-      "https://jesan-hr.github.io/ACADEMIC-PORTFOLIO/",
+      "https://jesan-hr.github.io/PORTFOLIO/",
       "https://github.com/JESAN-HR",
       "https://www.linkedin.com/in/jesan123/",
       "https://www.facebook.com/JesanHR",

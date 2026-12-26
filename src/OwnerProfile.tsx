@@ -23,7 +23,7 @@ import { native } from "./storage";
 import "./owner-profile.css";
 
 const name = "MD Habibur Rahman Jesan";
-const portfolio = "https://jesan-hr.github.io/ACADEMIC-PORTFOLIO/";
+const portfolio = "https://jesan-hr.github.io/PORTFOLIO/";
 // Only public destinations. Private contact fields are deliberately absent.
 const profiles = [
   ["Portfolio", portfolio, Globe2],

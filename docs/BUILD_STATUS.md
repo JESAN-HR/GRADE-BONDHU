@@ -4,7 +4,7 @@ Local handoff updated 26 December 2026. The master specification, both private r
 
 ## Current directions
 
-Android development resumed after the web milestone. The local Android build is ready for device testing. Production signing, upload and publication require separate approval. Use the Grade Bondhu name, charcoal and pure white, black graduation cap on white, and “গ্রেডের প্রতি মায়া ?” on Dashboard. Keep internal storage identifiers stable. Hosting choice is Vercel. **Local testing only** was confirmed. Nothing has been deployed or published. No production signing credentials were used.
+Android development resumed after the web milestone. The local Android build is ready for device testing. The owner approved local signing of Android 0.1.0 (1). Upload and publication still require approval. Use the Grade Bondhu name, charcoal and pure white, black graduation cap on white, and “গ্রেডের প্রতি মায়া ?” on Dashboard. Keep internal storage identifiers stable. Hosting choice is Vercel. **Local testing only** was confirmed. Nothing has been deployed or published. The upload key and recovery instructions are outside Git.
 
 - The first web visit in a tab shows “Do you know?” with rotating bilingual facts, pause, next, dismiss and a black Google Play control. The store URL remains empty. The control explains the pending release. Update playUrl in src/VisitWindow.tsx only when a listing exists.
 - Quick CGPA was removed. /quick leads to Overall CGPA. Its manual calculator accepts earlier calculation JSON files. Semester graph, Dashboard and Overall CGPA show labelled semester and cumulative bars. Per-calculation upload/download is separate from complete backups.
@@ -20,7 +20,7 @@ Android development resumed after the web milestone. The local Android build is 
 | C     | Web tested, Android built              | Offline PWA, 39 precached entries, 1425.77 KiB. JDK 21, SDK 37.0 and Gradle 9.8.2. SQLite and native file picker compiled. Android runtime unverified.                               |
 | D     | Implemented and browser tested in part | Weighted, goal, exam, what-if, retake and scale tools, chart filters, CSV and print. See GRADING_SOURCES.md for programme limits.                                                    |
 | E     | Web and storage tests passed           | Individual JSON, plain and encrypted backups, revision conflict handling, failure recovery, masking and separate owner record. Physical device lock and transfers remain unverified. |
-| F     | Local artifacts built                  | Offline ZIP, clean Vercel inputs, source ZIP, debug APK, unsigned release bundle and store drafts. No external release.                                                              |
+| F     | Local artifacts built                  | Offline ZIP, clean Vercel inputs, source ZIP, debug APK, verified signed AAB and store drafts. No external release.                                                              |
 
 ## Evidence
 
@@ -28,9 +28,17 @@ Android development resumed after the web milestone. The local Android build is 
 - npm run e2e passed 17 Chrome scenarios. npm run owner:test passed three synthetic server tests including wrong credentials, rate limits, environment separation, response headers and tamper detection. node scripts/check-links.mjs http://localhost:4174/ confirmed 18 distinct destinations. scripts/verify-gate.mjs uses a hidden password prompt on the loopback preview and no recorded traces. The public profile passed 48 responsive tab checks. Screenshots in artifacts include visit-390.png, owner-academic.png, semester-graph-390.png and synthetic-record.png. Private record screenshots are excluded.
 - The Vercel input ZIP was extracted to an isolated folder and built with local dependencies. The function denied access with no server variable configured. Hosting and firewall behaviour have not been exercised remotely.
 - Android 0.1.0 (1), dev.gradebondhu.app, minimum API 26, target API 37. Built debug APK, instrumentation APK and minified unsigned release bundle. Three Gradle unit tests passed. Debug and release lint each reported zero errors and three warnings (Gradle and CoordinatorLayout updates, generated Capacitor XML). Gradle flags future version 10 deprecations.
-- The bundle passed bundletool, 16 KB page configuration and 64-bit SQLCipher ELF layout checks. APK v2 signature and zipalign passed. jarsigner confirmed the AAB is unsigned. The debug manifest has no Internet or storage permission. All 38 files in dist matched both packages by SHA-256. Neither contained the private vault, keys or instrumentation cases.
+- The bundle passed bundletool, 16 KB page configuration and 64-bit SQLCipher ELF layout checks. APK v2 signature and zipalign passed. The Gradle output remains unsigned. The debug manifest has no Internet or storage permission. All 38 files in dist matched both packages by SHA-256. Neither contained the private vault, keys or instrumentation cases.
 - Android has a scalable cap splash and adaptive launcher icon, safe area and system bar handling, mobile save feedback, a Back confirmation during term editing, and an offline help page for outdated WebViews. Android shows Jesan's public profile. The private portal and store promotion remain web-only.
 - The Chrome Android bridge simulation used a temporary SQLite database for a bilingual draft, connection recovery after reload, Back, export, locking, unlocking and disabling the lock. See artifacts/android-simulation.png. All 50 instrumentation fixtures passed separately in a Node VM. No Android runtime test has passed yet.
+
+## Signed Android candidate
+
+The signed copy is `%USERPROFILE%\GradeBondhu-Releases\0.1.0-1\Grade-Bondhu-0.1.0-1-portfolio-signed.aab`. Strict jarsigner verification against the backup key and bundletool validation passed. All 422 original entries matched. Only the three JAR signature files were added. The release folder also contains the upload certificate, mapping and SHA256SUMS.txt. AAB SHA-256 is `3F061CFEEB815C28F5F20C5397B3769436E9E4F4BF6543273A5444CB3FD1BBA4`.
+
+The portfolio candidate supersedes the earlier local AAB with the same version code. Both the shortcut and Links tab use [the updated portfolio](https://jesan-hr.github.io/PORTFOLIO/). The profile and Android simulation tests passed again. Both copies of the upload key were reprotected with the owner-selected password and verified against the same certificate. Git ignores the signing backups and recovery files.
+
+The Windows-protected key and second local copy depend on this PC. See the protected RECOVERY.txt beside the key for manual signing. Store the password separately and make a secure off-device keystore backup. Device testing and Play Console enrollment remain pending.
 
 ## Resume here
 
