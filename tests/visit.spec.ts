@@ -66,4 +66,11 @@ test("IT facts rotate, pause and dismiss, with no outgoing store link until rele
   ).toBeVisible();
   await fresh.keyboard.press("Escape");
   await expect(fresh.locator(".visit-window")).toHaveCount(0);
+  await expect(fresh.locator(".welcome-start")).toBeVisible();
+  await fresh.locator(".welcome-start").click();
+  await expect(fresh).toHaveURL(/\/dashboard$/);
+  await expect(fresh.locator(".visit-window")).toHaveCount(0);
+  await fresh.reload();
+  await expect(fresh.locator("main h1")).toHaveText("গ্রেডের প্রতি মায়া ?");
+  await expect(fresh.locator(".visit-window")).toHaveCount(0);
 });

@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { infoPages } from "./info";
 import { InfoLinks } from "./InfoLinks";
 import { Welcome } from "./Welcome";
-import { VisitWindow } from "./VisitWindow";
+import { VisitWindow, hasSeenVisit } from "./VisitWindow";
 import {
   useState,
   useRef,
@@ -123,10 +123,7 @@ const groups = [
   [
     "Overview",
     "সারাংশ",
-    [
-      ["/dashboard", "Dashboard", "ড্যাশবোর্ড", LayoutDashboard],
-      ["/owner", "Owners Info", "Owners Info", UserRound],
-    ],
+    [["/dashboard", "Dashboard", "ড্যাশবোর্ড", LayoutDashboard]],
   ],
   [
     "Calculate",
@@ -172,6 +169,7 @@ const groups = [
       ["/preferences", "Language & preferences", "ভাষা ও পছন্দ", Languages],
       ["/backup", "Backup & restore", "ব্যাকআপ ও পুনরুদ্ধার", DatabaseBackup],
       ["/privacy", "Privacy & data", "গোপনীয়তা ও তথ্য", ShieldCheck],
+      ["/owner", "Owners Info", "Owners Info", UserRound],
     ],
   ],
 ] as const;
@@ -335,7 +333,7 @@ function Portal({
       all.find(
         (e) =>
           e[0] === (pathname === "/owner/calculation" ? "/owner" : pathname),
-      ) ?? all[2],
+      ) ?? groups[1][2][0],
     guide = infoPages.find(([path]) => path === pathname),
     Page = guide ? NativeInfo : (pages[pathname] ?? Semester);
   const nav = (mobile = false) => (
@@ -616,6 +614,19 @@ function Portal({
   );
 }
 async function boot() {
+  // Resolve a fresh Dashboard bookmark before mounting the router so the
+  // first dialog covers Welcome and closing it never exposes saved grades.
+  if (
+    !native &&
+    /^\/dashboard\/?$/.test(location.pathname) &&
+    !hasSeenVisit()
+  ) {
+    window.history.replaceState(
+      window.history.state,
+      "",
+      "/" + location.search + location.hash,
+    );
+  }
   const root = createRoot(document.getElementById("root")!);
   let initialLock = false;
   if (native) {

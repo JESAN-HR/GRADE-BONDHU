@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Lightbulb, ChevronRight, Pause, Play, X } from "lucide-react";
 import { useApp } from "./ui";
 import "./visit-window.css";
@@ -32,34 +32,38 @@ const facts = [
     "Grade Bondhu সার্ভিস ওয়ার্কার দিয়ে ব্রাউজারে ক্যালকুলেটরের ফাইল রাখে। প্রস্তুতি শেষ হলে ইন্টারনেট ছাড়াও ফল হিসাব করতে পারবেন।",
   ],
 ] as const;
+let dismissed = false;
+export function hasSeenVisit() {
+  if (dismissed) return true;
+  try {
+    return sessionStorage.getItem(sessionKey) === "1";
+  } catch {
+    return false;
+  }
+}
 function markVisit() {
+  dismissed = true;
   try {
     sessionStorage.setItem(sessionKey, "1");
   } catch {
     /* Storage may be disabled. */
   }
 }
-export function VisitWindow({ manual = false }: { manual?: boolean }) {
+export function VisitWindow({
+  withTrigger = false,
+}: {
+  withTrigger?: boolean;
+}) {
   const { t } = useApp();
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (manual) markVisit();
-  }, [manual]);
-  const [visible, show] = useState(() => {
-    if (manual) return false;
-    try {
-      return !sessionStorage.getItem(sessionKey);
-    } catch {
-      return true;
-    }
-  });
+  const [visible, show] = useState(() => !hasSeenVisit());
   const [index, set] = useState(() => Math.floor(Math.random() * facts.length));
   const [paused, pause] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [notice, notify] = useState(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!visible) return;
     const d = dialog.current!;
     if (!d.open) d.showModal();
@@ -72,7 +76,7 @@ export function VisitWindow({ manual = false }: { manual?: boolean }) {
     );
     return () => window.clearTimeout(timer);
   }, [index, visible, paused]);
-  const openFacts = manual && (
+  const openFacts = withTrigger && (
     <button
       ref={trigger}
       type="button"
@@ -92,7 +96,7 @@ export function VisitWindow({ manual = false }: { manual?: boolean }) {
   const close = () => {
     markVisit();
     show(false);
-    if (manual) {
+    if (withTrigger) {
       trigger.current?.focus();
       return;
     }

@@ -19,7 +19,7 @@ export function Welcome() {
           {brand}
         </Link>
         <div className="welcome-tools">
-          <VisitWindow manual />
+          <VisitWindow withTrigger />
           <button
             className="welcome-language"
             onClick={() => prefs({ lang: s.prefs.lang === "en" ? "bn" : "en" })}
@@ -53,7 +53,7 @@ export function Welcome() {
               </svg>
             </span>
           </h1>
-          <Link className="welcome-start" to="/semester-gpa">
+          <Link className="welcome-start" to="/dashboard">
             {t("Let’s go", "চলুন শুরু করি")} <ArrowRight aria-hidden="true" />
           </Link>
         </div>
