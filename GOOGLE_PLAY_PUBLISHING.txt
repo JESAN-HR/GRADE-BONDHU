@@ -1,0 +1,649 @@
+﻿GRADE BONDHU
+Google Play publishing guide and copy-ready listing
+Updated 27 December 2026  |  Android 0.1.0 (1)  |  dev.gradebondhu.app
+=====================================================================
+
+01  WHAT STILL NEEDS YOUR ATTENTION
+-----------------------------------
+This guide covers the local Grade Bondhu Android build. It contains no
+passwords, keys, personal results or reviewer credentials. No release was
+submitted as part of preparing it. Search for [FILL] when completing the form.
+Keep private answers in Play Console or your password manager.
+
+[ ] [FILL] Choose one monitored public support email. A portfolio contact form
+    is available for privacy questions. Google Play needs an actual email too.
+[ ] Confirm developer account verification, app ID, audience, countries and
+    pricing. Check the Console for any existing drafts, tracks or used codes.
+[ ] Test the latest build on Android hardware. Review the listing screenshots
+    alongside the release. They were captured using simulated device sizes.
+[ ] Review the rights to all fonts, images and school logos. Resolve any
+    attribution or licence obligations before distribution.
+[ ] Sign a NEW release AAB from the current code after approval. The older
+    signed 0.1.0 bundle predates the current app. Do not upload that copy.
+[ ] Complete any closed testing and production access requirements that apply.
+[ ] Review the declarations against the signed build before sending for review.
+
+Quick index
+02 App identity and contacts        07 Data safety and deletion
+03 Public links                     08 App content and review access
+04 English listing                  09 Signing and versioning
+05 Bangla listing                   10 Testing and production access
+06 Icons and screenshots            11 Release notes and rollout
+12 Official references              13 Image descriptions for accessibility
+
+02  APP IDENTITY AND CONTACTS
+-----------------------------
+Play Console
+https://play.google.com/console/
+
+Project folder
+C:\Users\jesan\OneDrive\Desktop\GRADE-BONDHU
+
+Use an existing Console app if this package is already registered.
+Otherwise select Create app. Review these proposed choices before saving.
+
+App name                 Grade Bondhu
+App or game              App
+Category                 Education
+Suggested default        English (United States) / en-US
+Additional listing       Bengali (Bangla) / bn or the locale offered in Console
+Pricing proposal         Free, no purchases or subscriptions
+Launch proposal          Bangladesh first. Add other countries as intended.
+Suggested search terms   GPA calculator, CGPA, university, grades, study planner
+Store tags               Choose only relevant tags offered in Console. Look
+                         for Education, Calculator or Study tools if available.
+                         Keep keywords out of the title and do not paste a tag list.
+Developer display name   [FILL] Use the verified account's public developer name.
+Support email            [FILL] Public, monitored address for student questions
+IARC email               [FILL] Working address for rating notices
+Public phone             Leave blank if optional. Never enter a signing password.
+Support website          https://grade-bondhu.vercel.app/about
+Privacy contact          Portfolio contact option in section 03
+
+The free choice matters. Once offered for free, an app cannot switch to
+paid downloads under the same package name. Confirm before distribution.
+
+Registration if needed
+Use your own Google account, enable two-step verification and select the
+correct personal or organization type. Google lists a one-time US$25 developer
+registration fee. An existing registered account does not pay per app.
+Complete identity, contact, payment profile and device verification as
+prompted. For an organization, prepare registration details and a D-U-N-S
+number where required. Review which verified details Google will display.
+Provide required legal information directly to Google. Never put identity
+documents or personal addresses in this project.
+Review the Developer Program Policies, applicable export declarations,
+distribution agreement and Play App Signing terms before accepting them.
+
+Build identity from the project
+Package / application ID     dev.gradebondhu.app
+Android launcher name        Grade Bondhu
+Current version name         0.1.0
+Current version code         1
+Minimum Android              Android 8.0 (API 26)
+Target / compile SDK         API 37 / API 37
+Form factors                 Android phones and tablets
+Language support             English and Bangla
+Distribution format          Signed release Android App Bundle (.aab)
+Architecture                 Capacitor with bundled web assets and local SQLite
+Connectivity                 Calculations work offline. External websites need internet.
+Account model                No student sign-up, login, purchase or cloud sync.
+
+03  PUBLIC LINKS FOR PLAY CONSOLE
+---------------------------------
+These six Grade Bondhu pages returned HTTP 200 with the expected page titles
+on 27 December 2026. Recheck on a signed-out phone before submission.
+
+Privacy policy URL  —  paste this into the Privacy policy field
+https://grade-bondhu.vercel.app/privacy-policy
+
+Delete Data  —  instructions for erasing local records and exported files
+https://grade-bondhu.vercel.app/delete-data
+
+About Grade Bondhu  —  product and support information
+https://grade-bondhu.vercel.app/about
+
+Main website
+https://grade-bondhu.vercel.app/
+
+Bangla versions
+https://grade-bondhu.vercel.app/bn/privacy-policy
+https://grade-bondhu.vercel.app/bn/delete-data
+https://grade-bondhu.vercel.app/bn/about
+
+Developer portfolio  —  use the Contact option for privacy questions
+https://jesan-hr.github.io/PORTFOLIO/
+
+Keep the privacy page public, readable without login, available on mobile
+and linked inside the app. The /privacy route opens calculator settings.
+Use /privacy-policy for the legal document. Avoid localhost or private links.
+The deletion page is helpful for local data. There is no student account
+creation or remote account deletion service in this Android release.
+
+04  MAIN STORE LISTING  |  ENGLISH
+-----------------------------------
+Copy only the text between each field heading and the next divider.
+Play limits per language are 30 characters for the name, 80 for the short
+description and 4,000 for the full description.
+
+--- App name ---
+Grade Bondhu
+
+--- Short description ---
+Calculate GPA and CGPA, track semesters and plan grades offline.
+
+--- Full description ---
+How much will this semester change your CGPA? What do you need on the final to earn an A? Grade Bondhu helps university students in Bangladesh answer both questions in English or Bangla, even offline.
+
+Calculate your GPA
+Enter each course’s credits and a letter grade, mark or grade point. Use the Bangladesh UGC scale or set up your own. The calculator weights each course by its credits and shows how it contributes to your result.
+
+For DIU CSE Batch 66
+Choose from 46 courses across eight semesters, from Spring 2024 through Fall 2026. Course codes, names and credits are filled in. Add your grades or adjust the course list to match your own semester.
+
+Start with the grades you have
+Already several semesters into your degree? Enter your previous CGPA and credits, then add the new semester. You can also save individual semesters and compare your semester GPA with your cumulative GPA on one graph.
+
+Plan your next result
+Set a target CGPA and see the average you need across your remaining credits. Try different grades or a retake without changing your saved history. The final exam calculator shows how many marks you need for a course target.
+
+Keep your records on your device
+No sign-up is required. Save a calculation as JSON, transfer your history with a password-protected backup, or export a report as CSV or PDF. Records stay on your device unless you choose to export them. Back up your work before changing phones or uninstalling.
+
+Grade Bondhu is an independent planning tool. Check your university’s grading, rounding and retake rules when comparing estimates with official results.
+
+--- End of English listing ---
+
+05  LOCALIZED STORE LISTING  |  বাংলা
+--------------------------------------
+Add a Bengali translation and use the bn graphics. Keep the brand consistent.
+
+--- অ্যাপের নাম ---
+Grade Bondhu
+
+--- সংক্ষিপ্ত বিবরণ ---
+অফলাইনে জিপিএ ও সিজিপিএ হিসাব করুন, দেখুন প্রতি সেমিস্টারের অগ্রগতি।
+
+--- সম্পূর্ণ বিবরণ ---
+এই সেমিস্টারের ফল যোগ করলে সিজিপিএ কত হবে? কোর্সে এ পেতে ফাইনালে কত নম্বর লাগবে? বাংলাদেশের বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য তৈরি Grade Bondhu দিয়ে বাংলা বা ইংরেজিতে এসব হিসাব করতে পারেন। ইন্টারনেটের প্রয়োজন নেই।
+
+সেমিস্টারের জিপিএ
+প্রতিটি কোর্সের ক্রেডিট আর গ্রেড, নম্বর বা গ্রেড পয়েন্ট দিন। বাংলাদেশ ইউজিসির গ্রেডিং স্কেল বেছে নিন অথবা নিজের বিশ্ববিদ্যালয়ের নিয়ম অনুযায়ী স্কেল তৈরি করুন। ক্রেডিট অনুযায়ী কোন কোর্সের ফল জিপিএতে কতটা প্রভাব ফেলছে তা দেখুন।
+
+ডিআইইউ সিএসই ব্যাচ ৬৬
+স্প্রিং ২০২৪ থেকে ফল ২০২৬ পর্যন্ত আট সেমিস্টারের ৪৬টি কোর্সের কোড, নাম ও ক্রেডিট আগে থেকেই দেওয়া আছে। সেমিস্টার বেছে নিয়ে নিজের গ্রেড দিন। প্রয়োজনে কোর্সের তালিকা বদলে নিতে পারেন।
+
+আগের ফল থেকে শুরু করুন
+সব সেমিস্টারের তথ্য নতুন করে লেখার দরকার নেই। আগের সিজিপিএ ও ক্রেডিট দিয়ে শুরু করে নতুন সেমিস্টারের ফল যোগ করুন। চাইলে প্রতিটি সেমিস্টারের ফল আলাদাভাবে সংরক্ষণ করে একই গ্রাফে সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএ তুলনা করতে পারেন।
+
+লক্ষ্য ঠিক করে পরিকল্পনা করুন
+কাঙ্ক্ষিত সিজিপিএ পেতে বাকি ক্রেডিটে কত গড় গ্রেড পয়েন্ট দরকার দেখুন। সংরক্ষিত ফল না বদলেই বিভিন্ন গ্রেড বা রিটেকের প্রভাব যাচাই করুন। কোনো কোর্সে নির্দিষ্ট নম্বর পেতে ফাইনালে কত লাগবে, সেটিও হিসাব করতে পারেন।
+
+নিজের ফল নিজের ডিভাইসে
+অ্যাকাউন্ট খুলতে হয় না। একটি হিসাব JSON ফাইলে রাখুন, পাসওয়ার্ড দিয়ে সুরক্ষিত ব্যাকআপে সব সেমিস্টারের ফল অন্য ডিভাইসে নিন অথবা CSV বা PDF আকারে প্রতিবেদন সংরক্ষণ করুন। ফোন বদলানোর বা অ্যাপ মুছে ফেলার আগে ব্যাকআপ নিয়ে রাখুন।
+
+Grade Bondhu একটি স্বতন্ত্র পরিকল্পনা সহায়ক অ্যাপ। অফিসিয়াল ফলের সঙ্গে মেলানোর সময় আপনার বিশ্ববিদ্যালয়ের গ্রেডিং, দশমিকের হিসাব ও রিটেকের নিয়ম দেখে নিন।
+
+--- বাংলা বিবরণ শেষ ---
+
+06  ICON, FEATURE GRAPHIC AND SCREENSHOTS
+-----------------------------------------
+All paths below are relative to the project folder in section 02.
+
+Complete asset ZIP
+artifacts\Grade-Bondhu-Play-Store.zip
+
+Extracted asset folder
+artifacts\Grade-Bondhu-Play-Store\
+
+Open START-HERE.html in that folder for a visual preview. Upload individual
+image files in Play Console. Keep the ZIP as your local collection.
+
+Shared app icon         app-icon-512.png          512 x 512 PNG
+English feature image   en\feature-graphic.png    1024 x 500 PNG
+Bangla feature image    bn\feature-graphic.png    1024 x 500 PNG
+
+For each listing use its matching en or bn subfolder.
+Phone                   phone\       8 PNGs, 1080 x 1920, portrait
+7-inch tablet           tablet-7\    6 PNGs, 1440 x 2560, portrait
+10-inch tablet          tablet-10\   6 PNGs, 2560 x 1440, landscape
+
+Upload in filename order, starting with 01. The two language sets contain
+20 screenshots each. There are 43 PNGs total including both feature graphics
+and the shared icon. File dimensions, byte counts and hashes are recorded
+in image-checks.csv. Use the image descriptions at the end of this file.
+
+The icon limit is 1 MB, feature graphic 15 MB and screenshots 8 MB each.
+Use 2–8 phone screenshots. This pack includes eight. The listings use
+fictional student examples. Check actual Android rendering, navigation,
+system bars and fonts. Replace any image that differs from the final app.
+Leave the optional promo video blank unless you have an accurate public video.
+Do not use private student records, key material or a web-only flow in images.
+
+07  DATA SAFETY AND DELETION
+----------------------------
+Suggested answers apply to the Android release reviewed here. Check every
+SDK and all versions still distributed on Play. Follow the live questions.
+Answer honestly if the build or policies change.
+
+Does the app collect or share any required user data types?
+Suggested answer    No, for the current offline Android implementation.
+
+Evidence
+* The merged release manifest has no INTERNET, advertising ID, camera,
+  location, contacts, microphone or broad storage permission. Its internal
+  dynamic-receiver permission belongs to this package.
+* Student inputs stay in the app's private SQLite database. This can include
+  nickname, course names, marks, credits, plans and preferences. Android
+  backup is disabled. The local database has no separate app-level encryption.
+* Students select files via the system picker. Export, print and opening a
+  website happen when the user requests them. A print service or destination
+  selected by the student can receive that file. No automatic grade uploads.
+* No analytics, ad network, developer crash-reporting SDK or tracking was
+  identified. Check dependencies and any changes again at release time.
+* Optional app lock uses the device's own verification. The app receives the
+  result of authentication. It does not receive the device PIN or fingerprint.
+* External links open outside the Android calculator. The Vercel website
+  and web-only owner portal are covered separately in the privacy policy.
+
+Account creation     None. Choose the option stating the app does not allow
+                     users to create accounts.
+Encryption in transit
+                     If no transmission questions appear, leave them skipped.
+                     If asked, follow Google's current wording for apps that
+                     transmit no collected data. Local file encryption alone
+                     says nothing about transport security.
+Deletion             Students can erase local data themselves. No developer
+                     account-deletion request is needed for this build.
+                     Use the Delete Data URL for local deletion guidance if
+                     the form allows it. Never claim a server deletion service.
+Security badges      Do not claim independent validation or certification.
+Data retention       Until erased, app storage is cleared or the app is
+                     uninstalled. Exported copies can remain elsewhere.
+Exports              Plain JSON, CSV and PDF may reveal grades. Encrypted
+                     full backup is an optional separate export.
+
+Steps for a user who wants to delete records
+Open Settings > Privacy & data > Erase all local data and confirm.
+Alternatively clear the app's storage through Android Settings. Remove
+exports from Downloads, cloud folders and trash separately. Local erasure
+does not clear the optional Android lock or the separate web owner's vault.
+An uninstall can remove unsaved local work. Export first if needed.
+
+Revisit the form and privacy policy before adding network access, account
+creation, tracking, crash reporting, advertising, cloud sync or new SDKs.
+
+08  APP CONTENT, REVIEW ACCESS AND RATING
+------------------------------------------
+Open the app dashboard and complete each outstanding App content task.
+These are suggested answers based on the current features.
+
+App access                All Android functionality is accessible without
+                          reviewer login or special membership.
+Ads                       No. No paid placements or advertising SDK.
+Advertising ID            No. The Android build does not request AD_ID.
+Financial features        Complete the form and select no financial features.
+Health apps               Complete the form and select no health features.
+Government affiliation    No. Independent calculator, no official affiliation.
+News / magazine           No.
+COVID-19 / contact tracing None.
+Payments                  No in-app purchases, subscription or paid content.
+Sensitive permissions     No broad file access or photo/video library access.
+                          File operations use an explicit system picker.
+Social features           No chat, public posts, contact matching or student
+                          interaction. External profile links open separately.
+User-generated content    Personal entries are private. There is no in-app
+                          publication or public community feed.
+AI-generated content      No generative AI feature. Course titles are labels.
+Other declarations        Complete any additional Console tasks shown for
+                          the account, release countries and app features.
+
+Target audience
+Designed for university students. Select 18+ if the intended audience is
+adults only. Include 16–17 if those students are intentionally targeted.
+Confirm the actual audience before submission. Do not target young children
+without reviewing Families requirements and the app's external links.
+Audience selection and the content rating are separate decisions.
+
+IARC content rating
+Use an active rating email. Choose the utility, productivity or other
+non-game questionnaire that fits an educational calculator. Review the exact
+questions on violence, sexual content, language, drugs, gambling, purchases,
+location and communication. None are core features of the current app.
+If asked about sharing, web access or external content, distinguish private
+file exports and specific external links from chat or an unrestricted browser.
+Accept the generated regional results only after checking them. Never choose
+or advertise a guessed age rating.
+
+--- Optional reviewer instructions, ready to copy ---
+Grade Bondhu opens directly in Semester GPA. No registration or payment
+is required. To try the app, open My academics, select Batch 66 Cse, choose
+Fall 2026 and enter grades for six courses. Save the semester and open
+Semester graph. You can also enter custom courses under Semester GPA.
+The optional device lock starts off. Owners Info is a public profile.
+Private owner calculations belong to the separate website and are not
+part of the Android app. All calculator features work offline.
+--- End of reviewer instructions ---
+
+Never send the owner password, upload key or device PIN to reviewers.
+If a future Android version introduces restricted areas, update App access
+and provide a dedicated review account through the secure Console field.
+
+09  BUILD, SIGNING AND VERSION NUMBERS
+--------------------------------------
+Current Android release candidate, UNSIGNED
+android\app\build\outputs\bundle\release\app-release.aab
+
+Debug test APK, for development only
+android\app\build\outputs\apk\debug\app-debug.apk
+
+Release mapping, keep a copy for each version
+android\app\build\outputs\mapping\release\mapping.txt
+
+Version file              android\app\build.gradle > defaultConfig
+SDK settings              android\variables.gradle
+Android manifest          android\app\src\main\AndroidManifest.xml
+App label                 android\app\src\main\res\values\strings.xml
+
+Keep dev.gradebondhu.app unchanged once registered. Check App bundle explorer
+for the highest uploaded versionCode on any track. Use 1 only if available.
+Every new binary needs a higher unused versionCode. For example, if 1 was
+uploaded, use at least 2. Update versionName to the intended public label.
+Promoting the exact same tested bundle to another track reuses that bundle.
+
+From the project root in PowerShell, with Node, JDK 21 and Android SDK 37
+configured, run these commands one line at a time. Stop on any failure.
+
+npm ci
+npm run lint
+npm test
+npm run owner:test
+npm run sync
+npm run e2e
+npm run apk
+npm run bundle
+
+npm ci is for a clean dependency install. npm run sync builds the web app
+and copies it into Android. Website deployment alone does not update installed
+Android apps. The bundle task checks the unsigned output and native library
+layout. The installed release must come from the approved signed build.
+
+Signing after approval
+1. Open the android folder in Android Studio and wait for Gradle sync.
+2. Choose Build > Generate Signed Bundle / APK > Android App Bundle.
+3. Select the app module and the existing upload keystore and alias.
+   Obtain the values privately from your secure backup. Local guidance is in
+   %LOCALAPPDATA%\GradeBondhu\Signing\RECOVERY.txt
+4. Choose release and a dedicated output folder outside the repository.
+   Keep the key, passwords and recovery materials outside Git and the listing.
+5. Verify the signed file using the JDK and check the upload certificate
+   against the expected SHA-256 fingerprint. Confirm the actual file path.
+
+jarsigner -verify -verbose -certs "C:\path\to\your-signed-release.aab"
+keytool -printcert -jarfile "C:\path\to\your-signed-release.aab"
+
+6. Use Play App Signing. Google signs distributed APKs with the app signing
+   key. Your upload key authenticates future bundles. Keep an encrypted
+   off-device backup and a separate password manager record.
+7. Upload only the newly signed .aab after authorization. Never upload a
+   keystore, source ZIP, web ZIP or debug APK as the Play release.
+
+Local evidence from the project handoff
+112 unit tests, 25 browser scenarios, 3 owner service tests and 4 Android
+packaged-asset tests passed. Release bundle validation and 16 KB alignment
+checks passed. Android lint reported zero errors and three warnings.
+The app still needs physical Android runtime testing. These local checks
+do not establish Play approval or device certification.
+
+10  TESTING AND PRODUCTION ACCESS
+----------------------------------
+After approval, start with internal testing. Add authorized testers, provide
+an opt-in link and install the Play-delivered build. Check the pre-launch
+report, crashes, ANRs, accessibility, supported devices and page-size warnings.
+
+Personal developer accounts created after 13 November 2023
+Google currently requires at least 12 testers who stay opted in to the
+closed test continuously for at least 14 days before you can apply for
+production access. Internal testing alone does not satisfy this requirement.
+Use the account dashboard for the exact status. Recruit a few extra testers
+in case someone leaves. Ask them to use the app and record genuine feedback.
+Complete device verification through the Play Console mobile app if prompted.
+
+Suggested test cases
+[ ] Open in airplane mode and calculate grades without signing in.
+[ ] Enter A for 3 credits, A- for 3 and A+ for 1.5 on the Bangladesh UGC
+    scale. Expected weighted GPA is 3.70.
+[ ] Choose Batch 66 Cse > Fall 2026. Confirm six blank grades, 14.5 credits.
+    Set all to A+ for GPA 4.00. Save once and check graph and Dashboard.
+[ ] Test switching semesters, cancel draft replacement and confirm recovery.
+[ ] Set a target, test a retake and try a what-if without changing history.
+[ ] Change language, theme and font size, rotate and test Android Back.
+[ ] Relaunch offline. Check SQLite persistence and app lock after background.
+[ ] Export and import JSON. Restore an encrypted backup using test data.
+    Check incorrect password handling, CSV and PDF printing.
+[ ] Use test data to verify deletion, uninstall/reinstall and update in place.
+[ ] Check privacy links, public profile, external links and real device
+    screenshots. Confirm the Android profile has no web owner login.
+[ ] Record crashes, device models, OS versions, issues fixed and retest dates.
+
+Production access application worksheet, if required
+Intended audience   University students tracking GPA and planning results.
+User value          Credit-weighted calculations, semester trends, reusable
+                    course templates and offline English and Bangla tools.
+Recruitment         [FILL] How you recruited testers, with actual numbers.
+Engagement          [FILL] Dates, devices, workflows and usage observed.
+Feedback            [FILL] How feedback was collected and what testers said.
+Changes             [FILL] Fixes made and the outcomes of retesting.
+Readiness           [FILL] Why the tested build is ready and remaining risks.
+Install estimate    [FILL] Your realistic first-year range, if requested.
+Use real evidence. Meeting the tester threshold allows an application for
+production access. It does not guarantee approval.
+
+11  RELEASE NOTES AND ROLLOUT
+------------------------------
+Suggested release name       Grade Bondhu 0.1.0 (1)
+Use the actual version if it changes. The release name identifies the build
+inside Console. For What's new, paste each paragraph into its matching language
+field or between the locale tags supplied by Console. Limit 500 characters
+per language. These drafts describe the initial release.
+
+--- English release notes ---
+Calculate GPA and CGPA offline in English or Bangla. Track semester results, plan target grades and back up your records. Batch 66 Cse includes 46 courses across eight semesters through Fall 2026.
+
+--- বাংলা রিলিজ নোট ---
+বাংলা বা ইংরেজিতে অফলাইনে জিপিএ ও সিজিপিএ হিসাব করুন। সেমিস্টারের ফল গ্রাফে দেখুন, লক্ষ্য ঠিক করুন এবং ব্যাকআপ নিন। ব্যাচ ৬৬ সিএসইতে ফল ২০২৬ পর্যন্ত আট সেমিস্টারের ৪৬টি কোর্স দেওয়া আছে।
+--- End of release notes ---
+
+Final submission sequence
+[ ] Verify the developer profile and app setup. Confirm supported countries,
+    pricing, content rating, age groups and all dashboard declarations.
+[ ] Preview both store listings and check the public support mailbox.
+[ ] Confirm production access. Promote the exact tested bundle when possible.
+[ ] Resolve blocking errors and review alerts, device exclusions, version code,
+    Play App Signing status, mapping file and native symbol warnings.
+[ ] Check Publishing overview and whether approval will publish automatically.
+    Obtain explicit release approval before sending changes for review.
+[ ] After release, confirm a clean install from the public listing, review
+    Android vitals and monitor support requests. Archive signed artifacts,
+    mapping, version notes and certificate fingerprints securely.
+
+Expected Play Store URL after publication, currently a template
+https://play.google.com/store/apps/details?id=dev.gradebondhu.app
+
+Once this link is live, put the verified address in playUrl in
+src/VisitWindow.tsx and rebuild the website. Until then leave the link blank.
+For future Android updates repeat section 09 and retest existing user data.
+
+12  OFFICIAL REFERENCES
+-----------------------
+Console setup and registration
+https://support.google.com/googleplay/android-developer/answer/6112435?hl=en
+App setup, listing fields and contact details
+https://support.google.com/googleplay/android-developer/answer/9859152?hl=en
+Pricing
+https://support.google.com/googleplay/android-developer/answer/6334373?hl=en
+Graphics and screenshots
+https://support.google.com/googleplay/android-developer/answer/9866151?hl=en
+Review declarations
+https://support.google.com/googleplay/android-developer/answer/9859455?hl=en
+Privacy and user data
+https://support.google.com/googleplay/android-developer/answer/10144311?hl=en
+Data safety
+https://support.google.com/googleplay/android-developer/answer/10787469?hl=en
+Account deletion
+https://support.google.com/googleplay/android-developer/answer/13327111?hl=en
+Content rating
+https://support.google.com/googleplay/android-developer/answer/9898843?hl=en
+Health apps
+https://support.google.com/googleplay/android-developer/answer/14738291?hl=en
+Financial features
+https://support.google.com/googleplay/android-developer/answer/13849271?hl=en
+Current target API requirements
+https://support.google.com/googleplay/android-developer/answer/11926878?hl=en
+App signing
+https://developer.android.com/studio/publish/app-signing
+Testing and production access
+https://support.google.com/googleplay/android-developer/answer/14151465?hl=en
+Release preparation and rollout
+https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+
+13  IMAGE DESCRIPTIONS FOR ACCESSIBILITY
+----------------------------------------
+Match each filename to its image in the relevant language. Copy the text
+below each filename into its description field where offered.
+
+ENGLISH
+app-icon-512.png
+A black graduation cap on a white background.
+
+feature-graphic.png
+Grade Bondhu with a four-semester grade trend and an example CGPA of 3.40.
+
+phone/01-progress.png
+Semester graph comparing semester GPA and cumulative GPA across four terms.
+
+phone/02-dashboard.png
+Dashboard showing a 3.40 CGPA, 60 completed credits and the latest semester.
+
+phone/03-target.png
+Target calculator showing the 3.90 average needed to raise a 3.40 CGPA to 3.50 over 15 credits.
+
+phone/04-marks.png
+Marks converter showing how 78 out of 100 maps to an A and 3.75 grade points.
+
+phone/05-final.png
+Final exam calculator showing that 38 out of 50 marks are needed to reach 80 percent.
+
+phone/06-semesters.png
+Saved semesters with separate GPA and cumulative GPA results and JSON downloads.
+
+phone/07-report.png
+Unofficial academic report with course names, grades, credits and export controls.
+
+phone/08-appearance.png
+Appearance settings with light and dark themes and a choice of accent colours.
+
+tablet-7/01-semester.png
+Semester GPA calculator showing course credits, grades and a draft GPA of 3.80.
+
+tablet-7/02-progress.png
+Semester graph comparing semester GPA and cumulative GPA across four terms.
+
+tablet-7/03-overall.png
+Overall CGPA and credit totals with a graph of four semesters in dark mode.
+
+tablet-7/04-semesters.png
+Saved semesters with separate GPA and cumulative GPA results and JSON downloads.
+
+tablet-7/05-report.png
+Unofficial academic report with course names, grades, credits and export controls.
+
+tablet-7/06-appearance.png
+Appearance settings with light and dark themes and a choice of accent colours.
+
+tablet-10/01-semester.png
+Semester GPA calculator showing course credits, grades and a draft GPA of 3.80.
+
+tablet-10/02-progress.png
+Semester graph comparing semester GPA and cumulative GPA across four terms.
+
+tablet-10/03-dashboard.png
+Dashboard showing a 3.40 CGPA, 60 completed credits and the latest semester.
+
+tablet-10/04-target.png
+Target calculator showing the 3.90 average needed to raise a 3.40 CGPA to 3.50 over 15 credits.
+
+tablet-10/05-report.png
+Unofficial academic report with course names, grades, credits and export controls.
+
+tablet-10/06-appearance.png
+Appearance settings with light and dark themes and a choice of accent colours.
+
+বাংলা
+app-icon-512.png
+সাদা পটভূমিতে কালো গ্র্যাজুয়েশন ক্যাপ।
+
+feature-graphic.png
+গ্রেড বন্ধুর চার সেমিস্টারের ফলের গ্রাফ ও নমুনা সিজিপিএ ৩.৪০।
+
+phone/01-progress.png
+চার সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএর তুলনামূলক গ্রাফ।
+
+phone/02-dashboard.png
+ড্যাশবোর্ডে সিজিপিএ ৩.৪০, সম্পন্ন ৬০ ক্রেডিট এবং সর্বশেষ সেমিস্টারের ফল।
+
+phone/03-target.png
+১৫ ক্রেডিটে সিজিপিএ ৩.৪০ থেকে ৩.৫০ করতে প্রয়োজনীয় গড় গ্রেড পয়েন্ট ৩.৯০।
+
+phone/04-marks.png
+১০০ নম্বরে ৭৮ পেলে এ গ্রেড ও ৩.৭৫ গ্রেড পয়েন্ট দেখাচ্ছে।
+
+phone/05-final.png
+মোট ৮০ শতাংশ পেতে ফাইনালে ৫০ নম্বরে ৩৮ লাগবে।
+
+phone/06-semesters.png
+সংরক্ষিত সেমিস্টারের জিপিএ, সিজিপিএ ও JSON ডাউনলোডের সুবিধা।
+
+phone/07-report.png
+কোর্সের নাম, গ্রেড ও ক্রেডিটসহ অনানুষ্ঠানিক প্রতিবেদন এবং এক্সপোর্ট করার সুবিধা।
+
+phone/08-appearance.png
+সাজসজ্জার সেটিংসে লাইট ও ডার্ক থিম এবং বিভিন্ন রঙের বিকল্প।
+
+tablet-7/01-semester.png
+কোর্সের ক্রেডিট ও গ্রেড দিয়ে হিসাব করা খসড়া জিপিএ ৩.৮০।
+
+tablet-7/02-progress.png
+চার সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএর তুলনামূলক গ্রাফ।
+
+tablet-7/03-overall.png
+ডার্ক মোডে সামগ্রিক সিজিপিএ, ক্রেডিট ও চার সেমিস্টারের ফলের গ্রাফ।
+
+tablet-7/04-semesters.png
+সংরক্ষিত সেমিস্টারের জিপিএ, সিজিপিএ ও JSON ডাউনলোডের সুবিধা।
+
+tablet-7/05-report.png
+কোর্সের নাম, গ্রেড ও ক্রেডিটসহ অনানুষ্ঠানিক প্রতিবেদন এবং এক্সপোর্ট করার সুবিধা।
+
+tablet-7/06-appearance.png
+সাজসজ্জার সেটিংসে লাইট ও ডার্ক থিম এবং বিভিন্ন রঙের বিকল্প।
+
+tablet-10/01-semester.png
+কোর্সের ক্রেডিট ও গ্রেড দিয়ে হিসাব করা খসড়া জিপিএ ৩.৮০।
+
+tablet-10/02-progress.png
+চার সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএর তুলনামূলক গ্রাফ।
+
+tablet-10/03-dashboard.png
+ড্যাশবোর্ডে সিজিপিএ ৩.৪০, সম্পন্ন ৬০ ক্রেডিট এবং সর্বশেষ সেমিস্টারের ফল।
+
+tablet-10/04-target.png
+১৫ ক্রেডিটে সিজিপিএ ৩.৪০ থেকে ৩.৫০ করতে প্রয়োজনীয় গড় গ্রেড পয়েন্ট ৩.৯০।
+
+tablet-10/05-report.png
+কোর্সের নাম, গ্রেড ও ক্রেডিটসহ অনানুষ্ঠানিক প্রতিবেদন এবং এক্সপোর্ট করার সুবিধা।
+
+tablet-10/06-appearance.png
+সাজসজ্জার সেটিংসে লাইট ও ডার্ক থিম এবং বিভিন্ন রঙের বিকল্প।
+
+END OF GRADE BONDHU PUBLISHING GUIDE

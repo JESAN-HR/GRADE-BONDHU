@@ -4,6 +4,8 @@ Local handoff updated 27 December 2026. The master specification, both private r
 
 ## Current directions
 
+The [Google Play publishing guide](../GOOGLE_PLAY_PUBLISHING.txt) contains copy-ready English and Bangla listings, declarations to confirm, release notes, testing and signing steps. All six public guide URLs returned HTTP 200. Checked both language listings against length limits and all 43 PNGs against the image manifest. A public support email, final account decisions, device testing and a newly signed release are still outstanding. No upload or signing was performed for this guide.
+
 Android development resumed after the web milestone. The local Android build is ready for device testing. The owner approved local signing of Android 0.1.0 (1). Upload and publication still require approval. Use the Grade Bondhu name, charcoal and pure white, black graduation cap on white, and “গ্রেডের প্রতি মায়া ?” on Dashboard. Keep internal storage identifiers stable. Hosting choice is Vercel. **Local testing only** was confirmed. This update has not been deployed or published. The upload key and recovery instructions are outside Git.
 
 - On a fresh web visit, / and /dashboard show the IT fact dialog, then Welcome. Let’s go opens Dashboard. Direct web calculator links retain the once-per-tab prompt. Android launches into Semester GPA. The sidebar logo and name open Dashboard on desktop, tablet and mobile. Owners Info is in Settings and keeps /owner and /owner/calculation. The store URL remains empty. The control explains the pending release. Update playUrl in src/VisitWindow.tsx only when a listing exists.
