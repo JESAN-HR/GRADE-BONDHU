@@ -6,7 +6,7 @@ test("batch catalog contains only public course details and all terms start blan
   page,
 }) => {
   expect(semesters).toHaveLength(8);
-  expect(semesters.flatMap((x) => x.courses)).toHaveLength(46);
+  expect(semesters.flatMap((x) => x.courses)).toHaveLength(45);
   expect(planned).toEqual(["Spring 2027", "Summer 2027", "Fall 2027"]);
   await page.goto("/batch-66-cse");
   const picker = page.locator(".batch-picker select");
@@ -20,14 +20,13 @@ test("batch catalog contains only public course details and all terms start blan
     }
     await expect(page.locator(".batch-totals strong")).toHaveText(["—", "—"]);
   }
-  await expect(page.locator(".batch-picker")).toContainText("14.5 credits");
+  await expect(page.locator(".batch-picker")).toContainText("13.5 credits");
   await expect(page.locator(".batch-row strong")).toHaveText([
-    "Artificial Intelligence",
     "Operating Systems",
+    "Artificial Intelligence",
     "Operating Systems Lab",
-    "Social and Professional Issues in Computing",
     "Introduction to Data Science",
-    "FYDP (Title Defense)",
+    "Social and Professional Issues in Computing",
   ]);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: "artifacts/batch66.png", fullPage: true });
@@ -68,17 +67,19 @@ test("batch grades resume offline, protect drafts and add each saved term once",
   await save.click();
   await expect(save).toHaveCount(0);
   await picker.selectOption("Fall 2026");
-  await expect(grade).toHaveCount(6);
+  await expect(grade).toHaveCount(5);
+  await expect(page.getByText(/CSE499 .*graded at graduation/)).toBeVisible();
+  await expect(page.getByLabel("CSE499 grade")).toHaveCount(0);
   for (const row of await grade.all()) await row.selectOption("B");
   await expect(page.locator(".batch-totals strong")).toHaveText([
     "3.00",
-    "3.57",
+    "3.59",
   ]);
   await save.click();
-  await expect(page.getByText("CGPA · 3.57")).toBeVisible();
+  await expect(page.getByText("CGPA · 3.59")).toBeVisible();
   await picker.selectOption("Spring 2024");
   await expect(save).toHaveCount(0);
-  await expect(page.getByText("CGPA · 3.57")).toBeVisible();
+  await expect(page.getByText("CGPA · 3.59")).toBeVisible();
   await page.locator('aside nav a[href="/progress"]').click();
   await expect(page.locator(".term-graph li")).toHaveCount(2);
 });

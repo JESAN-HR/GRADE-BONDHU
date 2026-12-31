@@ -239,13 +239,13 @@
       "name": "Fall 2026",
       "courses": [
         {
-          "code": "CSE316",
-          "name": "Artificial Intelligence",
+          "code": "CSE323",
+          "name": "Operating Systems",
           "credits": 3
         },
         {
-          "code": "CSE323",
-          "name": "Operating Systems",
+          "code": "CSE316",
+          "name": "Artificial Intelligence",
           "credits": 3
         },
         {
@@ -254,19 +254,14 @@
           "credits": 1.5
         },
         {
-          "code": "CSE326",
-          "name": "Social and Professional Issues in Computing",
-          "credits": 3
-        },
-        {
           "code": "CSE328",
           "name": "Introduction to Data Science",
           "credits": 3
         },
         {
-          "code": "CSE499",
-          "name": "FYDP (Title Defense)",
-          "credits": 1
+          "code": "CSE326",
+          "name": "Social and Professional Issues in Computing",
+          "credits": 3
         }
       ]
     }

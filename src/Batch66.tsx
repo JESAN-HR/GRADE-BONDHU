@@ -5,25 +5,13 @@ import {
   planned,
   label,
   batchTerm,
+  batchDraft,
   type Template,
 } from "./batchCatalog";
 import { clean, usable } from "./Courses";
 import { history, semester, validLinks } from "./engine";
 import { term, now, type Term } from "./model";
 import { Panel, Note, Select, result, useApp } from "./ui";
-
-function matches(x: Term, template: Template) {
-  return (
-    x.name === template.name &&
-    x.rows.length === template.courses.length &&
-    x.rows.every(
-      (row, i) =>
-        row.mode === "letter" &&
-        row.name === label(template.courses[i]) &&
-        row.credits === String(template.courses[i].credits),
-    )
-  );
-}
 
 export default function Batch66() {
   const { s, t, go } = useApp();
@@ -32,7 +20,7 @@ export default function Batch66() {
   const [selected, select] = useState(
     () =>
       (
-        semesters.find((entry) => matches(s.draft, entry)) ??
+        semesters.find((entry) => batchDraft(s.draft, entry)) ??
         semesters.find((entry) => !saved(entry.name)) ??
         semesters[0]
       ).name,
@@ -68,7 +56,7 @@ export default function Batch66() {
                   x.name +
                     (saved(x.name)
                       ? t(" · Saved", " · সংরক্ষিত")
-                      : matches(s.draft, x)
+                      : batchDraft(s.draft, x)
                         ? t(" · Draft", " · খসড়া")
                         : ""),
                 ] as const,
@@ -88,6 +76,14 @@ export default function Batch66() {
             </p>
           </div>
         </Panel>
+        {active.name === "Fall 2026" && (
+          <Note>
+            {t(
+              "CSE499 · FYDP (Title Defense) will be graded at graduation. Its 1 credit is excluded from Fall 2026.",
+              "CSE499 · FYDP (Title Defense) এর ফল ডিগ্রির শেষ পর্যায়ে প্রকাশ হবে। ফল ২০২৬-এর হিসাবে এই ১ ক্রেডিট ধরা হয়নি।",
+            )}
+          </Note>
+        )}
         <GradeEntry key={selected} template={active} saved={saved(selected)} />
         <details>
           <summary>{t("Planned semesters", "পরিকল্পিত সেমিস্টার")}</summary>
@@ -107,8 +103,8 @@ export default function Batch66() {
 function GradeEntry({ template, saved }: { template: Template; saved?: Term }) {
   const { s, t, go, change } = useApp();
   const [blank] = useState(() => batchTerm(template, s.policy));
-  const resumed = matches(s.draft, template);
-  const x = resumed ? s.draft : blank;
+  const resumed = batchDraft(s.draft, template);
+  const x = resumed ?? blank;
   const graded = x.rows.filter((c) => c.letter).length;
   const terms = [...s.terms, x];
   const combined = history(terms, s.policy, s.balance);
@@ -257,7 +253,7 @@ function GradeEntry({ template, saved }: { template: Template; saved?: Term }) {
         <button
           className="outline"
           onClick={() => {
-            if (resumed || update(x)) go("/semester-gpa");
+            if (update(x)) go("/semester-gpa");
           }}
         >
           {t("Edit courses or enter marks", "কোর্স বদলান বা নম্বর দিন")}
