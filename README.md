@@ -1,195 +1,197 @@
-# Grade Bondhu
+<h1 align="center">
+  <a href="https://grade-bondhu.vercel.app/">
+    <img src="docs/images/grade-bondhu.png" width="100%" alt="Grade Bondhu — গ্রেডের প্রতি মায়া ? GPA and CGPA planner for offline web and Android">
+  </a>
+</h1>
 
-A bilingual, offline university GPA calculator for Bangladesh. The same React and TypeScript application runs in the browser and a Capacitor Android shell. Students calculate and store grades locally without signing in. A separate, optional server handles the owner's private web record.
+<p align="center">
+  <strong>Calculate your GPA, see what changed and plan your next semester.</strong><br>
+  Built for university students in Bangladesh. Works offline in English and বাংলা.
+</p>
 
-**[Architecture](#architecture) · [Run locally](#run-locally) · [Workflows](#workflows) · [Testing](#check-changes) · [Public pages](#public-pages-for-google-play) · [Android setup](#android) · [Update web and Android](#update-web-and-android)**
+<p align="center">
+  <a href="https://grade-bondhu.vercel.app/"><strong>Open Grade Bondhu ↗</strong></a>
+  &nbsp; · &nbsp; <a href="https://grade-bondhu.vercel.app/semester-gpa">Calculate GPA</a>
+  &nbsp; · &nbsp; <a href="#batch-66-cse">Batch 66 CSE</a>
+  &nbsp; · &nbsp; <a href="#architecture">Architecture</a>
+  &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
+</p>
+
+## Can I get from 3.40 to 3.50 this semester?
+
+With **60 credits at 3.40** and **15 credits left**, you need a **3.90** this semester. For five equally weighted courses on the Bangladesh UGC scale, two A grades and three A+ grades get you there.
+
+<p align="center">
+  <a href="https://grade-bondhu.vercel.app/progress"><img src="docs/images/en-phone-progress.png" width="32%" alt="Four semesters of GPA and CGPA bars ending at a 3.40 CGPA"></a>
+  <a href="https://grade-bondhu.vercel.app/target"><img src="docs/images/en-phone-target.png" width="32%" alt="Target CGPA in dark mode showing a 3.90 average and one possible mix of grades"></a>
+  <a href="https://grade-bondhu.vercel.app/marks"><img src="docs/images/bn-phone-marks.png" width="32%" alt="বাংলায় নম্বর রূপান্তর। ১০০-তে ৭৮ পেলে গ্রেড A ও গ্রেড পয়েন্ট ৩.৭৫"></a>
+</p>
+
+<p align="center"><sub>Semester graph &nbsp; · &nbsp; Target CGPA &nbsp; · &nbsp; নম্বর রূপান্তর<br>Mobile previews use fictional student records.</sub></p>
+
+**[Try the same calculation](https://grade-bondhu.vercel.app/target)** · Enable **Enter current totals manually**, enter your previous credits and CGPA, then set the target and list the five course credits as `3 3 3 3 3`.
+
+> **বাংলায় শুরু করুন**
+>
+> উপরে **বাংলা** চাপুন। সেমিস্টার জিপিএতে প্রতিটি কোর্সের ক্রেডিট ও গ্রেড দিন। সেমিস্টার সংরক্ষণ করলে গ্রাফে দেখতে পাবেন আপনার জিপিএ ও সিজিপিএ কীভাবে বদলেছে।
+
+## Workflows
+
+| I want to… | Open | What to do |
+| --- | --- | --- |
+| Calculate this semester | **Semester GPA** | Enter credits and a grade, mark, grade point or course status. Save the semester when it’s complete. |
+| Start halfway through a degree | **Overall CGPA** | Enter your previous CGPA and credits, then add the new semester. Count each semester once. |
+| Compare results over time | **Semester graph** | Save semesters in order. Switch between SGPA, cumulative GPA and both series. |
+| Plan a retake | **Retake & improve** or **What-if** | Link the original attempt and compare scenarios while keeping your saved history intact. |
+| Work out a final exam score | **Final exam marks** | Set the course target and see how many marks you still need. |
+| Take a copy with me | **Backup & restore** | Transfer a full history with an optional password. For a single calculation, use **Download JSON** and **Upload JSON**. |
+
+**No student account is required.** The web app works offline after the first successful load. Android includes the calculator in the installation. Each device keeps its own records, so [make a backup](docs/DATA_AND_RECOVERY.md) before changing phones, browsers or storage settings.
+
+<details>
+<summary><strong>Navigation, reports and appearance</strong></summary>
+
+- A fresh web visit starts with **Do you know?**. Dismiss it, then choose **Let’s go** on Welcome to reach Dashboard. Android starts in Semester GPA. Select the graduation cap to return to Dashboard.
+- **My semesters** lets you edit saved results. Uploading a semester JSON file replaces the draft after confirmation. Older Quick CGPA files open in manual Overall CGPA.
+- **Dashboard → Preview unofficial report** offers CSV and printing, including PDF where the print service supports it. You can also select a saved projection.
+- **Appearance** controls light, dark and semi-dark themes, accent colours, fonts and text size. Both languages are available offline.
+
+</details>
+
+## Batch 66 CSE
+
+**Daffodil International University · 11 semesters · 4 majors**
+
+Open **My academics → Batch 66 Cse**. Choose a semester to load the course codes, names and credits. Choose a major once to fill in the proposed 2027 electives. Changing majors leaves saved semesters intact.
+
+| Major | Summer 2027 | Fall 2027 |
+| --- | --- | --- |
+| **Artificial Intelligence** | Machine Learning · Natural Language Processing | Computer Vision · Business Intelligence |
+| **Software Development** | UI and UX Design · Software Quality Assurance | Web Computing · Software Architecture and Design Pattern |
+| **Network and Communication** | Wireless Sensor Network · Cyber Security and Forensics | Cloud Computing and Services · Optical Fiber Communication |
+| **Embedded Systems and Robotics** | Introduction to Embedded Systems · Internet of Things | Robotics · VLSI Design |
+
+The Fall 2026 **Title Defense** can stay pending. The five published courses count for **13.5 credits**. Adding the title grade brings the total to **14.5**. You can add it later to a saved term.
+
+Spring 2027 is common to all majors. The [course catalogue](src/batch66.json) includes **15.5**, **12** and **9** credits for Spring, Summer and Fall. The elective list follows an earlier cohort and may change. An additional Fall project is unconfirmed. Use **Edit courses or enter marks** to match your registration.
+
+> Grade Bondhu is an independent planning tool. Confirm course offerings, fees, grading scales, rounding and retake rules with your university. See the [grading sources](docs/GRADING_SOURCES.md).
 
 ## Architecture
 
-**Web starts at the repository root (`./`). Android Studio opens [`android/`](android/).** Both platforms run the React interface and grading engine in [`src/`](src/). A change to the GPA formula belongs in one place, [`src/engine.ts`](src/engine.ts).
-
-| Target             | Start here                                                  | Build from the repository root              | Output                                                     |
-| ------------------ | ----------------------------------------------------------- | ------------------------------------------- | ---------------------------------------------------------- |
-| Web · PWA          | [`index.html`](index.html) → [`src/main.tsx`](src/main.tsx) | `npm run build`                             | `dist/`                                                    |
-| Android · debug    | [`android/app/`](android/app/)                              | `npm run sync` then `npm run apk`           | `android/app/build/outputs/apk/debug/app-debug.apk`        |
-| Android · release  | [`android/app/`](android/app/)                              | `npm run sync` then `npm run bundle`        | `android/app/build/outputs/bundle/release/app-release.aab` |
-| Private web portal | [`api/owner.js`](api/owner.js) → [`server/`](server/)       | `npm run owner:preview` after the web build | Node function at `POST /api/owner`                         |
-
-### One interface, two build paths
+**Start the web project at the repository root. Open [`android/`](android/) in Android Studio.** Both use the React interface in [`src/`](src/) and the same [TypeScript grading engine](src/engine.ts).
 
 ```mermaid
 flowchart TD
-    UI["src/ · React + TypeScript"] --> Build["Vite production build"]
-    Assets["public/ · Icons and images"] --> Build
-    Build --> Dist["dist/ · Generated web app"]
-    Dist --> Web["Web · Browser or installed PWA"]
-    Dist --> Sync["Capacitor sync"]
-    Sync --> Native["android/app/ · WebView + native bridge"]
-    Native --> Gradle["Gradle · APK or AAB"]
-    Web -. "Private portal only" .-> API["api/owner.js · Vercel Function"]
-    API --> Vault["server/owner.vault · Encrypted snapshot"]
+    UI["React + TypeScript · src/"] --> Vite["Vite build · dist/"]
+    Assets["Icons and artwork · public/"] --> Vite
+    Vite --> Web["Web app · PWA"]
+    Vite --> Sync["Capacitor sync"]
+    Sync --> Android["Android WebView · android/app/"]
+    Web --> BrowserDB[("IndexedDB · Dexie")]
+    Android --> LocalDB[("SQLite")]
+    Web -. "Owner unlock only" .-> API["Vercel function · api/owner.js"]
+    API --> Vault["Encrypted owner record"]
 
-    classDef shared fill:#f2f4f7,stroke:#667085,color:#101828
-    classDef target fill:#181818,stroke:#555,color:#fff
-    classDef privateNode fill:#fff4d6,stroke:#aa7618,color:#513300
-    class UI,Assets,Build,Dist,Sync shared
-    class Web,Native,Gradle target
-    class API,Vault privateNode
+    classDef platform fill:#171717,stroke:#777,color:#fff
+    classDef shared fill:#fff4d4,stroke:#b7871f,color:#352400
+    classDef local fill:#f1f4f7,stroke:#8d98a2,color:#18222c
+    class Web,Android platform
+    class UI,Assets,Vite,Sync shared
+    class BrowserDB,LocalDB,API,Vault local
 ```
 
-**Web deployment.** Set Vercel’s Root Directory to `./` when this README is at the repository root. [`vercel.json`](vercel.json) configures Vite, the build output, client routes and the private function. [`vite.config.ts`](vite.config.ts) configures the service worker. After the first successful load, students can reopen the calculator offline.
+| Working on | Start here |
+| --- | --- |
+| Web entry, navigation and languages | [index.html](index.html) → [main.tsx](src/main.tsx) · [ui.tsx](src/ui.tsx) |
+| Grading scales, precision and retakes | [model.ts](src/model.ts) · [engine.ts](src/engine.ts) · [Scales.tsx](src/Scales.tsx) |
+| Course entry and planning | [Courses.tsx](src/Courses.tsx) · [Calculators.tsx](src/Calculators.tsx) · [Scenarios.tsx](src/Scenarios.tsx) |
+| Batch 66 courses, majors and fees | [batch66.json](src/batch66.json) · [batchCatalog.ts](src/batchCatalog.ts) · [Batch66.tsx](src/Batch66.tsx) · [BatchPlan.tsx](src/BatchPlan.tsx) |
+| History, charts and reports | [Records.tsx](src/Records.tsx) · [SemesterGraph.tsx](src/SemesterGraph.tsx) · [Insights.tsx](src/Insights.tsx) |
+| Local storage and file transfers | [storage.ts](src/storage.ts) · [CalculationFile.tsx](src/CalculationFile.tsx) · [backup.ts](src/backup.ts) |
+| Android bridge, file picker and device lock | [platform.ts](src/platform.ts) · [MainActivity.java](android/app/src/main/java/dev/gradebondhu/app/MainActivity.java) · [DeviceTools.java](android/app/src/main/java/dev/gradebondhu/app/DeviceTools.java) |
+| Public profile and private planner | [OwnerProfile.tsx](src/OwnerProfile.tsx) · [Owner.tsx](src/Owner.tsx) · [OwnerRecord.tsx](src/OwnerRecord.tsx) |
 
-**Android packaging.** [`capacitor.config.ts`](capacitor.config.ts) points Capacitor at `dist/`. The sync command rebuilds the web app and copies it into `android/app/src/main/assets/public/`. Edit the original files under `src/` and `public/`, then sync again. Gradle bundles those assets into the app so the calculator can launch offline.
+<details>
+<summary><strong>How the grading engine gets 3.90</strong></summary>
 
-### Where to make a change
+Each eligible course contributes `credits × grade points`. The engine adds the opening balance, applies the selected repeat policy and divides by counted credits. It uses decimal arithmetic and rounds for display.
 
-| Area                    | Source                                                                                                                                                                                                     | Responsibility                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| Navigation and language | [main.tsx](src/main.tsx) · [ui.tsx](src/ui.tsx)                                                                                                                                                            | Routes, application state, English and Bangla labels, shared controls                                  |
-| Grade rules             | [model.ts](src/model.ts) · [engine.ts](src/engine.ts) · [Scales.tsx](src/Scales.tsx)                                                                                                                       | Data schemas, grading scales, decimal arithmetic and repeat policies                                   |
-| Calculators             | [Courses.tsx](src/Courses.tsx) · [Calculators.tsx](src/Calculators.tsx) · [Scenarios.tsx](src/Scenarios.tsx)                                                                                               | Course entry, weighted CGPA, targets, exams and what-if plans                                          |
-| Academic history        | [Records.tsx](src/Records.tsx) · [SemesterGraph.tsx](src/SemesterGraph.tsx) · [Insights.tsx](src/Insights.tsx)                                                                                             | Saved semesters, progress charts, reports and CSV                                                      |
-| Storage and transfers   | [storage.ts](src/storage.ts) · [CalculationFile.tsx](src/CalculationFile.tsx) · [backup.ts](src/backup.ts)                                                                                                 | Revision checks, individual JSON files and full backups                                                |
-| Native features         | [platform.ts](src/platform.ts) · [MainActivity.java](android/app/src/main/java/dev/gradebondhu/app/MainActivity.java) · [DeviceTools.java](android/app/src/main/java/dev/gradebondhu/app/DeviceTools.java) | Android bridge registration, file export, printing and device authentication                           |
-| Batch 66 Cse            | [Batch66.tsx](src/Batch66.tsx) · [batchCatalog.ts](src/batchCatalog.ts) · [batch66.json](src/batch66.json)                                                                                                 | Grade-free course lists and major-specific plans shared by the offline calculator and private planner. |
-| Owners Info             | [OwnerProfile.tsx](src/OwnerProfile.tsx) · [Owner.tsx](src/Owner.tsx) · [OwnerRecord.tsx](src/OwnerRecord.tsx)                                                                                             | Public profile, private unlock and next-semester projections                                           |
-| Verification            | [qa/grade-cases.json](qa/grade-cases.json) · [tests/](tests/) · [scripts/](scripts/)                                                                                                                       | 50 reference cases, unit tests, browser workflows and build helpers                                    |
+| Step | Calculation | Result |
+| --- | --- | ---: |
+| Previous quality points | 60 × 3.40 | 204.00 |
+| Quality points needed at graduation | 75 × 3.50 | 262.50 |
+| Points needed from the last 15 credits | 262.50 − 204.00 | 58.50 |
+| Required GPA | 58.50 ÷ 15 | **3.90** |
 
-### How a grade becomes a result
+For five 3-credit courses, `(2 × 3.75 + 3 × 4.00) ÷ 5 = 3.90`. The [50 reference cases](qa/grade-cases.json) cover the engine beyond this example.
 
-```mermaid
-flowchart LR
-    A["Course rows"] --> B["Evaluate each grade"]
-    B --> C["Semester totals"]
-    C --> D["SGPA"]
-    B --> E["History + repeat rules"]
-    F["Opening balance"] --> E
-    E --> G["Overall CGPA"]
-```
+</details>
 
-The engine keeps full precision until display. For example, a 3-credit A (3.75) and a 1.5-credit B (3.00) earn 15.75 quality points. Dividing by 4.5 counted credits gives **3.50**. The cumulative calculation uses eligible course attempts and the opening balance, so a larger semester carries more weight.
+<details>
+<summary><strong>Where student data and the owner record live</strong></summary>
 
-### Where data lives
+The [storage layer](src/storage.ts) chooses IndexedDB on the web and SQLite on Android. Revision checks protect a newer save from a stale tab. Students move records between devices using backups. Plain JSON, CSV and PDF exports can expose grades to anyone who opens them.
 
-| Data                                      | Web                                                           | Android                        |
-| ----------------------------------------- | ------------------------------------------------------------- | ------------------------------ |
-| Calculator files                          | Service worker cache after setup                              | Bundled WebView assets         |
-| Student drafts, preferences and semesters | IndexedDB through Dexie                                       | Local SQLite through Capacitor |
-| Owner’s university record                 | Password-protected web request, held in memory while unlocked | Excluded from the app          |
+**Settings → Owners Info** opens the public profile. The separate web-only portal calls [`POST /api/owner`](api/owner.js). The [handler](server/owner-handler.mjs) opens an [encrypted snapshot](server/vault.mjs) using scrypt and AES-256-GCM. Decrypted results stay in memory while unlocked. The Android app and static web bundle exclude the snapshot.
 
-The [storage layer](src/storage.ts) selects a repository at runtime. Its writer checks revisions to prevent an older tab from overwriting a newer save. To move student data between browsers or devices, use [Backup & restore](docs/DATA_AND_RECOVERY.md).
+The encrypted file is versioned. Someone with a copy can try password guesses offline. Keep a strong unique password outside Git and follow the [private portal and recovery guide](docs/PRIVATE_PORTAL.md).
 
-The public profile works offline. Unlocking the separate owner record calls the [request handler](server/owner-handler.mjs), which uses [scrypt and AES-256-GCM](server/vault.mjs). Only the encrypted snapshot is versioned. Anyone with repository access can try password guesses offline. See [portal recovery](docs/PRIVATE_PORTAL.md) for the security and recovery details.
+</details>
 
 ## Run locally
 
-Use Node 24.22.0 with npm 11.19.1. In PowerShell or a Unix shell, open the directory containing this README. For Windows script execution restrictions use npm.cmd and npx.cmd in place of npm and npx.
+The project was tested with Node.js 24.22.0 and npm 11.19.1. Run commands from the repository root.
 
 ```sh
+git clone https://github.com/JESAN-HR/GRADE-BONDHU.git
+cd GRADE-BONDHU
 npm ci
 npm run dev
 ```
 
-For offline use, build once and serve the production files. Use one consistent address. A local preview on a different port has separate browser data.
+Open the local URL Vite prints. The student calculators run without a server account or API key. If PowerShell blocks script execution, use `npm.cmd` and `npx.cmd`.
+
+<details>
+<summary><strong>Test the offline web app and optional owner portal</strong></summary>
 
 ```sh
 npm run build
 npm run owner:preview
 ```
 
-Open [the preview](http://127.0.0.1:4174/), wait for Ready offline and use the browser's install command. The service worker runs only in web production builds. Use HTTPS or loopback. Opening index.html as a file does not work. After an update, finish editing and use Update & reload or close all tabs for this origin, then reopen. If an early preview shows the semester screen on other pages, close those tabs and reopen after the worker updates. Do not clear site data to refresh the interface.
+Open [the local preview](http://127.0.0.1:4174/), wait for **Ready offline**, then disconnect and reload. The service worker runs in the production build over HTTPS or loopback. Opening `index.html` directly skips that setup.
 
-## Workflows
+Keep using the same protocol, host and port. Each origin has its own storage. To apply a new build, finish editing and use **Update & reload** or close every tab for that origin, then reopen. Clearing site data also erases local records.
 
-- Select grades or choose marks, points or status in each row. Use Save semester to promote a draft. My semesters edits saved terms. Overall CGPA separates recorded data from manual summaries.
-- Download JSON in Semester GPA, My semesters or manual Overall CGPA. Use Upload JSON in the matching calculator. Older Quick CGPA files also open in manual Overall CGPA. An imported semester replaces only the draft after confirmation. Use Backup & restore for a complete transfer including linked retakes and preferences.
-- Use Dashboard → Preview unofficial report to print, save a PDF with the local print service or download CSV. The report selector also offers saved projections.
-- On a fresh web visit, / and /dashboard show **Do you know?** first. Dismiss it to see Welcome. **Let’s go** opens Dashboard. Select the cap or Grade Bondhu name to return there. The direct calculator link is /semester-gpa. Android opens the calculator directly.
-- Open **Do you know?** on the welcome page for rotating IT facts. Direct calculator visits can also show the facts once per tab. Pause, advance, dismiss or press Escape. The Google Play button explains the pending release while playUrl is blank in src/VisitWindow.tsx.
-- Dashboard, Overall CGPA and Semester graph compare semester and cumulative GPAs. Toggle one or both series. Save semesters in chronological order.
-- **My academics → Batch 66 Cse** opens /batch-66-cse. Choose one of eleven DIU semesters. Pick a major to fill in Summer and Fall 2027 electives. Leave the Fall 2026 Title Defense pending or add a grade when ready. Save each semester before moving on. Course names and credits are prefilled. The draft is shared with Semester GPA. Saved results feed the graph and CGPA. Use **Edit courses or enter marks** for individual changes.
-- **Settings → Owners Info** opens a public profile with education and links. On the web, scroll to Private portal to unlock the separate encrypted web record. See [private portal instructions](docs/PRIVATE_PORTAL.md). The static site and Android app contain no private records.
-- English and Bangla work offline. The owner-selected default is Semi Dark, Charcoal and Modern. Appearance allows additional accents, fonts and text scaling.
+</details>
 
 ## Check changes
 
 ```sh
-npm run format
 npm run lint
 npm run typecheck
 npm test
 npm run owner:test
 npm run build
 npm run e2e
-npm run links
-npm audit
 ```
 
-Playwright uses locally installed Chrome. For a bundled Chromium install, use npx playwright install chromium, then set PW_CHANNEL to chromium. Run the link check with the production preview on port 4173 or pass the origin to node scripts/check-links.mjs. The test server uses port 4173. Use disposable test profiles. The browser test suite runs against dist. Use node scripts/assets.mjs and node scripts/artwork.mjs after changing public/logo.svg.
+[Playwright](playwright.config.ts) runs the browser suite against the production build on port `4173`. It uses locally installed Chrome by default. For bundled Chromium, run `npx playwright install chromium` and set `PW_CHANNEL=chromium`.
 
-## Public pages for Google Play
+<details>
+<summary><strong>Additional checks and utilities</strong></summary>
 
-Open the website footer or **Settings → Privacy & data**, follow the link and copy its full address from the deployed site. Use the production HTTPS address in Play Console. The local preview is for testing only.
+- Keep `npm run preview` running on port `4173` in a separate terminal for `npm run links`. For the owner preview use `node scripts/check-links.mjs http://127.0.0.1:4174/`.
+- `npm run format` rewrites the formatted sources. Review the diff before committing. `npm audit` checks dependencies against the registry.
+- After updating [the cap logo](public/logo.svg), run `node scripts/assets.mjs` and `node scripts/artwork.mjs`.
+- [QA notes](docs/QA.md) describe the browser, storage and device checks. [Build status](docs/BUILD_STATUS.md) records the latest local verification and outstanding release work.
 
-| Page               | English           | Bangla               |
-| ------------------ | ----------------- | -------------------- |
-| About Grade Bondhu | `/about`          | `/bn/about`          |
-| Privacy Policy     | `/privacy-policy` | `/bn/privacy-policy` |
-| Delete Data        | `/delete-data`    | `/bn/delete-data`    |
-
-The policy URL is **`/privacy-policy`**. The separate `/privacy` screen controls local storage and includes the erase confirmation. There are no student accounts. Students can remove data on each device and delete exported files separately.
-
-Edit [the bilingual text](src/infoContent.ts) and [the shared layout](src/InfoArticle.tsx) in one place. Vite generates six standalone HTML documents during the normal build. They open without JavaScript, sign-in or the welcome dialog. Android also includes the text offline. After changing the policy, update its date and [refresh both releases](#update-web-and-android).
-
-## Update web and Android
-
-**Edit shared features once, then release each platform separately.** A Vercel deployment updates the website. Installed Android apps keep their bundled copy until users receive a Google Play update. Changes confined to the web server (`api/` or `server/`) only need a web deployment.
-
-### 1. Test and deploy the website
-
-Edit [`src/`](src/) or [`public/`](public/) and run these commands from the repository root. On a fresh checkout or after a lockfile change, run `npm ci` first.
-
-```sh
-npm run lint
-npm test
-npm run build
-npm run e2e
-```
-
-Commit the changes and push or merge them into the [production branch connected to Vercel](https://vercel.com/docs/git). Check the deployment and try the changed feature on the live site. If the site is already live, start the Android steps from the same commit.
-
-### 2. Set the Android version
-
-In [`android/app/build.gradle`](android/app/build.gradle), edit the two lines inside `defaultConfig`. For example, if the highest version code uploaded to Play is `1`, a patch release could use these values.
-
-```gradle
-versionCode 2
-versionName "0.1.1"
-```
-
-Use a [higher version code](https://developer.android.com/studio/publish/versioning) for every new upload, including test releases. `versionName` is the label users see. Keep `applicationId` set to `dev.gradebondhu.app`. Commit the Gradle change so the next release starts from the right version.
-
-### 3. Sync and test Android
-
-```sh
-npm run sync
-npm run apk
-npm run bundle
-npx cap open android
-```
-
-`npm run sync` rebuilds the web app and copies it into Android. **Repeat the sync after any further shared edits** or the next bundle will contain the previous interface. The APK is for [device testing](#android). Check the updated feature, an offline restart and saved grades. The bundle command validates an **unsigned** AAB.
-
-### 4. Sign and release on Google Play
-
-1. In Android Studio, choose **Build → Generate Signed Bundle / APK → Android App Bundle** and select the `app` module.
-2. Select the existing `grade-bondhu-upload.p12` keystore and alias `grade-bondhu-upload`. Enter the saved passwords. Keep the keystore and credentials outside Git.
-3. Choose **release**, select an output folder and finish [signing the bundle](https://developer.android.com/studio/publish/app-signing).
-4. Upload the **signed `.aab`** from that folder to Google Play Console’s internal testing track. Install it over the previous Play build when available and confirm saved semesters survive the update. Follow the [release checklist](docs/RELEASE.md) before promoting the tested release to production.
+</details>
 
 ## Android
 
-Use JDK 21, Android SDK platform 37.0, build tools 36.0.0 and 37.0.0, platform-tools and the included Gradle 9.8.2 wrapper. Configure JAVA_HOME and ANDROID_HOME. The local build helper detects a private .tools JDK and SDK when present. Install the required tools in Android Studio's SDK Manager if needed.
+The Android app supports **Android 8.0+** (minimum API 26) and targets API 37. Open [`android/`](android/) in Android Studio. Use JDK 21, SDK Platform 37.0, build tools 36.0.0 and 37.0.0, platform-tools and the bundled Gradle wrapper. Configure `JAVA_HOME` and `ANDROID_HOME`. The [Gradle helper](scripts/gradle.mjs) also detects a local JDK and SDK in `.tools/`.
 
 ```sh
 npm run sync
@@ -198,9 +200,18 @@ npm run bundle
 npx cap open android
 ```
 
-The bundle command builds the unsigned release AAB and runs bundletool validation. Gradle also checks 16 KB alignment for the bundled 64-bit native libraries and rejects private vault and test files. The debug APK is for local installation. See [release steps](docs/RELEASE.md) for upload signing and Play testing.
+| Build | Output |
+| --- | --- |
+| Web app | `dist/` |
+| Android debug APK | `android/app/build/outputs/apk/debug/app-debug.apk` |
+| Android unsigned release bundle | `android/app/build/outputs/bundle/release/app-release.aab` |
 
-In Device Manager create a hardware-accelerated API 35 or newer virtual device with a current system WebView. Select it in Android Studio or connect a dedicated USB-debug test phone. Turn off networking before first launch. With exactly one disposable test target connected, run the following.
+[`capacitor.config.ts`](capacitor.config.ts) points at `dist/`. Sync builds the web app and copies it into `android/app/src/main/assets/public/`. Make shared edits in `src/` and `public/`. Gradle validates the AAB, checks 16 KB alignment of native libraries and rejects private vault and test files.
+
+<details>
+<summary><strong>Test a fresh Android installation offline</strong></summary>
+
+Use one disposable test device or an accelerated API 35+ emulator with a recent WebView. Disable networking before the first launch. Instrumentation can change test data or uninstall the app. Back up any records first.
 
 ```sh
 adb devices
@@ -209,4 +220,53 @@ adb shell am start -n dev.gradebondhu.app/.MainActivity
 npm run test:device
 ```
 
-Instrumentation changes test data and may uninstall the test app. Keep it off a real academic installation. Back up before changing signing keys, clearing data, reinstalling or moving origins. See [QA](docs/QA.md), [source register](docs/GRADING_SOURCES.md), [recovery](docs/DATA_AND_RECOVERY.md), [status](docs/BUILD_STATUS.md) and [release checklist](docs/RELEASE.md).
+Verify offline startup, saved grades after restarting, JSON import and export, device lock and printing. See [the release checklist](docs/RELEASE.md) for the remaining device checks.
+
+</details>
+
+## Update web and Android
+
+**A Vercel deployment updates the website. Installed Android apps keep their bundled copy until the next Play release.** This includes the Batch 66 course catalogue. Changes confined to `api/` or `server/` only need a web deployment.
+
+### 1. Release the website
+
+Run the [checks](#check-changes) from the repository root. Run `npm ci` first on a fresh checkout or after a lockfile change. Vercel uses root directory `./`, build command `npm run build` and output directory `dist/`. [vercel.json](vercel.json) defines routing and the private function. [vite.config.ts](vite.config.ts) configures the service worker.
+
+When ready to publish, push or merge into the production branch connected to Vercel. Verify the deployed feature, then use the same revision for the Android build.
+
+### 2. Set the Android version
+
+Edit `defaultConfig` in [android/app/build.gradle](android/app/build.gradle). If the highest uploaded version code is `1`, a patch release could use these values.
+
+```gradle
+versionCode 2
+versionName "0.1.1"
+```
+
+Use a higher [version code](https://developer.android.com/studio/publish/versioning) for each new binary, including test uploads. Keep `applicationId` set to `dev.gradebondhu.app`. Commit the version change.
+
+### 3. Sync, sign and test
+
+1. Repeat the [Android commands](#android) after the last shared edit. Check the updated feature in the debug APK and restart offline.
+2. In Android Studio select **Build → Generate Signed Bundle / APK → Android App Bundle**, then select the `app` module and **release** variant.
+3. Use the existing upload keystore and alias. Keep the keystore, passwords and [signed output](https://developer.android.com/studio/publish/app-signing) outside the repository.
+4. Upload the **signed AAB** to the internal testing track. Where possible, install over the previous Play build and check that saved semesters survive. Follow [the release checklist](docs/RELEASE.md) before production.
+
+## Public pages for Google Play
+
+| Page | English | বাংলা |
+| --- | --- | --- |
+| About | [About Grade Bondhu](https://grade-bondhu.vercel.app/about) | [পরিচিতি](https://grade-bondhu.vercel.app/bn/about) |
+| Privacy | [Privacy Policy](https://grade-bondhu.vercel.app/privacy-policy) | [গোপনীয়তা নীতি](https://grade-bondhu.vercel.app/bn/privacy-policy) |
+| Deletion | [Delete Data](https://grade-bondhu.vercel.app/delete-data) | [তথ্য মুছুন](https://grade-bondhu.vercel.app/bn/delete-data) |
+
+These six pages work without JavaScript or sign-in. Android includes the text offline. Update the [bilingual copy](src/infoContent.ts) and [shared layout](src/InfoArticle.tsx), then [refresh both builds](#update-web-and-android). Use the public `/privacy-policy` URL in Play Console. The app’s `/privacy` route opens local controls.
+
+See the [Google Play publishing guide](GOOGLE_PLAY_PUBLISHING.txt) for English and Bangla listing text, asset locations and review steps. When a public listing is available, set `playUrl` in [VisitWindow.tsx](src/VisitWindow.tsx).
+
+---
+
+<p align="center">
+  Built by <a href="https://github.com/JESAN-HR"><strong>MD Habibur Rahman Jesan</strong></a><br>
+  <a href="https://jesan-hr.github.io/PORTFOLIO/">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/JESAN-HR/GRADE-BONDHU/issues">Report an issue</a> &nbsp; · &nbsp; <a href="https://grade-bondhu.vercel.app/">Open Grade Bondhu</a>
+</p>
