@@ -1,6 +1,6 @@
 ﻿GRADE BONDHU
 Google Play publishing guide and copy-ready listing
-Updated 31 December 2026  |  Android 0.1.0 (1)  |  dev.gradebondhu.app
+Updated 1 January 2027  |  Android 0.1.0 (1)  |  dev.gradebondhu.app
 =====================================================================
 
 01  WHAT STILL NEEDS YOUR ATTENTION
@@ -139,7 +139,7 @@ Calculate your GPA
 Enter each course’s credits and a letter grade, mark or grade point. Use the Bangladesh UGC scale or set up your own. The calculator weights each course by its credits and shows how it contributes to your result.
 
 For DIU CSE Batch 66
-Choose from 45 courses across eight semesters, from Spring 2024 through Fall 2026. Course codes, names and credits are filled in. Add your grades or adjust the course list to match your own semester.
+Choose from 11 semesters through Fall 2027. Select one of four majors to preview the proposed electives. Course codes, names and credits are filled in. Add your grades or adjust the course list to match your own semester.
 
 Start with the grades you have
 Already several semesters into your degree? Enter your previous CGPA and credits, then add the new semester. You can also save individual semesters and compare your semester GPA with your cumulative GPA on one graph.
@@ -171,7 +171,7 @@ Grade Bondhu
 প্রতিটি কোর্সের ক্রেডিট আর গ্রেড, নম্বর বা গ্রেড পয়েন্ট দিন। বাংলাদেশ ইউজিসির গ্রেডিং স্কেল বেছে নিন অথবা নিজের বিশ্ববিদ্যালয়ের নিয়ম অনুযায়ী স্কেল তৈরি করুন। ক্রেডিট অনুযায়ী কোন কোর্সের ফল জিপিএতে কতটা প্রভাব ফেলছে তা দেখুন।
 
 ডিআইইউ সিএসই ব্যাচ ৬৬
-স্প্রিং ২০২৪ থেকে ফল ২০২৬ পর্যন্ত আট সেমিস্টারের ৪৫টি কোর্সের কোড, নাম ও ক্রেডিট আগে থেকেই দেওয়া আছে। সেমিস্টার বেছে নিয়ে নিজের গ্রেড দিন। প্রয়োজনে কোর্সের তালিকা বদলে নিতে পারেন।
+ফল ২০২৭ পর্যন্ত ১১টি সেমিস্টারের কোর্স, কোড ও ক্রেডিট দেওয়া আছে। চারটি মেজরের যেকোনো একটি বেছে নিয়ে প্রস্তাবিত ইলেক্টিভগুলো দেখুন। সেমিস্টার বেছে নিয়ে নিজের গ্রেড দিন। প্রয়োজনে কোর্সের তালিকা বদলে নিতে পারেন।
 
 আগের ফল থেকে শুরু করুন
 সব সেমিস্টারের তথ্য নতুন করে লেখার দরকার নেই। আগের সিজিপিএ ও ক্রেডিট দিয়ে শুরু করে নতুন সেমিস্টারের ফল যোগ করুন। চাইলে প্রতিটি সেমিস্টারের ফল আলাদাভাবে সংরক্ষণ করে একই গ্রাফে সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএ তুলনা করতে পারেন।
@@ -318,7 +318,7 @@ or advertise a guessed age rating.
 --- Optional reviewer instructions, ready to copy ---
 Grade Bondhu opens directly in Semester GPA. No registration or payment
 is required. To try the app, open My academics, select Batch 66 Cse, choose
-Fall 2026 and enter grades for five courses. Save the semester and open
+Fall 2026 and enter five grades. Leave Title Defense pending. Save the semester and open
 Semester graph. You can also enter custom courses under Semester GPA.
 The optional device lock starts off. Owners Info is a public profile.
 Private owner calculations belong to the separate website and are not
@@ -389,7 +389,7 @@ keytool -printcert -jarfile "C:\path\to\your-signed-release.aab"
    keystore, source ZIP, web ZIP or debug APK as the Play release.
 
 Local evidence from the project handoff
-113 unit tests, 25 browser scenarios, 3 owner service tests and 4 Android
+114 unit tests, 5 focused browser scenarios, 3 owner service tests and 4 Android
 packaged-asset tests passed. Release bundle validation and 16 KB alignment
 checks passed. Android lint reported zero errors and three warnings.
 The app still needs physical Android runtime testing. These local checks
@@ -413,7 +413,7 @@ Suggested test cases
 [ ] Open in airplane mode and calculate grades without signing in.
 [ ] Enter A for 3 credits, A- for 3 and A+ for 1.5 on the Bangladesh UGC
     scale. Expected weighted GPA is 3.70.
-[ ] Choose Batch 66 Cse > Fall 2026. Confirm five blank grades, 13.5 credits.
+[ ] Choose Batch 66 Cse > Fall 2026. Confirm six grade fields. Leave Title Defense pending for 13.5 credits.
     Set all to A+ for GPA 4.00. Save once and check graph and Dashboard.
 [ ] Test switching semesters, cancel draft replacement and confirm recovery.
 [ ] Set a target, test a retake and try a what-if without changing history.
@@ -448,10 +448,10 @@ field or between the locale tags supplied by Console. Limit 500 characters
 per language. These drafts describe the initial release.
 
 --- English release notes ---
-Calculate GPA and CGPA offline in English or Bangla. Track semester results, plan target grades and back up your records. Batch 66 Cse includes 45 courses across eight semesters through Fall 2026.
+Calculate GPA and CGPA offline in English or Bangla. Track semester results, plan target grades and back up your records. Batch 66 Cse includes 11 semesters and four majors through Fall 2027.
 
 --- বাংলা রিলিজ নোট ---
-বাংলা বা ইংরেজিতে অফলাইনে জিপিএ ও সিজিপিএ হিসাব করুন। সেমিস্টারের ফল গ্রাফে দেখুন, লক্ষ্য ঠিক করুন এবং ব্যাকআপ নিন। ব্যাচ ৬৬ সিএসইতে ফল ২০২৬ পর্যন্ত আট সেমিস্টারের ৪৫টি কোর্স দেওয়া আছে।
+বাংলা বা ইংরেজিতে অফলাইনে জিপিএ ও সিজিপিএ হিসাব করুন। সেমিস্টারের ফল গ্রাফে দেখুন, লক্ষ্য ঠিক করুন এবং ব্যাকআপ নিন। ব্যাচ ৬৬ সিএসইতে ফল ২০২৭ পর্যন্ত ১১টি সেমিস্টার ও চারটি মেজর দেওয়া আছে।
 --- End of release notes ---
 
 Final submission sequence

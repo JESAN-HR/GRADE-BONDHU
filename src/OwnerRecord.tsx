@@ -1,8 +1,9 @@
-import { batchTerm, semesters } from "./batchCatalog";
+import { batchTerm, templates, majorById, electiveTerm } from "./batchCatalog";
+import { MajorPlan, PlanDetails } from "./BatchPlan";
 import { useState } from "react";
 import { LockKeyhole } from "lucide-react";
 import { z } from "zod";
-import { course, term, ugc } from "./model";
+import { course, term, ugc, type Term } from "./model";
 import {
   semester,
   history,
@@ -11,9 +12,10 @@ import {
   validLinks,
   weighted,
   combine,
+  type Total,
   validScale,
 } from "./engine";
-import { Panel, Field, Select, Note, useApp } from "./ui";
+import { Panel, Field, Select, Note, Check, useApp } from "./ui";
 import { Rows, RulePicker, clean, usable } from "./Courses";
 import { SemesterGraph, gradeSeries } from "./SemesterGraph";
 import "./owner-record.css";
@@ -22,6 +24,7 @@ const label = z.string().min(1).max(240);
 const grade = z.number().min(0).max(4);
 const schema = z.strictObject({
   degreeCredits: z.number().positive(),
+  major: z.string().max(32).optional(),
   completedSemesters: z
     .array(
       z.strictObject({
@@ -35,6 +38,7 @@ const schema = z.strictObject({
               credits: z.number().positive(),
               grade: label,
               gradePoint: grade,
+              provisional: z.boolean().optional(),
             }),
           )
           .min(1)
@@ -62,8 +66,29 @@ export function parseRecord(input: unknown) {
       return row;
     }),
   }));
-  const total = history(terms, ugc)!;
-  return { record, terms, total, graph: gradeSeries(terms, ugc) };
+  const publishedTerms = terms.map((term, i) => ({
+    ...term,
+    rows: term.rows.filter(
+      (_, j) => !record.completedSemesters[i].courses[j].provisional,
+    ),
+  }));
+  const publishedRecord = {
+    ...record,
+    completedSemesters: record.completedSemesters.map((s) => ({
+      ...s,
+      courses: s.courses.filter((c) => !c.provisional),
+    })),
+  };
+  const view = (record: z.infer<typeof schema>, terms: Term[]) => ({
+    record,
+    terms,
+    total: history(terms, ugc)!,
+    graph: gradeSeries(terms, ugc),
+  });
+  return {
+    ...view(record, terms),
+    published: view(publishedRecord, publishedTerms),
+  };
 }
 export type OwnerData = ReturnType<typeof parseRecord>;
 export function OwnerRecord({
@@ -75,44 +100,73 @@ export function OwnerRecord({
 }) {
   const { t } = useApp(),
     [target, setTarget] = useState("");
-  const { record, terms, total, graph } = data;
-  const start = () => {
-    const name = record.plannedSemesters[0] ?? "";
-    const template = semesters.find((x) => x.name === name);
-    return template ? batchTerm(template, ugc) : { ...term(ugc, 1), name };
+  const [includeEstimate, setInclude] = useState(true);
+  const { record, terms, total, graph } = includeEstimate
+    ? data
+    : data.published;
+  const provisional = data.record.completedSemesters
+    .flatMap((s) => s.courses)
+    .find((c) => c.provisional);
+  const major = majorById(record.major);
+  const list = templates(major?.id);
+  const names = record.plannedSemesters.length ? record.plannedSemesters : [""];
+  const [selected, select] = useState(names[0]);
+  const start = (name: string) => {
+    const template = list.find((x) => x.name === name);
+    const draft =
+      template && (!electiveTerm(name) || major)
+        ? batchTerm(template, ugc)
+        : { ...term(ugc, 1), name };
+    return { draft, mode: "courses", gpa: "", gpaCredits: "" };
   };
-  const [draft, edit] = useState(start);
-  const [mode, choose] = useState("courses");
-  const [gpa, setGpa] = useState(""),
-    [gpaCredits, setCredits] = useState("");
-  const next = clean(draft);
-  const all = [...terms, next];
+  const [plans, setPlans] = useState(() => names.map(start));
+  const index = names.indexOf(selected);
+  const active = plans[index];
+  const { draft, mode, gpa, gpaCredits } = active;
+  function update(change: Partial<typeof active>) {
+    setPlans((prev) =>
+      prev.map((item, i) => (i === index ? { ...item, ...change } : item)),
+    );
+  }
+  const edit = (draft: Term) => update({ draft });
   const manual = mode === "summary";
-  const linked = validLinks(all);
-  const current = manual
-    ? weighted([{ gpa, gpaCredits }], ugc)
-    : usable(next) && linked && validScale(next.policy)
-      ? semester(next)
-      : null;
-  const projected = current
-    ? manual
-      ? combine(total, current)
-      : history(all, next.policy)
-    : null;
-  const preview =
-    projected && current
-      ? [
-          ...graph,
-          {
-            label:
-              (draft.name || t("New semester", "নতুন সেমিস্টার")) +
-              " · " +
-              t("Estimate", "অনুমান"),
-            sgpa: current.gpa,
-            cgpa: projected.gpa,
-          },
-        ]
-      : graph;
+  const linked = validLinks([...terms, clean(draft)]);
+  const preview = [...graph];
+  const completed = [...terms];
+  const summaries: Total[] = [];
+  const includedNames: string[] = [];
+  let current: Total | null = null,
+    projected: Total | null = null;
+  for (const [i, item] of plans.entries()) {
+    if (i > index) break;
+    const next = clean(item.draft);
+    const summary = item.mode === "summary";
+    const score = summary
+      ? weighted([{ gpa: item.gpa, gpaCredits: item.gpaCredits }], ugc)
+      : usable(next) &&
+          validLinks([...completed, next]) &&
+          validScale(next.policy)
+        ? semester(next)
+        : null;
+    if (!score) continue;
+    if (summary) summaries.push(score);
+    else completed.push(next);
+    const aggregate = history(completed, next.policy);
+    if (!aggregate) continue;
+    const cumulative = combine(aggregate, ...summaries);
+    const name = item.draft.name || t("New semester", "নতুন সেমিস্টার");
+    includedNames.push(name);
+    preview.push({
+      label: name + " · " + t("Estimate", "অনুমান"),
+      sgpa: score.gpa,
+      cgpa: cumulative.gpa,
+    });
+    if (i === index) {
+      current = score;
+      projected = cumulative;
+    }
+  }
+  const selectedTemplate = list.find((x) => x.name === selected);
   const remaining = total.e.neg().plus(record.degreeCredits);
   const estimate = goal(total, remaining.toString(), target);
   const credits = t("credits", "ক্রেডিট");
@@ -127,13 +181,50 @@ export function OwnerRecord({
           </button>
         }
       >
+        {major && <MajorPlan id={major.id} />}
+        {provisional && (
+          <div className="owner-assumption">
+            <Check
+              label={
+                t(
+                  "Include provisional Title Defense grade",
+                  "টাইটেল ডিফেন্সের সম্ভাব্য গ্রেড ধরুন",
+                ) +
+                " · " +
+                provisional.grade +
+                " (" +
+                provisional.gradePoint.toFixed(2) +
+                ")"
+              }
+              value={includeEstimate}
+              set={setInclude}
+            />
+            <p>
+              {t("Published results only", "শুধু প্রকাশিত ফলাফল")} · CGPA{" "}
+              {data.published.total.gpa?.toFixed(2)} ·{" "}
+              {data.published.total.c.toString()} {credits}.{" "}
+              {t(
+                "Switch off to use the published grades throughout.",
+                "শুধু প্রকাশিত ফল অনুযায়ী সব হিসাব দেখতে বন্ধ করুন।",
+              )}
+            </p>
+          </div>
+        )}
         <div className="owner-overview">
           <div>
-            <span>CGPA</span>
+            <span>
+              {provisional && includeEstimate
+                ? t("Estimated CGPA", "সম্ভাব্য সিজিপিএ")
+                : "CGPA"}
+            </span>
             <strong>{total.gpa?.toFixed(2) ?? "—"}</strong>
           </div>
           <div>
-            <span>{t("Earned credits", "অর্জিত ক্রেডিট")}</span>
+            <span>
+              {provisional && includeEstimate
+                ? t("Projected credits", "সম্ভাব্য ক্রেডিট")
+                : t("Earned credits", "অর্জিত ক্রেডিট")}
+            </span>
             <strong>
               {total.e.toString()} / {record.degreeCredits}
             </strong>
@@ -150,16 +241,27 @@ export function OwnerRecord({
         <Note>
           {t(
             terms.length +
-              " completed semesters loaded. Enter only the new semester below. Estimates clear when you leave or switch tabs.",
+              " completed semesters loaded. The planner includes earlier terms with complete estimates. Your inputs clear when you leave or switch tabs.",
             terms.length +
-              "টি সেমিস্টারের ফল লোড হয়েছে। শুধু নতুন সেমিস্টারের তথ্য দিন। পাতা বা ট্যাব বদলালে আনুমানিক হিসাব মুছে যাবে।",
+              "টি সেমিস্টারের ফল লোড হয়েছে। আগের সেমিস্টারগুলোর সম্পূর্ণ অনুমানও হিসাবে যুক্ত হবে। পাতা বা ট্যাব বদলালে আনুমানিক হিসাব মুছে যাবে।",
           )}
         </Note>
       </Panel>
       <Panel
         className="owner-calc"
-        title={t("Calculate next semester", "নতুন সেমিস্টারের হিসাব")}
+        title={t("Semester planner", "সেমিস্টার পরিকল্পনা")}
       >
+        {names.length > 1 && (
+          <Select
+            label={t("Planned semester", "পরিকল্পিত সেমিস্টার")}
+            value={selected}
+            set={select}
+            options={names}
+          />
+        )}
+        {selectedTemplate && major && (
+          <PlanDetails template={selectedTemplate} />
+        )}
         <div className="grid2">
           <Field
             label={t("Semester name", "সেমিস্টারের নাম")}
@@ -169,7 +271,7 @@ export function OwnerRecord({
           <Select
             label={t("Calculate using", "হিসাবের পদ্ধতি")}
             value={mode}
-            set={choose}
+            set={(mode) => update({ mode })}
             options={[
               ["courses", t("Individual courses", "আলাদা কোর্স")],
               ["summary", t("SGPA and credits", "এসজিপিএ ও ক্রেডিট")],
@@ -182,13 +284,13 @@ export function OwnerRecord({
               decimal
               label={t("New semester GPA", "নতুন সেমিস্টারের জিপিএ")}
               value={gpa}
-              set={setGpa}
+              set={(gpa) => update({ gpa })}
             />
             <Field
               decimal
               label={t("New GPA credits", "নতুন জিপিএ ক্রেডিট")}
               value={gpaCredits}
-              set={setCredits}
+              set={(gpaCredits) => update({ gpaCredits })}
             />
           </div>
         ) : (
@@ -209,6 +311,12 @@ export function OwnerRecord({
               </Note>
             )}
           </>
+        )}
+        {includedNames.length > 0 && (
+          <p>
+            {t("Complete estimates included", "সম্পূর্ণ অনুমান যুক্ত হয়েছে")} ·{" "}
+            {includedNames.join(" + ")}
+          </p>
         )}
         <div className="owner-preview" aria-live="polite">
           <div>
@@ -237,9 +345,7 @@ export function OwnerRecord({
         <button
           className="outline"
           onClick={() => {
-            edit(start());
-            setGpa("");
-            setCredits("");
+            update(start(selected));
           }}
         >
           {t("Clear estimate", "অনুমান মুছুন")}
@@ -262,8 +368,10 @@ export function OwnerRecord({
               <summary>
                 {s.name}{" "}
                 <span>
-                  SGPA {totals.gpa?.toFixed(2)} · {totals.c.toString()}{" "}
-                  {credits}
+                  {s.courses.some((c) => c.provisional)
+                    ? t("Estimated SGPA", "সম্ভাব্য এসজিপিএ")
+                    : "SGPA"}{" "}
+                  {totals.gpa?.toFixed(2)} · {totals.c.toString()} {credits}
                 </span>
               </summary>
               <p>
@@ -280,6 +388,14 @@ export function OwnerRecord({
                     <div>
                       <small>{c.code}</small>
                       <strong>{c.name}</strong>
+                      {c.provisional && (
+                        <small>
+                          {t(
+                            "Provisional · awaiting publication",
+                            "সম্ভাব্য · প্রকাশের অপেক্ষায়",
+                          )}
+                        </small>
+                      )}
                     </div>
                     <span>
                       {c.credits} {credits}

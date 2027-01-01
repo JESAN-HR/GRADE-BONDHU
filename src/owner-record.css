@@ -120,3 +120,13 @@
     display: none !important;
   }
 }
+
+.owner-assumption {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.owner-assumption p {
+  font-size: 0.9rem;
+  margin-top: 6px;
+}

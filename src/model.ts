@@ -144,6 +144,7 @@ const prefsSchema = z.strictObject({
   mask: z.boolean(),
   nickname: str,
   degree: val,
+  batchMajor: val.optional(),
   remind: z.boolean(),
 });
 export type Prefs = z.infer<typeof prefsSchema>;

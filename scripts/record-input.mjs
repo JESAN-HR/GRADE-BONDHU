@@ -4,6 +4,7 @@ const positive = z.number().positive().max(1000);
 const grade = z.number().min(0).max(4);
 // z.object strips extra fields. Never copy the supplied student object.
 const schema = z.object({
+  major: z.string().max(32).optional(),
   completedSemesters: z
     .array(
       z.object({
@@ -17,6 +18,7 @@ const schema = z.object({
               credits: positive,
               grade: label,
               gradePoint: grade,
+              provisional: z.boolean().optional(),
             }),
           )
           .min(1)
@@ -33,6 +35,7 @@ export function readRecord(markdown) {
   const raw = JSON.parse(match?.[1] ?? markdown);
   return schema.parse({
     degreeCredits: raw.student?.degreeCredits,
+    ...(raw.student?.major ? { major: raw.student.major } : {}),
     completedSemesters: raw.completedSemesters,
     plannedSemesters: raw.plannedSemesters,
   });

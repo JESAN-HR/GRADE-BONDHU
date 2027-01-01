@@ -1280,3 +1280,100 @@ html {
     gap: 0.6rem;
   }
 }
+
+.batch-picker .body {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.batch-picker select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.batch-picker label {
+  min-width: 0;
+}
+.batch-picker strong {
+  display: block;
+  font-size: 1.03rem;
+}
+.batch-picker small,
+.major-card span,
+.batch-info small {
+  color: var(--muted);
+}
+.major-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.major-grid .major-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  white-space: normal;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: left;
+  line-height: 1.55;
+  background: var(--surface);
+  color: var(--text);
+}
+.major-grid .major-card:hover,
+.major-grid .major-card:focus-visible {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.major-card strong,
+.major-plan strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 1.02rem;
+}
+.major-card span,
+.major-plan p {
+  font-size: 0.9rem;
+  font-weight: 450;
+}
+.major-card span b {
+  display: block;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+.major-plan {
+  border-radius: 14px;
+  padding: 18px;
+  background: var(--tint);
+}
+.major-plan .grid2 {
+  margin-top: 14px;
+}
+.major-plan p {
+  margin-top: 5px;
+}
+.batch-info details {
+  margin-top: 8px;
+}
+.batch-info summary svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.batch-info .line {
+  gap: 6px;
+}
+.batch-info small {
+  display: block;
+  margin-top: 10px;
+}
+@container (max-width:43rem) {
+  .batch-picker .body,
+  .major-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

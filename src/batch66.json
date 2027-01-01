@@ -262,9 +262,188 @@
           "code": "CSE326",
           "name": "Social and Professional Issues in Computing",
           "credits": 3
+        },
+        {
+          "code": "CSE499",
+          "name": "FYDP (Title Defense)",
+          "credits": 1
         }
       ]
     }
   ],
-  "planned": ["Spring 2027", "Summer 2027", "Fall 2027"]
+  "plans": [
+    {
+      "name": "Spring 2027",
+      "session": 271,
+      "common": [
+        {
+          "code": "CSE325",
+          "name": "Instrumentation and Control",
+          "credits": 3
+        },
+        {
+          "code": "CSE411",
+          "name": "Computer Graphics",
+          "credits": 3
+        },
+        {
+          "code": "CSE412",
+          "name": "Computer Graphics Lab",
+          "credits": 1.5
+        },
+        {
+          "code": "CSE414",
+          "name": "Research Innovation and Technical Writing",
+          "credits": 3
+        },
+        {
+          "code": "STA101",
+          "name": "Statistics and Probability",
+          "credits": 3
+        }
+      ],
+      "electives": [],
+      "project": {
+        "code": "CSE499",
+        "name": "FYDP (Phase I)",
+        "credits": 2
+      }
+    },
+    {
+      "name": "Summer 2027",
+      "session": 272,
+      "common": [
+        {
+          "code": "CSE413",
+          "name": "Computer Architecture and Organization",
+          "credits": 3
+        }
+      ],
+      "electives": [0, 1],
+      "project": {
+        "code": "CSE499",
+        "name": "FYDP (Phase II)",
+        "credits": 3
+      }
+    },
+    {
+      "name": "Fall 2027",
+      "session": 273,
+      "common": [
+        {
+          "code": "ECO426",
+          "name": "Engineering Economics",
+          "credits": 3
+        }
+      ],
+      "electives": [2, 3],
+      "project": null
+    }
+  ],
+  "majors": [
+    {
+      "id": "ai",
+      "name": "Artificial Intelligence",
+      "courses": [
+        {
+          "code": "CSE431",
+          "name": "Machine Learning",
+          "credits": 3
+        },
+        {
+          "code": "CSE432",
+          "name": "Natural Language Processing",
+          "credits": 3
+        },
+        {
+          "code": "CSE437",
+          "name": "Computer Vision",
+          "credits": 3
+        },
+        {
+          "code": "CSE438",
+          "name": "Business Intelligence",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "name": "Software Development",
+      "courses": [
+        {
+          "code": "CSE441",
+          "name": "UI and UX Design",
+          "credits": 3
+        },
+        {
+          "code": "CSE442",
+          "name": "Software Quality Assurance",
+          "credits": 3
+        },
+        {
+          "code": "CSE443",
+          "name": "Web Computing",
+          "credits": 3
+        },
+        {
+          "code": "CSE444",
+          "name": "Software Architecture and Design Pattern",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Network and Communication",
+      "courses": [
+        {
+          "code": "CSE453",
+          "name": "Wireless Sensor Network",
+          "credits": 3
+        },
+        {
+          "code": "CSE454",
+          "name": "Cyber Security and Forensics",
+          "credits": 3
+        },
+        {
+          "code": "CSE451",
+          "name": "Cloud Computing and Services",
+          "credits": 3
+        },
+        {
+          "code": "CSE452",
+          "name": "Optical Fiber Communication",
+          "credits": 3
+        }
+      ]
+    },
+    {
+      "id": "embedded",
+      "name": "Embedded Systems and Robotics",
+      "courses": [
+        {
+          "code": "CSE471",
+          "name": "Introduction to Embedded Systems",
+          "credits": 3
+        },
+        {
+          "code": "CSE472",
+          "name": "Internet of Things (IoT)",
+          "credits": 3
+        },
+        {
+          "code": "CSE473",
+          "name": "Robotics",
+          "credits": 3
+        },
+        {
+          "code": "CSE474",
+          "name": "VLSI Design",
+          "credits": 3
+        }
+      ]
+    }
+  ]
 }

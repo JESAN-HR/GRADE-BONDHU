@@ -91,12 +91,12 @@ test("private results stay separate from saved records, close on exit and clear 
   await unlock();
   await expect(calc.getByLabel("Semester name")).toHaveValue("Fall 2026");
   const rows = calc.locator(".course select:has(option[value='A+'])");
-  await expect(rows).toHaveCount(5);
+  await expect(rows).toHaveCount(6);
   await expect(calc.locator(".owner-preview strong")).toHaveText(["—", "—"]);
   for (const row of await rows.all()) await row.selectOption("A+");
   await expect(calc.locator(".owner-preview strong")).toHaveText([
     "4.00",
-    "3.81",
+    "3.82",
   ]);
   await page.locator('aside nav a[href="/dashboard"]').click();
   await expect(page.locator("main")).toContainText("Save your first semester");
@@ -105,4 +105,83 @@ test("private results stay separate from saved records, close on exit and clear 
   expect(
     await page.evaluate(() => JSON.stringify([sessionStorage, localStorage])),
   ).not.toContain("Studio Lab");
+});
+
+test("private plan distinguishes provisional and published grades and keeps estimates by semester", async ({
+  page,
+}) => {
+  const json = {
+    degreeCredits: 154.5,
+    major: "ai",
+    completedSemesters: [
+      {
+        name: "Fall 2026",
+        portalSgpa: 3,
+        courses: [
+          {
+            name: "Example",
+            code: "EX1",
+            credits: 3,
+            grade: "B",
+            gradePoint: 3,
+          },
+          {
+            name: "FYDP (Title Defense)",
+            code: "CSE499",
+            credits: 1,
+            grade: "A+",
+            gradePoint: 4,
+            provisional: true,
+          },
+        ],
+      },
+    ],
+    plannedSemesters: ["Spring 2027", "Summer 2027", "Fall 2027"],
+  };
+  await page.route("**/api/owner", (route) => route.fulfill({ json }));
+  await page.goto("/owner/calculation");
+  await page.getByLabel("Owner password").fill("example");
+  await page.getByRole("button", { name: "Unlock", exact: true }).click();
+  const cgpa = page.locator(".owner-overview strong").first();
+  await expect(cgpa).toHaveText("3.25");
+  await page
+    .getByRole("checkbox", { name: /provisional Title Defense/ })
+    .uncheck();
+  await expect(cgpa).toHaveText("3.00");
+  const calc = page.locator(".owner-calc"),
+    select = calc.getByLabel("Planned semester"),
+    rows = calc.getByLabel("Course name or code");
+  await expect(rows).toHaveCount(6);
+  await select.selectOption("Summer 2027");
+  await expect(rows.nth(1)).toHaveValue(/CSE431/);
+  await expect(rows.nth(2)).toHaveValue(/CSE432/);
+  for (const row of await calc
+    .locator(".course select:has(option[value='A+'])")
+    .all())
+    await row.selectOption("A+");
+  await expect(calc.locator(".owner-preview strong")).toHaveText([
+    "4.00",
+    "3.80",
+  ]);
+  await select.selectOption("Fall 2027");
+  await expect(rows.nth(1)).toHaveValue(/CSE437/);
+  await expect(rows.nth(2)).toHaveValue(/CSE438/);
+  for (const row of await calc
+    .locator(".course select:has(option[value='A+'])")
+    .all())
+    await row.selectOption("B");
+  await expect(calc.locator(".owner-preview strong")).toHaveText([
+    "3.00",
+    "3.50",
+  ]);
+  await select.selectOption("Summer 2027");
+  await expect(calc.locator(".owner-preview strong")).toHaveText([
+    "4.00",
+    "3.80",
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page
+    .locator(".owner-record > .panel")
+    .first()
+    .screenshot({ path: "artifacts/major-synthetic-owner.png" });
 });

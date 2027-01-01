@@ -1,11 +1,30 @@
-import { semesters, planned } from "./batch66.json";
+import { semesters, majors, plans } from "./batch66.json";
 import { course, term, type Policy, type Term } from "./model";
 
-export { semesters, planned };
+export { semesters, majors, plans };
 export type Template = (typeof semesters)[number];
-export const label = (c: Template["courses"][number]) =>
-  c.code + " · " + c.name;
+export type Subject = Template["courses"][number];
+export const label = (c: Subject) => c.code + " · " + c.name;
+export const majorById = (id?: string) => majors.find((m) => m.id === id);
+export const electiveTerm = (name: string) =>
+  plans.some((p) => p.name === name && p.electives.length > 0);
+export const titleTerm = "Fall 2026";
+export const isTitle = (name: string, c: Subject) =>
+  name === titleTerm && c.code === "CSE499";
 
+export function templates(id?: string): Template[] {
+  const major = majorById(id);
+  return [
+    ...semesters,
+    ...plans.map((p) => {
+      const courses: Subject[] = [...p.common];
+      if (major)
+        for (const index of p.electives) courses.push(major.courses[index]);
+      if (p.project) courses.push(p.project);
+      return { name: p.name, courses };
+    }),
+  ];
+}
 export function batchTerm(template: Template, policy: Policy): Term {
   return {
     ...term(policy, 0),
@@ -16,33 +35,43 @@ export function batchTerm(template: Template, policy: Policy): Term {
   };
 }
 
-// Match by course identity so the original registration order can resume safely.
-export function batchDraft(draft: Term, template: Template): Term | undefined {
+// Match by identity, never by row position. Old Fall drafts may lack Title Defense.
+export function batchDraft(
+  draft: Term,
+  template: Template,
+  blank?: Term,
+): Term | undefined {
   if (draft.name !== template.name) return;
-  const rows = draft.rows.filter(
-    (row) =>
-      !(
-        template.name === "Fall 2026" &&
-        row.name === "CSE499 · FYDP (Title Defense)" &&
-        row.credits === "1" &&
-        row.mode === "letter" &&
-        !row.letter &&
-        !row.repeat &&
-        !row.marks &&
-        !row.point
-      ),
-  );
-  if (rows.length !== template.courses.length) return;
+  const unused = new Set(draft.rows);
   const ordered: Term["rows"] = [];
-  for (const c of template.courses) {
-    const row = rows.find(
+  for (const [i, c] of template.courses.entries()) {
+    const row = draft.rows.find(
       (r) =>
         r.mode === "letter" &&
         r.name === label(c) &&
         r.credits === String(c.credits),
     );
-    if (!row) return;
-    ordered.push(row);
+    if (row) {
+      ordered.push(row);
+      unused.delete(row);
+    } else if (isTitle(template.name, c)) {
+      if (blank) ordered.push(blank.rows[i]);
+    } else return;
   }
+  if (unused.size) return;
   return { ...draft, rows: ordered };
+}
+
+export function gradedTerm(x: Term, template: Template): Term {
+  return {
+    ...x,
+    rows: x.rows.filter(
+      (r, i) =>
+        !isTitle(template.name, template.courses[i]) ||
+        r.letter !== "" ||
+        r.repeat !== "" ||
+        !!r.marks ||
+        !!r.point,
+    ),
+  };
 }
