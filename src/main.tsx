@@ -168,11 +168,11 @@ const groups = [
     "Settings",
     "সেটিংস",
     [
+      ["/owner", "Owners Info", "Owners Info", UserRound],
       ["/appearance", "Appearance", "সাজসজ্জা", Palette],
       ["/preferences", "Language & preferences", "ভাষা ও পছন্দ", Languages],
       ["/backup", "Backup & restore", "ব্যাকআপ ও পুনরুদ্ধার", DatabaseBackup],
       ["/privacy", "Privacy & data", "গোপনীয়তা ও তথ্য", ShieldCheck],
-      ["/owner", "Owners Info", "Owners Info", UserRound],
     ],
   ],
 ] as const;

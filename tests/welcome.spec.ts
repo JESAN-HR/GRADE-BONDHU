@@ -73,6 +73,10 @@ test("Grade Bondhu opens Dashboard in every sidebar layout and Owners Info stays
   const settings = page
     .locator("aside nav > div")
     .filter({ hasText: "Settings" });
+  const firstSettingsLinks = ["Owners Info", "Appearance"];
+  await expect(settings.locator("a:nth-of-type(-n+2)")).toHaveText(
+    firstSettingsLinks,
+  );
   await settings.getByRole("link", { name: "Owners Info" }).click();
   await expect(page.locator(".profile-cover img")).toBeVisible();
   await page.getByTitle("Toggle sidebar").click();
@@ -82,11 +86,14 @@ test("Grade Bondhu opens Dashboard in every sidebar layout and Owners Info stays
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Calculate GPA" }).click();
   await page.getByRole("button", { name: "Menu" }).click();
+  const mobileSettings = page
+    .locator("dialog nav > div")
+    .filter({ hasText: "Settings" });
+  await expect(mobileSettings.locator("a:nth-of-type(-n+2)")).toHaveText(
+    firstSettingsLinks,
+  );
   await expect(
-    page
-      .locator("dialog nav > div")
-      .filter({ hasText: "Settings" })
-      .getByRole("link", { name: "Owners Info" }),
+    mobileSettings.getByRole("link", { name: "Owners Info" }),
   ).toBeVisible();
   await page.locator("dialog .brand-link img").click();
   await expect(page).toHaveURL(/\/dashboard$/);
