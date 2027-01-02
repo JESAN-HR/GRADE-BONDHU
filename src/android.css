@@ -1,0 +1,852 @@
+/* Applied only to the bundled Android shell. */
+html.android {
+  scroll-padding-bottom: calc(108px + env(safe-area-inset-bottom));
+  --lift: 0 2px 0 #14141409, 0 6px 18px #14141405;
+  --phone-bg: color-mix(in srgb, var(--text) 4%, var(--surface));
+  --on-accent: var(--surface);
+  --head: var(--body);
+}
+.android body {
+  margin: 0;
+  background: var(--phone-bg);
+  font-size: 0.9rem;
+  -webkit-tap-highlight-color: transparent;
+}
+@media screen {
+  .android .workspace {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    margin: 0;
+  }
+  .android .workspace > main {
+    width: 100%;
+    margin: 0 auto;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scroll-padding: 12px;
+    scrollbar-width: none;
+  }
+  .android .workspace > header {
+    width: 100%;
+  }
+}
+.android main {
+  max-width: 1024px;
+  padding: 8px clamp(14px, 4vw, 32px) 14px;
+}
+.android header {
+  max-width: 1024px;
+  margin: auto;
+  background: transparent;
+  border: 0;
+  padding: calc(10px + env(safe-area-inset-top)) clamp(14px, 4vw, 32px) 6px;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+.android .phone-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 1.21rem;
+  letter-spacing: -0.05em;
+  font-weight: 820;
+  text-decoration: none;
+  line-height: 1.22;
+}
+.android .phone-logo img {
+  border-radius: 11px;
+  box-shadow: var(--lift);
+}
+.android .utilities {
+  flex: none;
+  gap: 4px;
+}
+.android .utilities button {
+  display: flex;
+  color: var(--text);
+  border-radius: 24px;
+  font-size: 0.8rem;
+  padding: 6px;
+}
+.android .utilities button:last-child {
+  display: flex;
+  background: var(--surface);
+  box-shadow: var(--lift);
+}
+.android .mobile-save:not(.sr) {
+  display: flex;
+  color: var(--muted);
+  margin: 0 0 8px;
+  justify-content: end;
+}
+.android .mobile-save.sr {
+  display: block;
+}
+.android h1 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.android h1:lang(bn) {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.android h2 {
+  font-size: 1.08rem;
+  font-weight: 790;
+  letter-spacing: -0.02em;
+}
+.android h3 {
+  font-size: 0.94rem;
+  font-weight: 740;
+}
+.android :is(button, a) {
+  transition:
+    transform 0.13s ease,
+    background-color 0.13s;
+}
+.android button:active,
+.android a:active {
+  transform: scale(0.966);
+}
+.android :is(.primary, .outline) {
+  border-radius: 16px;
+  min-height: 48px;
+  font-weight: 740;
+}
+.android
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    select,
+    textarea
+  ) {
+  background: var(--phone-bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  min-height: 47px;
+}
+.android input[type="range"] {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.android :is(.stack, .split, .grid2) {
+  gap: 14px;
+}
+.android .panel,
+.android .phone-card,
+.android .phone-tiles button,
+.android .phone-action {
+  background: var(--surface);
+  border-radius: 22px;
+  border: none;
+  box-shadow: var(--lift);
+}
+.android .body {
+  gap: 15px;
+  padding: 16px;
+}
+.android .head {
+  padding: 16px 16px 3px;
+  border: 0;
+  gap: 8px;
+}
+.android .head h2 {
+  flex: 1;
+}
+.android .badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.android .intro {
+  margin-bottom: 14px;
+  gap: 10px;
+}
+.android .intro p {
+  font-size: 0.85rem;
+}
+.android .live .metrics {
+  border-radius: 18px;
+  background: var(--tint);
+  padding: 15px;
+}
+.android .live .metrics:before {
+  display: none;
+}
+.android .line {
+  padding-block: 10px;
+}
+.android footer {
+  font-size: 0.76rem;
+  padding: 22px 4px 0;
+  margin-top: 0;
+}
+.android .dock {
+  position: relative;
+  margin: 6px auto calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 8;
+  width: min(
+    calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)),
+    510px
+  );
+  padding: 7px;
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 29px;
+  box-shadow: 0 6px 26px #0002;
+  background: var(--surface);
+}
+.android .dock button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted);
+  font-size: clamp(10px, 0.67rem, 14px);
+  font-weight: 730;
+  line-height: 1.3;
+  min-height: 50px;
+  padding: 4px 0;
+  border-radius: 21px;
+}
+.android .dock svg {
+  width: 21px;
+  height: 21px;
+}
+.android .dock button[aria-current="page"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.android .dock .dock-new {
+  max-width: 50px;
+  align-self: center;
+  border-radius: 17px;
+  color: var(--on-accent);
+  background: var(--accent);
+  margin: 0 3px;
+}
+.android .dock .dock-new svg {
+  width: 27px;
+  height: 27px;
+}
+.android .shell > dialog[open],
+.android dialog.grade-sheet[open] {
+  position: fixed;
+  margin: auto auto 0;
+  inset: auto 0 0;
+  width: min(100%, 580px);
+  max-width: none;
+  background: var(--surface);
+  color: var(--text);
+  height: auto;
+  max-height: calc(90dvh - env(safe-area-inset-top));
+  padding: 10px 18px calc(20px + env(safe-area-inset-bottom));
+  border: none;
+  border-radius: 30px 30px 0 0;
+  animation: gb-rise 0.19s ease-out;
+  overscroll-behavior: contain;
+}
+.android .shell > dialog[open] {
+  --nav: var(--surface);
+  --navtext: var(--text);
+  --mark: var(--accent);
+  height: 84dvh;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.android .shell > dialog[open] .brand {
+  padding: 6px 13px;
+  color: var(--text);
+}
+.android .shell > dialog[open] .group {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 0.77rem;
+}
+.android .shell > dialog[open] nav a {
+  background: var(--phone-bg);
+  border-radius: 15px;
+  margin: 5px 0;
+  color: var(--text);
+  min-height: 49px;
+}
+.android .shell > dialog[open] nav a.active {
+  color: var(--accent);
+  background: var(--tint);
+}
+.android .shell > dialog[open] nav {
+  overscroll-behavior: contain;
+}
+.android dialog::backdrop {
+  background: #08080b55;
+}
+.android .shell > dialog:before,
+.android .grip {
+  content: "";
+  display: block;
+  width: 37px;
+  height: 4px;
+  border-radius: 4px;
+  margin: 1px auto 12px;
+  background: var(--line);
+  flex: none;
+}
+.android:has(dialog[open]) {
+  overflow: hidden;
+}
+.android .phone-home {
+  display: grid;
+  gap: 13px;
+  max-width: 680px;
+  margin: auto;
+}
+.android .between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.android .phone-card {
+  padding: 16px;
+}
+.android .black-card {
+  background: #181818;
+  color: white;
+  border-radius: 24px;
+  padding: 19px;
+  font-size: 0.8rem;
+}
+.android[data-mode="Light"] .black-card {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--lift);
+}
+.android .black-card strong {
+  display: block;
+  font-size: 2.55rem;
+  font-weight: 810;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+  margin-top: 3px;
+}
+.android .black-card em {
+  font: 560 0.9rem var(--body);
+  opacity: 0.73;
+  letter-spacing: 0;
+}
+.android .black-card button,
+.android .delta b {
+  display: inline-flex;
+  align-items: center;
+  background: #8883;
+  color: inherit;
+  padding: 8px 12px;
+  gap: 5px;
+  font-size: 0.79rem;
+  border-radius: 21px;
+}
+.android .delta {
+  text-align: right;
+}
+.android .delta small {
+  color: inherit;
+  opacity: 0.84;
+  display: block;
+  margin-top: 5px;
+}
+.android .bars {
+  padding: 9px 16px 13px;
+}
+.android .bars .between button {
+  font-size: 0.78rem;
+  padding: 4px 0;
+  gap: 3px;
+}
+.android .bar-scroll {
+  display: flex;
+  align-items: end;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  gap: 1px;
+  background: repeating-linear-gradient(
+      to top,
+      transparent 0 25px,
+      var(--line) 25px 26px
+    )
+    0 calc(100% - 24px) / 100% 106px no-repeat;
+}
+.android .bar-scroll button {
+  padding: 4px 0 0;
+  min-width: max(44px, 2.8rem);
+  flex: 1 0 auto;
+  flex-direction: column;
+  font-size: 0.72rem;
+  color: var(--muted);
+  gap: 4px;
+  background: none;
+  border: 0;
+}
+.android .bar-scroll strong {
+  border-radius: 9px;
+  padding: 3px 5px;
+}
+.android .bar-scroll i {
+  width: 21px;
+  min-height: 2px;
+  border-radius: 12px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--accent) 18%, var(--surface)),
+    color-mix(in srgb, var(--accent) 43%, var(--surface))
+  );
+  animation: gb-grow 0.3s ease-out;
+  transform-origin: bottom;
+}
+.android .bar-scroll button[aria-pressed="true"] i,
+.android .bar-scroll button[aria-pressed="true"] strong {
+  background: var(--accent);
+  color: var(--surface);
+}
+.android .bar-caption {
+  font-size: 0.78rem;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin-top: 11px;
+}
+.android .bar-caption b {
+  color: var(--accent);
+  flex: none;
+}
+.android .empty-chart {
+  text-align: center;
+  padding: 12px 2px;
+}
+.android .empty-chart > svg {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--tint);
+  color: var(--accent);
+}
+.android .empty-chart p {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin: 6px auto 14px;
+}
+.android .phone-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.android .phone-tiles button {
+  flex-direction: column;
+  align-items: start;
+  text-align: left;
+  gap: 4px;
+  padding: 13px 14px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.android .phone-tiles .between {
+  width: 100%;
+}
+.android .phone-tiles strong {
+  font-weight: 810;
+  letter-spacing: -0.035em;
+  font-size: 1.04rem;
+  color: var(--text);
+}
+.android .phone-tiles svg:first-child,
+.android .phone-action > svg:first-child,
+.android .edit-row svg {
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--accent);
+  width: 35px;
+  height: 35px;
+  padding: 8px;
+}
+.android .phone-action,
+.android .edit-row {
+  font-size: 0.77rem;
+  text-align: left;
+  padding: 14px;
+  gap: 10px;
+}
+.android :is(.phone-action, .edit-row) span {
+  flex: 1;
+}
+.android :is(.phone-action, .edit-row) b {
+  display: block;
+  color: var(--text);
+  font-size: 0.88rem;
+}
+.android :is(.phone-action, .edit-row) small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.74rem;
+  margin-top: 3px;
+}
+.android .draft-summary {
+  font-weight: 650;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.android .draft-summary .between div:last-child {
+  text-align: right;
+}
+.android .draft-summary strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.8rem;
+  letter-spacing: -0.04em;
+}
+.android .grade-progress {
+  display: flex;
+  gap: 3px;
+  margin: 7px 0;
+}
+.android .grade-progress i {
+  height: 6px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--line);
+}
+.android .grade-progress i.done {
+  background: var(--accent);
+}
+.android .course {
+  padding: 8px 0;
+}
+.android .course-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.android .edit-row {
+  flex: 1;
+  padding: 6px 0;
+}
+.android .grade-pill {
+  padding: 9px 12px;
+  min-width: 68px;
+  border-radius: 15px;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 790;
+  gap: 4px;
+}
+.android .grade-pill svg {
+  width: 15px;
+}
+.android .course .rowgrid {
+  margin-top: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.android .course .rowgrid .index {
+  display: none;
+}
+.android .course .rowgrid label:first-of-type,
+.android .course .tools {
+  grid-column: 1/-1;
+}
+.android .grade-sheet p {
+  font-size: 0.81rem;
+  color: var(--muted);
+}
+.android .grade-sheet .primary {
+  flex: 1;
+}
+.android .grade-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin: 21px 0;
+}
+.android .grade-grid button {
+  flex-direction: column;
+  min-height: 65px;
+  border: 0;
+  min-width: 0;
+  background: var(--phone-bg);
+  padding: 9px 1px;
+  gap: 1px;
+  font-size: 1.06rem;
+  font-weight: 780;
+  border-radius: 15px;
+  color: var(--text);
+}
+.android .grade-grid button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+.android .grade-grid small {
+  font-size: 0.72rem;
+  font-weight: 540;
+}
+.android .grade-sheet button:disabled {
+  opacity: 0.5;
+}
+.android .target-dial {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.android .target-dial .between b {
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+.android .target-dial h3 svg {
+  vertical-align: middle;
+}
+.android .ring {
+  display: grid;
+  place-items: center;
+  width: min(185px, 100%);
+  aspect-ratio: 1;
+  position: relative;
+  margin: 3px auto 19px;
+}
+.android .ring > div {
+  text-align: center;
+}
+.android .ring b {
+  display: block;
+  font-size: 2.25rem;
+  letter-spacing: -0.045em;
+}
+.android .ring svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  fill: none;
+  stroke: var(--tint);
+  stroke-width: 14px;
+}
+.android .ring circle + circle {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.14s ease;
+}
+.android .suggestion > div {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.android .suggestion span {
+  padding: 10px 6px;
+  min-width: 42px;
+  text-align: center;
+  border-radius: 13px;
+  font-weight: 780;
+  flex: 1;
+  background: var(--tint);
+  color: var(--accent);
+}
+.android .android-page {
+  animation: gb-entry 0.16s ease-out;
+}
+@keyframes gb-entry {
+  from {
+    opacity: 0.7;
+    transform: translateY(4px);
+  }
+}
+@keyframes gb-grow {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+@keyframes gb-rise {
+  from {
+    transform: translateY(52%);
+    opacity: 0.7;
+  }
+}
+@media (max-width: 365px) {
+  .android .phone-logo {
+    font-size: 1rem;
+    gap: 6px;
+  }
+  .android .utilities {
+    gap: 0;
+  }
+  .android .phone-logo img {
+    width: 29px;
+    height: 29px;
+  }
+  .android .grade-grid {
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .android .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .android .head {
+    flex-wrap: wrap;
+  }
+  .android .phone-tiles strong {
+    font-size: 0.99rem;
+  }
+}
+@media (min-width: 761px) {
+  .android .draft-summary {
+    grid-column: 1/-1;
+  }
+  .android .phone-home {
+    max-width: 720px;
+  }
+  .android .bar-scroll button {
+    max-width: 116px;
+  }
+  .android .bar-scroll {
+    justify-content: center;
+  }
+  .android .draft-summary + .stack {
+    grid-column: 1;
+  }
+  .android .shell > dialog nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .android * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html.android[data-font="Modern"] {
+  --head: var(--body);
+}
+.android .profile-cover {
+  background: linear-gradient(120deg, #121212, #343434);
+}
+.android .profile-tabs button[aria-selected="true"]::after {
+  background: var(--accent);
+}
+.android .profile-tabs button[aria-selected="true"] svg {
+  color: var(--accent);
+}
+.android .profile-portal button {
+  background: var(--accent);
+  color: var(--surface);
+  border-radius: 17px;
+}
+.android .grade-grid button small {
+  color: inherit;
+}
+.android .course .rowgrid > :is(.tools, label) {
+  grid-row: auto;
+}
+.android .course .rowgrid > :is(.tools, label:first-of-type) {
+  grid-column: 1/-1;
+}
+.android .course .rowgrid > label:not(:first-of-type) {
+  grid-column: auto;
+}
+.android .course .rowgrid .tools {
+  justify-content: flex-start;
+}
+.android .course .extras {
+  margin-bottom: 8px;
+}
+.android .course input {
+  width: 100%;
+}
+.android .term-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.android .term-fields input {
+  width: 100%;
+  padding-inline: 9px;
+}
+.android [data-page="/semester-gpa"] .intro button {
+  font-size: 0.76rem;
+  min-height: 44px;
+  padding: 6px 8px;
+  gap: 5px;
+}
+.android [data-page="/semester-gpa"] .intro h1 {
+  font-size: 1.37rem;
+}
+.android .term-graph i {
+  border-radius: 8px;
+}
+.android .term-toolbar [role="group"] {
+  border-radius: 18px;
+  background: var(--phone-bg);
+}
+.android .term-toolbar button {
+  border-radius: 15px;
+}
+.android .intro > div {
+  flex: 1;
+}
+.android .dock button[aria-current="page"].dock-new {
+  background: var(--accent);
+  color: var(--surface);
+}
+.android .swatches button {
+  border-radius: 50%;
+}
+.android .batch-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.android .batch-row strong {
+  font-size: 0.88rem;
+}
+.android .batch-row + .batch-row {
+  padding-top: 11px;
+}
+.android .batch-totals {
+  border-radius: 18px;
+}
+.android .phone-home .bar-caption {
+  font-weight: 620;
+}
+.android .target-dial .between small {
+  color: var(--muted);
+}
+.android .target-dial > input {
+  margin: 8px 0;
+}
+.android .phone-card .bar-scroll {
+  min-height: 156px;
+}
+.android .phone-card .bar-scroll button {
+  align-self: stretch;
+  justify-content: flex-end;
+}
+.android .phone-logo img {
+  flex-shrink: 0;
+}
+.android[data-mode="Dark"] .black-card {
+  border: 1px solid var(--line);
+}
+@media (max-width: 355px) {
+  .android .term-fields {
+    grid-template-columns: 1fr;
+  }
+  .android .intro > div {
+    flex-basis: 100%;
+  }
+  .android .phone-action {
+    padding: 12px 9px;
+  }
+  .android .phone-logo span {
+    font-size: 0.95rem;
+  }
+}

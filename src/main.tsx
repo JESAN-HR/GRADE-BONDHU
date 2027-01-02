@@ -4,6 +4,7 @@ import { InfoLinks } from "./InfoLinks";
 import { Welcome } from "./Welcome";
 import { VisitWindow, hasSeenVisit } from "./VisitWindow";
 import {
+  useLayoutEffect,
   useState,
   useRef,
   useEffect,
@@ -63,6 +64,8 @@ import { Device, offline, download } from "./platform";
 import { brand, Context, type T } from "./ui";
 import { Semester } from "./Courses";
 import "./style.css";
+import "./android.css";
+import { Dock, MobileDashboard } from "./AndroidUI";
 const pages: Record<string, ComponentType> = {
   "/semester-gpa": Semester,
   "/batch-66-cse": lazy(() => import("./Batch66")),
@@ -212,7 +215,7 @@ function Portal({
     p = s.prefs;
   const t: T = (a, b) => (p.lang === "en" ? a : b);
   useEffect(() => {
-    if (native && pathname === "/") go("/semester-gpa", { replace: true });
+    if (native && pathname === "/") go("/dashboard", { replace: true });
     if (pathname === "/quick") go("/overall", { replace: true });
   }, [pathname, go]);
   const change = (d: Partial<State>) => {
@@ -274,7 +277,7 @@ function Portal({
       window.removeEventListener("pagehide", flush);
     };
   }, [writer]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = p.lang;
     document.documentElement.style.fontSize = p.size + "%";
     document.documentElement.dataset.mode = p.mode;
@@ -294,13 +297,15 @@ function Portal({
   useEffect(() => {
     drawer.current?.close();
     main.current?.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
+    if (native) main.current?.scrollTo(0, 0);
+    else window.scrollTo(0, 0);
   }, [pathname]);
   useEffect(() => {
     if (!native) return;
     const handles = [
       App.addListener("appStateChange", ({ isActive }) => {
         if (!isActive) {
+          window.dispatchEvent(new Event("gradebondhu-background"));
           void writer?.flush();
           if (lock) protect(true);
         }
@@ -338,7 +343,12 @@ function Portal({
           e[0] === (pathname === "/owner/calculation" ? "/owner" : pathname),
       ) ?? groups[1][2][0],
     guide = infoPages.find(([path]) => path === pathname),
-    Page = guide ? NativeInfo : (pages[pathname] ?? Semester);
+    Page =
+      native && ["/", "/dashboard"].includes(pathname)
+        ? MobileDashboard
+        : guide
+          ? NativeInfo
+          : (pages[pathname] ?? Semester);
   const nav = (mobile = false) => (
     <>
       <div className="brand">
@@ -367,7 +377,21 @@ function Portal({
             <div className="group">{t(en, bn)}</div>
             {links.map(([url, a, b, Icon]) => (
               <NavLink
-                onClick={() => drawer.current?.close()}
+                onClick={(event) => {
+                  if (
+                    native &&
+                    document.querySelector(".semester-edit") &&
+                    url !== pathname &&
+                    !confirm(
+                      t(
+                        "Discard unsaved semester edits?",
+                        "সেমিস্টারের অসংরক্ষিত পরিবর্তন বাদ দেবেন?",
+                      ),
+                    )
+                  )
+                    event.preventDefault();
+                  else drawer.current?.close();
+                }}
                 end={url !== "/owner"}
                 key={url}
                 to={url}
@@ -432,12 +456,17 @@ function Portal({
     <Context.Provider value={context}>
       {!native && pathname !== "/privacy" && <VisitWindow />}
       <div className={"shell " + (p.rail ? "rail" : "")} inert={busy}>
-        <aside>{nav()}</aside>
+        {!native && <aside>{nav()}</aside>}
         <dialog
           ref={drawer}
           aria-label={t("Menu", "মেনু")}
           onClick={(e) => {
-            if (e.clientX > e.currentTarget.getBoundingClientRect().right)
+            if (
+              native
+                ? e.target === e.currentTarget &&
+                  e.clientY < e.currentTarget.getBoundingClientRect().top
+                : e.clientX > e.currentTarget.getBoundingClientRect().right
+            )
               drawer.current?.close();
           }}
         >
@@ -445,26 +474,57 @@ function Portal({
         </dialog>
         <div className="workspace">
           <header>
-            <button
-              className="menu"
-              aria-label={t("Menu", "মেনু")}
-              onClick={() => drawer.current?.showModal()}
-            >
-              <Menu />
-            </button>
-            <b>
-              {pathname === "/report"
-                ? t("Report", "প্রতিবেদন")
-                : guide
-                  ? t(guide[1], guide[2])
-                  : t(entry[1], entry[2])}
-            </b>
+            {native ? (
+              <Link
+                className="phone-logo"
+                to="/dashboard"
+                aria-label={brand}
+                onClick={(e) => {
+                  if (
+                    document.querySelector(".semester-edit") &&
+                    !confirm(
+                      t(
+                        "Discard unsaved semester edits?",
+                        "সেমিস্টারের অসংরক্ষিত পরিবর্তন বাদ দেবেন?",
+                      ),
+                    )
+                  )
+                    e.preventDefault();
+                  else if (pathname === "/dashboard")
+                    main.current?.scrollTo(0, 0);
+                }}
+              >
+                <img width="34" height="34" alt="" src="/logo.svg" />
+                <span>{brand}</span>
+              </Link>
+            ) : (
+              <>
+                <button
+                  className="menu"
+                  aria-label={t("Menu", "মেনু")}
+                  onClick={() => drawer.current?.showModal()}
+                >
+                  <Menu />
+                </button>
+                <b>
+                  {pathname === "/report"
+                    ? t("Report", "প্রতিবেদন")
+                    : guide
+                      ? t(guide[1], guide[2])
+                      : t(entry[1], entry[2])}
+                </b>
+              </>
+            )}
             <div className="utilities">
-              <small role="status">
-                {status === "saved" && <CheckCheck />}
-                {t(...labels[status])}
-              </small>
-              {!online && <CloudOff aria-label={t("Offline", "অফলাইন")} />}
+              {!native && (
+                <small role="status">
+                  {status === "saved" && <CheckCheck />}
+                  {t(...labels[status])}
+                </small>
+              )}
+              {!online && !native && (
+                <CloudOff aria-label={t("Offline", "অফলাইন")} />
+              )}
               <button
                 onClick={() => prefs({ lang: p.lang === "en" ? "bn" : "en" })}
               >
@@ -490,7 +550,13 @@ function Portal({
           </header>
           <main tabIndex={-1} ref={main}>
             {native && (
-              <small className="mobile-save noprint" role="status">
+              <small
+                className={
+                  "mobile-save noprint " +
+                  (status === "saved" || status === "new" ? "sr" : "")
+                }
+                role="status"
+              >
                 {status === "saved" && <CheckCheck />}
                 {t(...labels[status])}
               </small>
@@ -592,7 +658,17 @@ function Portal({
               </div>
             ) : (
               <Suspense fallback={<p>…</p>}>
-                <Page key={pathname} />
+                {native ? (
+                  <div
+                    className="android-page"
+                    data-page={pathname}
+                    key={pathname}
+                  >
+                    <Page />
+                  </div>
+                ) : (
+                  <Page key={pathname} />
+                )}
               </Suspense>
             )}
             <footer>
@@ -611,6 +687,9 @@ function Portal({
               )}
             </footer>
           </main>
+          {native && (
+            <Dock path={pathname} more={() => drawer.current?.showModal()} />
+          )}
         </div>
       </div>
     </Context.Provider>
@@ -630,6 +709,7 @@ async function boot() {
       "/" + location.search + location.hash,
     );
   }
+  if (native) document.documentElement.classList.add("android");
   const root = createRoot(document.getElementById("root")!);
   let initialLock = false;
   if (native) {

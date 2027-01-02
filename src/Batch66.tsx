@@ -1,3 +1,5 @@
+import { native } from "./storage";
+import { GradeButton } from "./AndroidUI";
 import { useState } from "react";
 import { BookOpen, Save, CheckCircle2, ArrowRight } from "lucide-react";
 import {
@@ -228,30 +230,52 @@ function GradeEntry({ template, saved }: { template: Template; saved?: Term }) {
               </small>
               <strong>{c.name}</strong>
             </div>
-            <select
-              aria-label={c.code + " " + t("grade", "গ্রেড")}
-              value={x.rows[i].letter}
-              onChange={(event) => {
-                const letter = event.target.value;
-                update({
-                  ...x,
-                  rows: x.rows.map((r, index) =>
-                    index === i ? { ...r, letter } : r,
-                  ),
-                });
-              }}
-            >
-              <option value="">
-                {isTitle(template.name, c)
-                  ? t("Pending", "অপেক্ষমাণ")
-                  : t("Grade", "গ্রেড")}
-              </option>
-              {x.policy.bands.map((b) => (
-                <option key={b.label} value={b.label}>
-                  {b.label}
+            {native ? (
+              <GradeButton
+                title={c.name}
+                credits={String(c.credits)}
+                policy={x.policy}
+                value={x.rows[i].letter}
+                placeholder={
+                  isTitle(template.name, c)
+                    ? t("Pending", "অপেক্ষমাণ")
+                    : undefined
+                }
+                apply={(letter) =>
+                  update({
+                    ...x,
+                    rows: x.rows.map((r, index) =>
+                      index === i ? { ...r, letter } : r,
+                    ),
+                  })
+                }
+              />
+            ) : (
+              <select
+                aria-label={c.code + " " + t("grade", "গ্রেড")}
+                value={x.rows[i].letter}
+                onChange={(event) => {
+                  const letter = event.target.value;
+                  update({
+                    ...x,
+                    rows: x.rows.map((r, index) =>
+                      index === i ? { ...r, letter } : r,
+                    ),
+                  });
+                }}
+              >
+                <option value="">
+                  {isTitle(template.name, c)
+                    ? t("Pending", "অপেক্ষমাণ")
+                    : t("Grade", "গ্রেড")}
                 </option>
-              ))}
-            </select>
+                {x.policy.bands.map((b) => (
+                  <option key={b.label} value={b.label}>
+                    {b.label}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         ))}
       </Panel>

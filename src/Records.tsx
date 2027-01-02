@@ -1,3 +1,5 @@
+import { native } from "./storage";
+import { SemesterBars } from "./AndroidUI";
 import { useState } from "react";
 import { CalculationFile } from "./CalculationFile";
 import { ArrowUp, ArrowDown, Plus, Pencil, Trash2 } from "lucide-react";
@@ -198,6 +200,7 @@ export default function Records() {
         </div>
         <Start />
       </div>
+      {native && terms.length > 0 && !editing && <SemesterBars />}
       {!terms.length && (
         <Panel>
           {t(

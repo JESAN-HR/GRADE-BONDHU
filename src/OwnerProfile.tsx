@@ -385,14 +385,20 @@ export function OwnerProfile() {
           ))}
         </div>
       </div>
-      {!native && (
-        <div className="profile-portal">
-          <button className="outline" onClick={() => go("/owner/calculation")}>
-            <LockKeyhole aria-hidden="true" />
-            {t("Private portal", "ব্যক্তিগত পোর্টাল")}
-          </button>
-        </div>
-      )}
+      <div className="profile-portal">
+        <button className="outline" onClick={() => go("/owner/calculation")}>
+          <LockKeyhole aria-hidden="true" />
+          {t("Private portal", "ব্যক্তিগত পোর্টাল")}
+        </button>
+        {native && (
+          <small>
+            {t(
+              "Encrypted on this device · Works offline",
+              "ডিভাইসে এনক্রিপ্ট করা · অফলাইনে চলে",
+            )}
+          </small>
+        )}
+      </div>
     </section>
   );
 }

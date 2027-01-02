@@ -90,6 +90,8 @@ flowchart TD
     Sync --> Android["Android WebView · android/app/"]
     Web --> BrowserDB[("IndexedDB · Dexie")]
     Android --> LocalDB[("SQLite")]
+    Vault -->|Gradle copies encrypted file| Offline["Android assets · owner.vault"]
+    Android -->|Offline unlock in worker| Offline
     Web -. "Owner unlock only" .-> API["Vercel function · api/owner.js"]
     API --> Vault["Encrypted owner record"]
 
@@ -133,7 +135,7 @@ For five 3-credit courses, `(2 × 3.75 + 3 × 4.00) ÷ 5 = 3.90`. The [50 refere
 
 The [storage layer](src/storage.ts) chooses IndexedDB on the web and SQLite on Android. Revision checks protect a newer save from a stale tab. Students move records between devices using backups. Plain JSON, CSV and PDF exports can expose grades to anyone who opens them.
 
-**Settings → Owners Info** opens the public profile. The separate web-only portal calls [`POST /api/owner`](api/owner.js). The [handler](server/owner-handler.mjs) opens an [encrypted snapshot](server/vault.mjs) using scrypt and AES-256-GCM. Decrypted results stay in memory while unlocked. The Android app and static web bundle exclude the snapshot.
+**Settings → Owners Info** opens the public profile. On Android, open **More → Settings → Owners Info**, scroll down and tap **Private portal**. Unlock with the owner password offline. Each app build contains its own encrypted copy of the repository snapshot. Updating Vercel alone cannot change an installed copy. The web portal calls [`POST /api/owner`](api/owner.js). The [handler](server/owner-handler.mjs) opens an [encrypted snapshot](server/vault.mjs) using scrypt and AES-256-GCM. Decrypted results stay in memory while unlocked. The static web bundle excludes the snapshot. Android reads its packaged copy outside the public web assets.
 
 The encrypted file is versioned. Someone with a copy can try password guesses offline. Keep a strong unique password outside Git and follow the [private portal and recovery guide](docs/PRIVATE_PORTAL.md).
 
@@ -206,7 +208,7 @@ npx cap open android
 | Android debug APK | `android/app/build/outputs/apk/debug/app-debug.apk` |
 | Android unsigned release bundle | `android/app/build/outputs/bundle/release/app-release.aab` |
 
-[`capacitor.config.ts`](capacitor.config.ts) points at `dist/`. Sync builds the web app and copies it into `android/app/src/main/assets/public/`. Make shared edits in `src/` and `public/`. Gradle validates the AAB, checks 16 KB alignment of native libraries and rejects private vault and test files.
+[`capacitor.config.ts`](capacitor.config.ts) points at `dist/`. Sync builds the web app and copies it into `android/app/src/main/assets/public/`. Make shared edits in `src/` and `public/`. Gradle validates the AAB, checks 16 KB alignment of native libraries and verifies that the only vault is an exact copy of server/owner.vault. The build rejects extra vaults, signing keys and test payloads.
 
 <details>
 <summary><strong>Test a fresh Android installation offline</strong></summary>
@@ -235,6 +237,8 @@ Run the [checks](#check-changes) from the repository root. Run `npm ci` first on
 When ready to publish, push or merge into the production branch connected to Vercel. Verify the deployed feature, then use the same revision for the Android build.
 
 ### 2. Set the Android version
+
+Android layout changes live in [AndroidUI.tsx](src/AndroidUI.tsx) and [android.css](src/android.css). Android starts on Home. Use **+** for semester entry, **Results** for history, **Plan** for targets and **More** for other tools. Charcoal is the default. Appearance controls the accent, mode and typography.
 
 Edit `defaultConfig` in [android/app/build.gradle](android/app/build.gradle). If the highest uploaded version code is `1`, a patch release could use these values.
 

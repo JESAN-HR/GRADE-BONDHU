@@ -1,3 +1,6 @@
+import { native } from "./storage";
+import { GradeButton, DraftSummary } from "./AndroidUI";
+import { Pencil } from "lucide-react";
 import { useState } from "react";
 import { CalculationFile } from "./CalculationFile";
 import {
@@ -95,7 +98,8 @@ export function Rows({
 }) {
   const { t } = useApp(),
     { rows, policy: p } = x,
-    [undo, remember] = useState<Course[]>();
+    [undo, remember] = useState<Course[]>(),
+    [expanded, expand] = useState<string>();
   const replace = (next: Course[]) => {
     remember(rows);
     set({ ...x, rows: next });
@@ -131,144 +135,195 @@ export function Rows({
             <legend className="sr">
               {t("Course", "কোর্স")} {i + 1}
             </legend>
-            <div className="rowgrid">
-              <span className="index">{i + 1}</span>
-              <Field
-                label={t("Course name or code", "কোর্সের নাম বা কোড")}
-                value={r.name}
-                placeholder={t("Optional", "ঐচ্ছিক")}
-                set={(name) => update({ name })}
-              />
-              <label>
-                <span>{t("Credits", "ক্রেডিট")}</span>
-                <input
-                  value={r.credits}
-                  maxLength={32}
-                  inputMode="decimal"
-                  onChange={(e) => update({ credits: e.target.value })}
-                />
-              </label>
-              <Select
-                label={t("Entry", "ধরন")}
-                value={r.mode}
-                set={(v) => update({ mode: v as Course["mode"] })}
-                options={[
-                  ["letter", t("Grade", "গ্রেড")],
-                  ["marks", t("Marks", "নম্বর")],
-                  ["point", t("Point", "পয়েন্ট")],
-                  ["status", t("Status", "অবস্থা")],
-                ]}
-              />
-              {r.mode === "letter" ? (
-                <Select
-                  label={t("Grade", "গ্রেড")}
-                  value={r.letter}
-                  options={[
-                    ["", t("Select", "বাছুন")],
-                    ...p.bands.map((b) => b.label),
-                  ]}
-                  set={(letter) => update({ letter })}
-                />
-              ) : r.mode === "status" ? (
-                <Select
-                  label={t("Status", "অবস্থা")}
-                  options={statuses}
-                  value={r.status}
-                  set={(status) =>
-                    update({ status: status as Course["status"] })
-                  }
-                />
-              ) : r.mode === "marks" ? (
-                <Field
-                  decimal
-                  label={t("Marks", "নম্বর")}
-                  value={r.marks}
-                  set={(marks) => update({ marks })}
-                />
-              ) : (
-                <Field
-                  decimal
-                  label={t("Points", "পয়েন্ট")}
-                  value={r.point}
-                  set={(point) => update({ point })}
-                />
-              )}
-              <div className="tools">
-                {editing && i > 0 && (
-                  <button
-                    title={t("Move up", "উপরে")}
-                    onClick={() => swap(i, i - 1)}
-                  >
-                    <ArrowUp />
-                  </button>
-                )}
-                {editing && i < rows.length - 1 && (
-                  <button
-                    title={t("Move down", "নিচে")}
-                    onClick={() => swap(i, i + 1)}
-                  >
-                    <ArrowDown />
-                  </button>
-                )}
-                {rows.length < 120 && (
-                  <button
-                    title={t("Duplicate course", "কপি করুন")}
-                    onClick={() =>
-                      replace([
-                        ...rows.slice(0, i + 1),
-                        course({ ...r, id: crypto.randomUUID(), repeat: "" }),
-                        ...rows.slice(i + 1),
-                      ])
-                    }
-                  >
-                    <Copy />
-                  </button>
-                )}
+            {native && (
+              <div className="course-line">
                 <button
-                  title={t("Remove course", "কোর্স বাদ দিন")}
-                  onClick={() => {
-                    if (
-                      confirm(t("Remove this course?", "এই কোর্সটি বাদ দেবেন?"))
-                    )
-                      replace(rows.filter((c) => c !== r));
-                  }}
+                  className="edit-row"
+                  aria-expanded={expanded === r.id}
+                  onClick={() => expand(expanded === r.id ? undefined : r.id)}
                 >
-                  <Trash2 />
+                  <Pencil />
+                  <span>
+                    <b>{r.name || t("Course ", "কোর্স ") + (i + 1)}</b>
+                    <small>
+                      {r.credits} {t("credits", "ক্রেডিট")}
+                      {r.repeat ? " ↻" : ""}
+                    </small>
+                  </span>
                 </button>
+                {r.mode === "letter" ? (
+                  <GradeButton
+                    title={r.name || t("Course ", "কোর্স ") + (i + 1)}
+                    credits={r.credits}
+                    value={r.letter}
+                    apply={(letter) => update({ letter })}
+                    policy={p}
+                  />
+                ) : (
+                  <button className="grade-pill" onClick={() => expand(r.id)}>
+                    {a.grade || t("Edit", "সম্পাদনা")}
+                  </button>
+                )}
               </div>
-            </div>
-            <div className="flex extras">
-              {r.mode === "marks" && (
-                <Field
-                  decimal
-                  label={t("Out of", "পূর্ণমান")}
-                  value={r.out}
-                  set={(out) => update({ out })}
-                />
-              )}
-              {r.mode === "status" && p.special[r.status].count && (
-                <Field
-                  decimal
-                  label={t("Points", "পয়েন্ট")}
-                  value={r.point}
-                  set={(point) => update({ point })}
-                />
-              )}
-              {a.state === "ok" && r.mode !== "letter" && (
-                <b>
-                  {a.grade} ·{" "}
-                  {a.count ? a.points.toString() : t("Excluded", "বাদ")}
-                </b>
-              )}
-              {(r.repeat || earlier.length > 0) && (
-                <Select
-                  label={t("Retake of", "পুনরায় নেওয়া")}
-                  value={r.repeat}
-                  set={(repeat) => update({ repeat })}
-                  options={[["", t("New course", "নতুন কোর্স")], ...earlier]}
-                />
-              )}
-            </div>
+            )}
+            {(!native || expanded === r.id) && (
+              <>
+                <div className="rowgrid">
+                  <span className="index">{i + 1}</span>
+                  <Field
+                    label={t("Course name or code", "কোর্সের নাম বা কোড")}
+                    value={r.name}
+                    placeholder={t("Optional", "ঐচ্ছিক")}
+                    set={(name) => update({ name })}
+                  />
+                  <label>
+                    <span>{t("Credits", "ক্রেডিট")}</span>
+                    <input
+                      value={r.credits}
+                      maxLength={32}
+                      inputMode="decimal"
+                      onChange={(e) => update({ credits: e.target.value })}
+                    />
+                  </label>
+                  <Select
+                    label={t("Entry", "ধরন")}
+                    value={r.mode}
+                    set={(v) => update({ mode: v as Course["mode"] })}
+                    options={[
+                      ["letter", t("Grade", "গ্রেড")],
+                      ["marks", t("Marks", "নম্বর")],
+                      ["point", t("Point", "পয়েন্ট")],
+                      ["status", t("Status", "অবস্থা")],
+                    ]}
+                  />
+                  {r.mode === "letter" ? (
+                    native ? null : (
+                      <Select
+                        label={t("Grade", "গ্রেড")}
+                        value={r.letter}
+                        options={[
+                          ["", t("Select", "বাছুন")],
+                          ...p.bands.map((b) => b.label),
+                        ]}
+                        set={(letter) => update({ letter })}
+                      />
+                    )
+                  ) : r.mode === "status" ? (
+                    <Select
+                      label={t("Status", "অবস্থা")}
+                      options={statuses}
+                      value={r.status}
+                      set={(status) =>
+                        update({ status: status as Course["status"] })
+                      }
+                    />
+                  ) : r.mode === "marks" ? (
+                    <Field
+                      decimal
+                      label={t("Marks", "নম্বর")}
+                      value={r.marks}
+                      set={(marks) => update({ marks })}
+                    />
+                  ) : (
+                    <Field
+                      decimal
+                      label={t("Points", "পয়েন্ট")}
+                      value={r.point}
+                      set={(point) => update({ point })}
+                    />
+                  )}
+                  <div className="tools">
+                    {editing && i > 0 && (
+                      <button
+                        title={t("Move up", "উপরে")}
+                        onClick={() => swap(i, i - 1)}
+                      >
+                        <ArrowUp />
+                      </button>
+                    )}
+                    {editing && i < rows.length - 1 && (
+                      <button
+                        title={t("Move down", "নিচে")}
+                        onClick={() => swap(i, i + 1)}
+                      >
+                        <ArrowDown />
+                      </button>
+                    )}
+                    {rows.length < 120 && (
+                      <button
+                        title={t("Duplicate course", "কপি করুন")}
+                        onClick={() =>
+                          replace([
+                            ...rows.slice(0, i + 1),
+                            course({
+                              ...r,
+                              id: crypto.randomUUID(),
+                              repeat: "",
+                            }),
+                            ...rows.slice(i + 1),
+                          ])
+                        }
+                      >
+                        <Copy />
+                      </button>
+                    )}
+                    <button
+                      title={t("Remove course", "কোর্স বাদ দিন")}
+                      onClick={() => {
+                        if (
+                          confirm(
+                            t("Remove this course?", "এই কোর্সটি বাদ দেবেন?"),
+                          )
+                        )
+                          replace(rows.filter((c) => c !== r));
+                      }}
+                    >
+                      <Trash2 />
+                    </button>
+                  </div>
+                </div>
+                <div className="flex extras">
+                  {r.mode === "marks" && (
+                    <Field
+                      decimal
+                      label={t("Out of", "পূর্ণমান")}
+                      value={r.out}
+                      set={(out) => update({ out })}
+                    />
+                  )}
+                  {r.mode === "status" && p.special[r.status].count && (
+                    <Field
+                      decimal
+                      label={t("Points", "পয়েন্ট")}
+                      value={r.point}
+                      set={(point) => update({ point })}
+                    />
+                  )}
+                  {a.state === "ok" && r.mode !== "letter" && (
+                    <b>
+                      {a.grade} ·{" "}
+                      {a.count ? a.points.toString() : t("Excluded", "বাদ")}
+                    </b>
+                  )}
+                  {(r.repeat || earlier.length > 0) && (
+                    <Select
+                      label={t("Retake of", "পুনরায় নেওয়া")}
+                      value={r.repeat}
+                      set={(repeat) => update({ repeat })}
+                      options={[["", t("New course", "নতুন কোর্স")], ...earlier]}
+                    />
+                  )}
+                </div>
+                {native && (
+                  <button
+                    className="outline wide"
+                    onClick={() => expand(undefined)}
+                  >
+                    {t("Done", "সম্পন্ন")}
+                  </button>
+                )}
+              </>
+            )}
             {dup && !r.repeat && (
               <Note>
                 {t(
@@ -374,12 +429,14 @@ export function Semester() {
       <div className="intro">
         <div>
           <h1>{t("Semester GPA", "সেমিস্টার জিপিএ")}</h1>
-          <p>
-            {t(
-              "Enter your courses to calculate your GPA instantly.",
-              "কোর্সের তথ্য দিলে সঙ্গে সঙ্গে জিপিএ দেখুন।",
-            )}
-          </p>
+          {!native && (
+            <p>
+              {t(
+                "Enter your courses to calculate your GPA instantly.",
+                "কোর্সের তথ্য দিলে সঙ্গে সঙ্গে জিপিএ দেখুন।",
+              )}
+            </p>
+          )}
         </div>
         <button className="outline" onClick={() => go("/scales")}>
           <GraduationCap />
@@ -388,10 +445,13 @@ export function Semester() {
         </button>
       </div>
       <div className="split">
-        <div className="mini">
-          <b>GPA · {result(r, p, t)}</b>
-          <a href="#result">{t("Details", "বিবরণ")} ↓</a>
-        </div>
+        {native && <DraftSummary x={x} graded={graded} />}
+        {!native && (
+          <div className="mini">
+            <b>GPA · {result(r, p, t)}</b>
+            <a href="#result">{t("Details", "বিবরণ")} ↓</a>
+          </div>
+        )}
         <div className="stack">
           <Panel
             title={
@@ -402,7 +462,7 @@ export function Semester() {
             }
             action={<span className="badge">{t("Draft", "খসড়া")}</span>}
           >
-            <div className="grid2">
+            <div className={native ? "term-fields grid2" : "grid2"}>
               <Field
                 label={t("Semester name", "সেমিস্টারের নাম")}
                 placeholder={t("Semester ", "সেমিস্টার ") + (s.terms.length + 1)}

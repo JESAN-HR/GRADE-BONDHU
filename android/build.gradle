@@ -44,9 +44,11 @@ tasks.register("validateReleaseBundle") {
             if (pageSize.name() != 'PAGE_ALIGNMENT_16K') {
                 throw new GradleException("Unexpected native library page alignment: ${pageSize}")
             }
+            def encrypted = zip.getEntry("base/assets/owner.vault")
+            if (!encrypted || !java.util.Arrays.equals(zip.getInputStream(encrypted).bytes, file("../server/owner.vault").bytes)) throw new GradleException("Missing or mismatched encrypted owner snapshot")
             def count = 0
             zip.entries().each { entry ->
-                if (entry.name ==~ /(?i).*(\.vault|\.jks|\.keystore|\/\.env.*|\/cases\.js|\/academic-record\.md)$/) {
+                if (entry.name != "base/assets/owner.vault" && entry.name ==~ /(?i).*(\.vault|\.jks|\.keystore|\/\.env.*|\/cases\.js|\/academic-record\.md)$/) {
                     throw new GradleException("Unexpected private or test file: ${entry.name}")
                 }
                 if (!(entry.name ==~ /.*\/lib\/(arm64-v8a|x86_64)\/.*\.so/)) return

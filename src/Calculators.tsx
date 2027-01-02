@@ -1,3 +1,5 @@
+import { native } from "./storage";
+import { TargetDial } from "./AndroidUI";
 import { useState } from "react";
 import { CalculationFile } from "./CalculationFile";
 import { SemesterGraph, gradeSeries, manualSeries } from "./SemesterGraph";
@@ -350,7 +352,9 @@ export function Target() {
     [manual, toggle] = useState(!s.terms.length),
     [b, set] = useState(zero),
     [future, credits] = useState("15"),
-    [target, want] = useState(""),
+    [target, want] = useState(
+      native ? new D(norm(p.max)).mul(0.875).toFixed(p.precision) : "",
+    ),
     [list, split] = useState("");
   const a = opening(b, p),
     current = manual
@@ -374,9 +378,48 @@ export function Target() {
         target,
         p,
       ),
-    suggest = g && specific ? mix(specific, g.need, p) : null;
+    suggest =
+      g && specific
+        ? mix(specific, g.need, p)
+        : native && g && !list.trim() && num(future)?.eq(15)
+          ? mix(
+              Array.from({ length: 5 }, () => new D(3)),
+              g.need,
+              p,
+            )
+          : null;
   return (
     <Panel title={t("Target CGPA", "লক্ষ্য সিজিপিএ")}>
+      {native && (
+        <TargetDial
+          target={target}
+          want={want}
+          minimum={g?.minimum}
+          maximum={g?.maximum}
+        />
+      )}
+      {native && g?.minimum === null && (
+        <Note error>
+          {t("Unreachable in these credits", "এই ক্রেডিটে অসম্ভব")}
+        </Note>
+      )}
+      {native && suggest && (
+        <div className="suggestion">
+          <b>
+            {specific
+              ? t("One possible mix", "সম্ভাব্য গ্রেড")
+              : t(
+                  "Example for five 3-credit courses",
+                  "৩ ক্রেডিটের পাঁচটি কোর্সের উদাহরণ",
+                )}
+          </b>
+          <div>
+            {suggest.map((v, i) => (
+              <span key={i}>{v}</span>
+            ))}
+          </div>
+        </div>
+      )}
       <Check
         label={t("Enter current totals manually", "বর্তমান হিসাব নিজে দিন")}
         value={manual}
@@ -430,7 +473,7 @@ export function Target() {
               · {g.more}
             </p>
           )}
-          {suggest && (
+          {!native && suggest && (
             <p>
               {t(
                 "One verified mix in course order",

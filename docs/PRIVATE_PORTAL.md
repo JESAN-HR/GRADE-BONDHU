@@ -21,7 +21,13 @@ This command prompts for the local password without echoing it, verifies the enc
 
 The server accepts same-origin JSON POSTs to /api/owner. Responses are marked private and no-store. The password travels to this server for each unlock. Do not log request or response bodies. Decrypted results stay in the open page until the app locks or unmounts it. They are excluded from local records, reports and backups. An unlocked device, browser extensions or developer tools can still see them. The site cannot retract copies made by someone viewing the data.
 
-The offline calculators and the profile do not need this server. The plain Vite preview, the static web ZIP and the offline Android application do not contain the owner snapshot. Ordinary Grade Bondhu records stay in the user's local database. There is no account or upload service for ordinary students.
+The offline calculators and the profile do not need this server. The plain Vite preview and static web ZIP do not contain the owner snapshot. Ordinary Grade Bondhu records stay in the user's local database. There is no account or upload service for ordinary students.
+
+## Offline Android portal from 0.2.0
+
+Open More → Settings → Owners Info → Private portal. Gradle packages only the encrypted server/owner.vault as a native asset outside public/. The DeviceTools bridge returns ciphertext to the app. A dedicated worker derives the key and authenticates the v1 envelope locally using the same parameters as the web server. The portal clears the unlocked view on exit, masking or backgrounding. No portal API call, private record in SQLite, or saved password is needed. Normal student calculations stay separate.
+
+Refresh server/owner.vault using the repository command above, rebuild the Android app and distribute an approved update for each snapshot change. A Vercel deployment never refreshes installed apps. The vault is readable as ciphertext by anyone with the APK. Old copies remain usable with the old password. Use a long, unique passphrase. Test on lower-memory phones because the worker needs about 128 MiB for scrypt in addition to the app. Use a fictional record for reviewer access.
 
 ## GitHub recovery
 

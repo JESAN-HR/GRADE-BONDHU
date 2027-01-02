@@ -20,8 +20,8 @@ android {
     defaultConfig {
         applicationId "dev.gradebondhu.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "0.1.0"
+        versionCode 4
+        versionName "0.2.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -47,6 +47,30 @@ dependencies {
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+
+// One build input, shared with the web server. Never copy the entire server
+// directory or place the vault in the public web assets.
+def snapshot = rootProject.file('../server/owner.vault')
+def vaultAssets = layout.buildDirectory.dir('generated/ownerAssets')
+def prepareVault = tasks.register('prepareOwnerVault', Sync) {
+    from(snapshot)
+    into(vaultAssets)
+    doFirst {
+        def data = snapshot.getText('US-ASCII').trim()
+        if (!(data ==~ /v1\.[A-Za-z0-9+\/]+={0,2}/) || data.length() > 60000 ||
+            data.substring(3).decodeBase64().length <= 44) {
+            throw new GradleException('Invalid encrypted owner snapshot')
+        }
+    }
+}
+android.sourceSets.main.assets.srcDir(vaultAssets.get().asFile)
+tasks.named('preBuild').configure {
+    dependsOn(prepareVault)
+    doFirst {
+        if (!snapshot.isFile()) throw new GradleException('Missing server/owner.vault')
+    }
 }
 
 apply from: 'capacitor.build.gradle'

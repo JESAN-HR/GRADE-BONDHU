@@ -1,6 +1,6 @@
 ﻿GRADE BONDHU
 Google Play publishing guide and copy-ready listing
-Updated 1 January 2027  |  Android 0.1.0 (1)  |  dev.gradebondhu.app
+Updated 1 January 2027  |  Android 0.2.0 (4)  |  dev.gradebondhu.app
 =====================================================================
 
 01  WHAT STILL NEEDS YOUR ATTENTION
@@ -18,8 +18,8 @@ Keep private answers in Play Console or your password manager.
     alongside the release. They were captured using simulated device sizes.
 [ ] Review the rights to all fonts, images and school logos. Resolve any
     attribution or licence obligations before distribution.
-[ ] Sign a NEW release AAB from the current code after approval. The older
-    signed 0.1.0 bundle predates the current app. Do not upload that copy.
+[x] Signed 0.2.0 (4) with the existing upload key and verified the bundle.
+    Section 09 lists the upload file. The 0.1.0 bundles are archived.
 [ ] Complete any closed testing and production access requirements that apply.
 [ ] Review the declarations against the signed build before sending for review.
 
@@ -78,8 +78,8 @@ distribution agreement and Play App Signing terms before accepting them.
 Build identity from the project
 Package / application ID     dev.gradebondhu.app
 Android launcher name        Grade Bondhu
-Current version name         0.1.0
-Current version code         1
+Current version name         0.2.0
+Current version code         4
 Minimum Android              Android 8.0 (API 26)
 Target / compile SDK         API 37 / API 37
 Form factors                 Android phones and tablets
@@ -127,30 +127,35 @@ Play limits per language are 30 characters for the name, 80 for the short
 description and 4,000 for the full description.
 
 --- App name ---
-Grade Bondhu
+Grade Bondhu – GPA & CGPA
 
 --- Short description ---
-Calculate GPA and CGPA, track semesters and plan grades offline.
+Calculate GPA and CGPA offline, track semesters and plan your next grades.
 
 --- Full description ---
-How much will this semester change your CGPA? What do you need on the final to earn an A? Grade Bondhu helps university students in Bangladesh answer both questions in English or Bangla, even offline.
+What would it take to raise your CGPA from 3.40 to 3.50? If you’ve completed 60 credits and have 15 more this semester, you’d need a semester GPA of 3.90. Grade Bondhu shows you the calculation and helps you try different combinations of grades.
 
-Calculate your GPA
-Enter each course’s credits and a letter grade, mark or grade point. Use the Bangladesh UGC scale or set up your own. The calculator weights each course by its credits and shows how it contributes to your result.
+Built for university students in Bangladesh, Grade Bondhu works offline in English and Bangla.
 
-For DIU CSE Batch 66
-Choose from 11 semesters through Fall 2027. Select one of four majors to preview the proposed electives. Course codes, names and credits are filled in. Add your grades or adjust the course list to match your own semester.
+Start with the results you have
+Enter your previous CGPA and credits, or save each semester course by course. Tap a letter grade, enter marks or use grade points. The calculator weights each course by its credits, including fractional lab credits. Use the Bangladesh UGC grading scale or create a custom scale.
 
-Start with the grades you have
-Already several semesters into your degree? Enter your previous CGPA and credits, then add the new semester. You can also save individual semesters and compare your semester GPA with your cumulative GPA on one graph.
+See how your grades change
+Tap a bar on the dashboard to check a semester’s GPA and credits. Compare semester GPA with cumulative GPA on the same graph, review your course history and track credits toward your degree.
 
-Plan your next result
-Set a target CGPA and see the average you need across your remaining credits. Try different grades or a retake without changing your saved history. The final exam calculator shows how many marks you need for a course target.
+Plan before results arrive
+• Move the target slider to see the average you need.
+• Try different course grades without changing your saved results.
+• Estimate how a retake could affect your CGPA.
+• Find out how many marks you need on a final exam.
+
+Course templates for DIU CSE Batch 66
+Select a semester to load course names and credits. The catalogue covers 11 semesters through Fall 2027, with electives for Artificial Intelligence, Software Development, Network and Communication, and Embedded Systems and Robotics. Future offerings may change.
 
 Keep your records on your device
-No sign-up is required. Save a calculation as JSON, transfer your history with a password-protected backup, or export a report as CSV or PDF. Records stay on your device unless you choose to export them. Back up your work before changing phones or uninstalling.
+Student tools require no account. Choose a theme, accent colour and text size, hide your results or enable the optional device lock. Export individual calculations as JSON or create a password-protected backup to transfer your records to another device. Back up before uninstalling or changing phones.
 
-Grade Bondhu is an independent planning tool. Check your university’s grading, rounding and retake rules when comparing estimates with official results.
+Grade Bondhu is an independent calculator. It is not affiliated with any university or government authority. Results are estimates. Check your institution’s grading, rounding and retake policies for official results.
 
 --- End of English listing ---
 
@@ -159,30 +164,35 @@ Grade Bondhu is an independent planning tool. Check your university’s grading,
 Add a Bengali translation and use the bn graphics. Keep the brand consistent.
 
 --- অ্যাপের নাম ---
-Grade Bondhu
+Grade Bondhu – GPA & CGPA
 
 --- সংক্ষিপ্ত বিবরণ ---
-অফলাইনে জিপিএ ও সিজিপিএ হিসাব করুন, দেখুন প্রতি সেমিস্টারের অগ্রগতি।
+অফলাইনে জিপিএ ও সিজিপিএ হিসাব করুন, দেখুন পরের সেমিস্টারে কত পেতে হবে।
 
 --- সম্পূর্ণ বিবরণ ---
-এই সেমিস্টারের ফল যোগ করলে সিজিপিএ কত হবে? কোর্সে এ পেতে ফাইনালে কত নম্বর লাগবে? বাংলাদেশের বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য তৈরি Grade Bondhu দিয়ে বাংলা বা ইংরেজিতে এসব হিসাব করতে পারেন। ইন্টারনেটের প্রয়োজন নেই।
+৬০ ক্রেডিট শেষে আপনার সিজিপিএ ৩.৪০। পরের ১৫ ক্রেডিটে কত পেলে সিজিপিএ ৩.৫০ হবে? লাগবে ৩.৯০ জিপিএ। Grade Bondhu-তে নিজের ক্রেডিট আর লক্ষ্য বসিয়ে দেখুন, কোন কোর্সে কত গ্রেড পেলে সেই লক্ষ্যে পৌঁছানো সম্ভব।
 
-সেমিস্টারের জিপিএ
-প্রতিটি কোর্সের ক্রেডিট আর গ্রেড, নম্বর বা গ্রেড পয়েন্ট দিন। বাংলাদেশ ইউজিসির গ্রেডিং স্কেল বেছে নিন অথবা নিজের বিশ্ববিদ্যালয়ের নিয়ম অনুযায়ী স্কেল তৈরি করুন। ক্রেডিট অনুযায়ী কোন কোর্সের ফল জিপিএতে কতটা প্রভাব ফেলছে তা দেখুন।
+বাংলাদেশের বিশ্ববিদ্যালয় শিক্ষার্থীদের জন্য তৈরি এই অ্যাপ বাংলা ও ইংরেজিতে অফলাইনে চলে।
 
-ডিআইইউ সিএসই ব্যাচ ৬৬
-ফল ২০২৭ পর্যন্ত ১১টি সেমিস্টারের কোর্স, কোড ও ক্রেডিট দেওয়া আছে। চারটি মেজরের যেকোনো একটি বেছে নিয়ে প্রস্তাবিত ইলেক্টিভগুলো দেখুন। সেমিস্টার বেছে নিয়ে নিজের গ্রেড দিন। প্রয়োজনে কোর্সের তালিকা বদলে নিতে পারেন।
+আগের ফল দিয়ে শুরু করুন
+আগের সিজিপিএ ও ক্রেডিট দিয়ে শুরু করতে পারেন। চাইলে প্রতি সেমিস্টারের প্রতিটি কোর্সের ফল আলাদাভাবেও রাখুন। লেটার গ্রেড, নম্বর বা গ্রেড পয়েন্ট যেটি আপনার কাছে আছে সেটিই দিন। ল্যাবের ভগ্নাংশ ক্রেডিটসহ প্রতিটি কোর্সের ক্রেডিট অনুযায়ী ফল হিসাব হবে। বাংলাদেশ ইউজিসির গ্রেডিং স্কেল ব্যবহার করুন অথবা নিজের বিশ্ববিদ্যালয়ের নিয়ম অনুযায়ী স্কেল তৈরি করুন।
 
-আগের ফল থেকে শুরু করুন
-সব সেমিস্টারের তথ্য নতুন করে লেখার দরকার নেই। আগের সিজিপিএ ও ক্রেডিট দিয়ে শুরু করে নতুন সেমিস্টারের ফল যোগ করুন। চাইলে প্রতিটি সেমিস্টারের ফল আলাদাভাবে সংরক্ষণ করে একই গ্রাফে সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএ তুলনা করতে পারেন।
+এক নজরে সব সেমিস্টার
+ড্যাশবোর্ডের গ্রাফে কোনো বারে চাপ দিলে ওই সেমিস্টারের জিপিএ ও ক্রেডিট দেখতে পাবেন। একই গ্রাফে সেমিস্টার জিপিএ ও সিজিপিএ তুলনা করুন। আগের কোর্সগুলোর ফল দেখুন আর ডিগ্রি শেষ করতে কত ক্রেডিট বাকি আছে জেনে নিন।
 
-লক্ষ্য ঠিক করে পরিকল্পনা করুন
-কাঙ্ক্ষিত সিজিপিএ পেতে বাকি ক্রেডিটে কত গড় গ্রেড পয়েন্ট দরকার দেখুন। সংরক্ষিত ফল না বদলেই বিভিন্ন গ্রেড বা রিটেকের প্রভাব যাচাই করুন। কোনো কোর্সে নির্দিষ্ট নম্বর পেতে ফাইনালে কত লাগবে, সেটিও হিসাব করতে পারেন।
+ফল প্রকাশের আগেই পরিকল্পনা করুন
+• স্লাইডার সরিয়ে দেখুন লক্ষ্য পূরণে কত জিপিএ দরকার।
+• সংরক্ষিত ফল না বদলিয়ে বিভিন্ন গ্রেড বসিয়ে দেখুন।
+• রিটেক দিলে সিজিপিএ কতটা বদলাতে পারে হিসাব করুন।
+• ফাইনাল পরীক্ষায় কত নম্বর পেতে হবে জেনে নিন।
+
+ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির সিএসই ব্যাচ ৬৬
+সেমিস্টার বাছলেই কোর্সের নাম ও ক্রেডিট চলে আসবে। ফল ২০২৭ পর্যন্ত ১১টি সেমিস্টারের তালিকা রয়েছে। চারটি মেজর থেকে বেছে নিতে পারবেন Artificial Intelligence, Software Development, Network and Communication এবং Embedded Systems and Robotics। ভবিষ্যতের কোর্স তালিকায় পরিবর্তন আসতে পারে।
 
 নিজের ফল নিজের ডিভাইসে
-অ্যাকাউন্ট খুলতে হয় না। একটি হিসাব JSON ফাইলে রাখুন, পাসওয়ার্ড দিয়ে সুরক্ষিত ব্যাকআপে সব সেমিস্টারের ফল অন্য ডিভাইসে নিন অথবা CSV বা PDF আকারে প্রতিবেদন সংরক্ষণ করুন। ফোন বদলানোর বা অ্যাপ মুছে ফেলার আগে ব্যাকআপ নিয়ে রাখুন।
+শিক্ষার্থীদের হিসাব করতে অ্যাকাউন্ট লাগে না। থিম, রং ও লেখার আকার বেছে নিন। চাইলে ফল লুকিয়ে রাখুন বা ডিভাইস লক চালু করুন। আলাদা হিসাব JSON ফাইলে নিন অথবা পাসওয়ার্ড দিয়ে সুরক্ষিত ব্যাকআপ তৈরি করুন। ফোন বদলানোর বা অ্যাপ সরানোর আগে ব্যাকআপ রাখুন।
 
-Grade Bondhu একটি স্বতন্ত্র পরিকল্পনা সহায়ক অ্যাপ। অফিসিয়াল ফলের সঙ্গে মেলানোর সময় আপনার বিশ্ববিদ্যালয়ের গ্রেডিং, দশমিকের হিসাব ও রিটেকের নিয়ম দেখে নিন।
+Grade Bondhu একটি স্বতন্ত্র অ্যাপ। এটি কোনো বিশ্ববিদ্যালয় বা সরকারি সংস্থার অনুমোদিত অ্যাপ নয়। সব হিসাব আনুমানিক। চূড়ান্ত ফলের জন্য আপনার প্রতিষ্ঠানের গ্রেডিং, রাউন্ডিং ও রিটেকের নিয়ম দেখুন।
 
 --- বাংলা বিবরণ শেষ ---
 
@@ -191,10 +201,10 @@ Grade Bondhu একটি স্বতন্ত্র পরিকল্পন�
 All paths below are relative to the project folder in section 02.
 
 Complete asset ZIP
-artifacts\Grade-Bondhu-Play-Store.zip
+artifacts\Grade-Bondhu-Play-Store-0.2.0-4.zip
 
 Extracted asset folder
-artifacts\Grade-Bondhu-Play-Store\
+artifacts\Grade-Bondhu-Play-Store-0.2.0-4\
 
 Open START-HERE.html in that folder for a visual preview. Upload individual
 image files in Play Console. Keep the ZIP as your local collection.
@@ -204,12 +214,12 @@ English feature image   en\feature-graphic.png    1024 x 500 PNG
 Bangla feature image    bn\feature-graphic.png    1024 x 500 PNG
 
 For each listing use its matching en or bn subfolder.
-Phone                   phone\       8 PNGs, 1080 x 1920, portrait
-7-inch tablet           tablet-7\    6 PNGs, 1440 x 2560, portrait
-10-inch tablet          tablet-10\   6 PNGs, 2560 x 1440, landscape
+Phone                   phone\       8 PNGs, 1170 x 2080, portrait
+7-inch tablet           tablet-7\    8 PNGs, 1296 x 2304, portrait
+10-inch tablet          tablet-10\   8 PNGs, 2880 x 1620, landscape
 
 Upload in filename order, starting with 01. The two language sets contain
-20 screenshots each. There are 43 PNGs total including both feature graphics
+24 screenshots each. There are 51 PNGs total including both feature graphics
 and the shared icon. File dimensions, byte counts and hashes are recorded
 in image-checks.csv. Use the image descriptions at the end of this file.
 
@@ -244,7 +254,7 @@ Evidence
 * Optional app lock uses the device's own verification. The app receives the
   result of authentication. It does not receive the device PIN or fingerprint.
 * External links open outside the Android calculator. The Vercel website
-  and web-only owner portal are covered separately in the privacy policy.
+  and online owner portal are separate. The Android owner portal uses an encrypted offline asset.
 
 Account creation     None. Choose the option stating the app does not allow
                      users to create accounts.
@@ -267,7 +277,7 @@ Steps for a user who wants to delete records
 Open Settings > Privacy & data > Erase all local data and confirm.
 Alternatively clear the app's storage through Android Settings. Remove
 exports from Downloads, cloud folders and trash separately. Local erasure
-does not clear the optional Android lock or the separate web owner's vault.
+leaves the optional device lock and encrypted owner snapshots unchanged.
 An uninstall can remove unsaved local work. Export first if needed.
 
 Revisit the form and privacy policy before adding network access, account
@@ -278,8 +288,8 @@ creation, tracking, crash reporting, advertising, cloud sync or new SDKs.
 Open the app dashboard and complete each outstanding App content task.
 These are suggested answers based on the current features.
 
-App access                All Android functionality is accessible without
-                          reviewer login or special membership.
+App access                The private owner portal is restricted. Student tools are open.
+                          Prepare a reviewer path using fictional data before submission.
 Ads                       No. No paid placements or advertising SDK.
 Advertising ID            No. The Android build does not request AD_ID.
 Financial features        Complete the form and select no financial features.
@@ -316,22 +326,25 @@ Accept the generated regional results only after checking them. Never choose
 or advertise a guessed age rating.
 
 --- Optional reviewer instructions, ready to copy ---
-Grade Bondhu opens directly in Semester GPA. No registration or payment
+Grade Bondhu opens on Home. Tap + to enter courses. No registration or payment
 is required. To try the app, open My academics, select Batch 66 Cse, choose
 Fall 2026 and enter five grades. Leave Title Defense pending. Save the semester and open
 Semester graph. You can also enter custom courses under Semester GPA.
 The optional device lock starts off. Owners Info is a public profile.
-Private owner calculations belong to the separate website and are not
-part of the Android app. All calculator features work offline.
+The restricted Private portal unlocks an encrypted owner snapshot offline.
+All Android calculator features work offline without signing in.
 --- End of reviewer instructions ---
 
 Never send the owner password, upload key or device PIN to reviewers.
-If a future Android version introduces restricted areas, update App access
-and provide a dedicated review account through the secure Console field.
+Review App access and arrange access to a fictional record before submission.
 
 09  BUILD, SIGNING AND VERSION NUMBERS
 --------------------------------------
-Current Android release candidate, UNSIGNED
+Signed upload bundle for 0.2.0 (4)
+%USERPROFILE%\GradeBondhu-Releases\0.2.0-4\Grade-Bondhu-0.2.0-4-signed.aab
+SHA-256  EACAC70DEF069B40DA4E0881D406ED68ACD6F638E0044E9A876A680B943B698F
+
+Unsigned build output for local validation only
 android\app\build\outputs\bundle\release\app-release.aab
 
 Debug test APK, for development only
@@ -346,7 +359,7 @@ Android manifest          android\app\src\main\AndroidManifest.xml
 App label                 android\app\src\main\res\values\strings.xml
 
 Keep dev.gradebondhu.app unchanged once registered. Check App bundle explorer
-for the highest uploaded versionCode on any track. Use 1 only if available.
+for the highest uploaded versionCode on any track. Confirm code 4 is available.
 Every new binary needs a higher unused versionCode. For example, if 1 was
 uploaded, use at least 2. Update versionName to the intended public label.
 Promoting the exact same tested bundle to another track reuses that bundle.
@@ -389,9 +402,9 @@ keytool -printcert -jarfile "C:\path\to\your-signed-release.aab"
    keystore, source ZIP, web ZIP or debug APK as the Play release.
 
 Local evidence from the project handoff
-114 unit tests, 5 focused browser scenarios, 3 owner service tests and 4 Android
+114 unit tests, 26 web tests, 1 Android simulation, 3 owner service tests and 4 Android
 packaged-asset tests passed. Release bundle validation and 16 KB alignment
-checks passed. Android lint reported zero errors and three warnings.
+checks passed. Android lint reported zero errors and two warnings.
 The app still needs physical Android runtime testing. These local checks
 do not establish Play approval or device certification.
 
@@ -423,7 +436,7 @@ Suggested test cases
     Check incorrect password handling, CSV and PDF printing.
 [ ] Use test data to verify deletion, uninstall/reinstall and update in place.
 [ ] Check privacy links, public profile, external links and real device
-    screenshots. Confirm the Android profile has no web owner login.
+    screenshots. Verify offline portal unlock, Back and automatic relocking when switching apps.
 [ ] Record crashes, device models, OS versions, issues fixed and retest dates.
 
 Production access application worksheet, if required
@@ -441,7 +454,7 @@ production access. It does not guarantee approval.
 
 11  RELEASE NOTES AND ROLLOUT
 ------------------------------
-Suggested release name       Grade Bondhu 0.1.0 (1)
+Suggested release name       Grade Bondhu 0.2.0 (4)
 Use the actual version if it changes. The release name identifies the build
 inside Console. For What's new, paste each paragraph into its matching language
 field or between the locale tags supplied by Console. Limit 500 characters
@@ -517,133 +530,157 @@ app-icon-512.png
 A black graduation cap on a white background.
 
 feature-graphic.png
-Grade Bondhu with a four-semester grade trend and an example CGPA of 3.40.
+Grade Bondhu with four semester bars and a sample CGPA of 3.40.
 
-phone/01-progress.png
-Semester graph comparing semester GPA and cumulative GPA across four terms.
+phone/01-dashboard.png
+Home shows a 3.40 CGPA, four semester GPAs and 60 earned credits.
 
-phone/02-dashboard.png
-Dashboard showing a 3.40 CGPA, 60 completed credits and the latest semester.
+phone/02-grades.png
+Dark mode grade picker for Artificial Intelligence with A+ selected.
 
 phone/03-target.png
-Target calculator showing the 3.90 average needed to raise a 3.40 CGPA to 3.50 over 15 credits.
+A 3.50 CGPA target requires a 3.90 GPA over 15 credits in this example.
 
-phone/04-marks.png
-Marks converter showing how 78 out of 100 maps to an A and 3.75 grade points.
+phone/04-semester.png
+Four course grades give a semester GPA of 3.75 and a projected CGPA of 3.46.
 
-phone/05-final.png
-Final exam calculator showing that 38 out of 50 marks are needed to reach 80 percent.
+phone/05-progress.png
+Dark mode chart compares semester and cumulative GPAs across four terms.
 
-phone/06-semesters.png
-Saved semesters with separate GPA and cumulative GPA results and JSON downloads.
+phone/06-batch-66-cse.png
+Summer 2027 courses for the Batch 66 Artificial Intelligence major.
 
-phone/07-report.png
-Unofficial academic report with course names, grades, credits and export controls.
+phone/07-marks.png
+The Bangladesh UGC scale converts 78 out of 100 to A and 3.75 points.
 
-phone/08-appearance.png
-Appearance settings with light and dark themes and a choice of accent colours.
+phone/08-final.png
+A student with 42 marks needs 38 out of 50 on the final to reach 80%.
 
-tablet-7/01-semester.png
-Semester GPA calculator showing course credits, grades and a draft GPA of 3.80.
+tablet-7/01-dashboard.png
+Home shows a 3.40 CGPA, four semester GPAs and 60 earned credits.
 
-tablet-7/02-progress.png
-Semester graph comparing semester GPA and cumulative GPA across four terms.
+tablet-7/02-grades.png
+Dark mode grade picker for Artificial Intelligence with A+ selected.
 
-tablet-7/03-overall.png
-Overall CGPA and credit totals with a graph of four semesters in dark mode.
+tablet-7/03-target.png
+A 3.50 CGPA target requires a 3.90 GPA over 15 credits in this example.
 
-tablet-7/04-semesters.png
-Saved semesters with separate GPA and cumulative GPA results and JSON downloads.
+tablet-7/04-semester.png
+Four course grades give a semester GPA of 3.75 and a projected CGPA of 3.46.
 
-tablet-7/05-report.png
-Unofficial academic report with course names, grades, credits and export controls.
+tablet-7/05-progress.png
+Dark mode chart compares semester and cumulative GPAs across four terms.
 
-tablet-7/06-appearance.png
-Appearance settings with light and dark themes and a choice of accent colours.
+tablet-7/06-batch-66-cse.png
+Summer 2027 courses for the Batch 66 Artificial Intelligence major.
 
-tablet-10/01-semester.png
-Semester GPA calculator showing course credits, grades and a draft GPA of 3.80.
+tablet-7/07-marks.png
+The Bangladesh UGC scale converts 78 out of 100 to A and 3.75 points.
 
-tablet-10/02-progress.png
-Semester graph comparing semester GPA and cumulative GPA across four terms.
+tablet-7/08-final.png
+A student with 42 marks needs 38 out of 50 on the final to reach 80%.
 
-tablet-10/03-dashboard.png
-Dashboard showing a 3.40 CGPA, 60 completed credits and the latest semester.
+tablet-10/01-dashboard.png
+Home shows a 3.40 CGPA, four semester GPAs and 60 earned credits.
 
-tablet-10/04-target.png
-Target calculator showing the 3.90 average needed to raise a 3.40 CGPA to 3.50 over 15 credits.
+tablet-10/02-grades.png
+Dark mode grade picker for Artificial Intelligence with A+ selected.
 
-tablet-10/05-report.png
-Unofficial academic report with course names, grades, credits and export controls.
+tablet-10/03-target.png
+A 3.50 CGPA target requires a 3.90 GPA over 15 credits in this example.
 
-tablet-10/06-appearance.png
-Appearance settings with light and dark themes and a choice of accent colours.
+tablet-10/04-semester.png
+Four course grades give a semester GPA of 3.75 and a projected CGPA of 3.46.
+
+tablet-10/05-progress.png
+Dark mode chart compares semester and cumulative GPAs across four terms.
+
+tablet-10/06-batch-66-cse.png
+Summer 2027 courses for the Batch 66 Artificial Intelligence major.
+
+tablet-10/07-marks.png
+The Bangladesh UGC scale converts 78 out of 100 to A and 3.75 points.
+
+tablet-10/08-final.png
+A student with 42 marks needs 38 out of 50 on the final to reach 80%.
 
 বাংলা
 app-icon-512.png
 সাদা পটভূমিতে কালো গ্র্যাজুয়েশন ক্যাপ।
 
 feature-graphic.png
-গ্রেড বন্ধুর চার সেমিস্টারের ফলের গ্রাফ ও নমুনা সিজিপিএ ৩.৪০।
+Grade Bondhu, চার সেমিস্টারের গ্রাফ এবং উদাহরণ হিসেবে ৩.৪০ সিজিপিএ।
 
-phone/01-progress.png
-চার সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএর তুলনামূলক গ্রাফ।
+phone/01-dashboard.png
+হোমে ৩.৪০ সিজিপিএ, চার সেমিস্টারের জিপিএ ও অর্জিত ৬০ ক্রেডিট।
 
-phone/02-dashboard.png
-ড্যাশবোর্ডে সিজিপিএ ৩.৪০, সম্পন্ন ৬০ ক্রেডিট এবং সর্বশেষ সেমিস্টারের ফল।
+phone/02-grades.png
+ডার্ক মোডে Artificial Intelligence কোর্সের জন্য A+ বেছে নেওয়া হয়েছে।
 
 phone/03-target.png
-১৫ ক্রেডিটে সিজিপিএ ৩.৪০ থেকে ৩.৫০ করতে প্রয়োজনীয় গড় গ্রেড পয়েন্ট ৩.৯০।
+১৫ ক্রেডিটে ৩.৯০ জিপিএ পেলে এই উদাহরণে সিজিপিএ ৩.৫০ হবে।
 
-phone/04-marks.png
-১০০ নম্বরে ৭৮ পেলে এ গ্রেড ও ৩.৭৫ গ্রেড পয়েন্ট দেখাচ্ছে।
+phone/04-semester.png
+চার কোর্সের গ্রেড অনুযায়ী সেমিস্টার জিপিএ ৩.৭৫ ও সম্ভাব্য সিজিপিএ ৩.৪৬।
 
-phone/05-final.png
-মোট ৮০ শতাংশ পেতে ফাইনালে ৫০ নম্বরে ৩৮ লাগবে।
+phone/05-progress.png
+ডার্ক মোডে চার সেমিস্টারের জিপিএ ও সিজিপিএ তুলনা।
 
-phone/06-semesters.png
-সংরক্ষিত সেমিস্টারের জিপিএ, সিজিপিএ ও JSON ডাউনলোডের সুবিধা।
+phone/06-batch-66-cse.png
+ব্যাচ ৬৬-এর Artificial Intelligence মেজরের Summer 2027 সেমিস্টারের কোর্স।
 
-phone/07-report.png
-কোর্সের নাম, গ্রেড ও ক্রেডিটসহ অনানুষ্ঠানিক প্রতিবেদন এবং এক্সপোর্ট করার সুবিধা।
+phone/07-marks.png
+বাংলাদেশ ইউজিসি স্কেলে ১০০-তে ৭৮ নম্বরে গ্রেড A ও ৩.৭৫ পয়েন্ট।
 
-phone/08-appearance.png
-সাজসজ্জার সেটিংসে লাইট ও ডার্ক থিম এবং বিভিন্ন রঙের বিকল্প।
+phone/08-final.png
+আগে ৪২ নম্বর পেলে ৮০ শতাংশের জন্য ফাইনালে ৫০-এর মধ্যে ৩৮ প্রয়োজন।
 
-tablet-7/01-semester.png
-কোর্সের ক্রেডিট ও গ্রেড দিয়ে হিসাব করা খসড়া জিপিএ ৩.৮০।
+tablet-7/01-dashboard.png
+হোমে ৩.৪০ সিজিপিএ, চার সেমিস্টারের জিপিএ ও অর্জিত ৬০ ক্রেডিট।
 
-tablet-7/02-progress.png
-চার সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএর তুলনামূলক গ্রাফ।
+tablet-7/02-grades.png
+ডার্ক মোডে Artificial Intelligence কোর্সের জন্য A+ বেছে নেওয়া হয়েছে।
 
-tablet-7/03-overall.png
-ডার্ক মোডে সামগ্রিক সিজিপিএ, ক্রেডিট ও চার সেমিস্টারের ফলের গ্রাফ।
+tablet-7/03-target.png
+১৫ ক্রেডিটে ৩.৯০ জিপিএ পেলে এই উদাহরণে সিজিপিএ ৩.৫০ হবে।
 
-tablet-7/04-semesters.png
-সংরক্ষিত সেমিস্টারের জিপিএ, সিজিপিএ ও JSON ডাউনলোডের সুবিধা।
+tablet-7/04-semester.png
+চার কোর্সের গ্রেড অনুযায়ী সেমিস্টার জিপিএ ৩.৭৫ ও সম্ভাব্য সিজিপিএ ৩.৪৬।
 
-tablet-7/05-report.png
-কোর্সের নাম, গ্রেড ও ক্রেডিটসহ অনানুষ্ঠানিক প্রতিবেদন এবং এক্সপোর্ট করার সুবিধা।
+tablet-7/05-progress.png
+ডার্ক মোডে চার সেমিস্টারের জিপিএ ও সিজিপিএ তুলনা।
 
-tablet-7/06-appearance.png
-সাজসজ্জার সেটিংসে লাইট ও ডার্ক থিম এবং বিভিন্ন রঙের বিকল্প।
+tablet-7/06-batch-66-cse.png
+ব্যাচ ৬৬-এর Artificial Intelligence মেজরের Summer 2027 সেমিস্টারের কোর্স।
 
-tablet-10/01-semester.png
-কোর্সের ক্রেডিট ও গ্রেড দিয়ে হিসাব করা খসড়া জিপিএ ৩.৮০।
+tablet-7/07-marks.png
+বাংলাদেশ ইউজিসি স্কেলে ১০০-তে ৭৮ নম্বরে গ্রেড A ও ৩.৭৫ পয়েন্ট।
 
-tablet-10/02-progress.png
-চার সেমিস্টারের জিপিএ ও সামগ্রিক সিজিপিএর তুলনামূলক গ্রাফ।
+tablet-7/08-final.png
+আগে ৪২ নম্বর পেলে ৮০ শতাংশের জন্য ফাইনালে ৫০-এর মধ্যে ৩৮ প্রয়োজন।
 
-tablet-10/03-dashboard.png
-ড্যাশবোর্ডে সিজিপিএ ৩.৪০, সম্পন্ন ৬০ ক্রেডিট এবং সর্বশেষ সেমিস্টারের ফল।
+tablet-10/01-dashboard.png
+হোমে ৩.৪০ সিজিপিএ, চার সেমিস্টারের জিপিএ ও অর্জিত ৬০ ক্রেডিট।
 
-tablet-10/04-target.png
-১৫ ক্রেডিটে সিজিপিএ ৩.৪০ থেকে ৩.৫০ করতে প্রয়োজনীয় গড় গ্রেড পয়েন্ট ৩.৯০।
+tablet-10/02-grades.png
+ডার্ক মোডে Artificial Intelligence কোর্সের জন্য A+ বেছে নেওয়া হয়েছে।
 
-tablet-10/05-report.png
-কোর্সের নাম, গ্রেড ও ক্রেডিটসহ অনানুষ্ঠানিক প্রতিবেদন এবং এক্সপোর্ট করার সুবিধা।
+tablet-10/03-target.png
+১৫ ক্রেডিটে ৩.৯০ জিপিএ পেলে এই উদাহরণে সিজিপিএ ৩.৫০ হবে।
 
-tablet-10/06-appearance.png
-সাজসজ্জার সেটিংসে লাইট ও ডার্ক থিম এবং বিভিন্ন রঙের বিকল্প।
+tablet-10/04-semester.png
+চার কোর্সের গ্রেড অনুযায়ী সেমিস্টার জিপিএ ৩.৭৫ ও সম্ভাব্য সিজিপিএ ৩.৪৬।
+
+tablet-10/05-progress.png
+ডার্ক মোডে চার সেমিস্টারের জিপিএ ও সিজিপিএ তুলনা।
+
+tablet-10/06-batch-66-cse.png
+ব্যাচ ৬৬-এর Artificial Intelligence মেজরের Summer 2027 সেমিস্টারের কোর্স।
+
+tablet-10/07-marks.png
+বাংলাদেশ ইউজিসি স্কেলে ১০০-তে ৭৮ নম্বরে গ্রেড A ও ৩.৭৫ পয়েন্ট।
+
+tablet-10/08-final.png
+আগে ৪২ নম্বর পেলে ৮০ শতাংশের জন্য ফাইনালে ৫০-এর মধ্যে ৩৮ প্রয়োজন।
 
 END OF GRADE BONDHU PUBLISHING GUIDE

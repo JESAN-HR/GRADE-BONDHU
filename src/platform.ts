@@ -1,6 +1,7 @@
 import { registerPlugin } from "@capacitor/core";
 import { native } from "./storage";
 const Device = registerPlugin<{
+  ownerSnapshot(): Promise<{ snapshot: string }>;
   open(o: { url: string }): Promise<void>;
   save(o: { name: string; mime: string; text: string }): Promise<void>;
   print(): Promise<void>;

@@ -26,6 +26,24 @@ public class DeviceTools extends Plugin {
             else getActivity().getWindow().clearFlags(flag);
         });
     }
+    @PluginMethod public void ownerSnapshot(PluginCall call) {
+        // The bridge handles only ciphertext. Passwords and decrypted grades
+        // never go through plugin logs, persistent storage or the network.
+        try (java.io.InputStream stream = getContext().getAssets().open("owner.vault");
+             java.io.BufferedReader reader = new java.io.BufferedReader(
+                 new java.io.InputStreamReader(stream, StandardCharsets.US_ASCII))) {
+            String line = reader.readLine();
+            if (line == null || !line.startsWith("v1.") || line.length() > 60000) {
+                call.reject("Invalid snapshot");
+                return;
+            }
+            JSObject result = new JSObject();
+            result.put("snapshot", line.trim());
+            call.resolve(result);
+        } catch (java.io.IOException e) {
+            call.reject("Snapshot unavailable");
+        }
+    }
     @PluginMethod public void getLock(PluginCall call) {
         secureWindow();
         JSObject out=new JSObject();out.put("enabled",enabled());call.resolve(out);
